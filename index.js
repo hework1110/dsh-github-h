@@ -1,5 +1,5 @@
 /**
- * dsh-github-panel Host half.
+ * dsh-github-h Host half.
  *
  * Registers one authenticated JSON route prefix on DSH's own web server. The
  * browser half calls these routes from the connected DSH page, so the normal
@@ -8,10 +8,10 @@
  */
 import { createGitHubPanelService, GitHubPanelError } from './github.js'
 
-export const name = 'dsh-github-panel'
+export const name = 'dsh-github-h'
 export const inject = ['webServer', 'credentials']
 
-const ROUTE_PREFIX = '/dsh-github-panel/api'
+const ROUTE_PREFIX = '/dsh-github-h/api'
 const MAX_BODY_BYTES = 16 * 1024
 
 function sendJson(res, status, payload) {
@@ -110,7 +110,7 @@ function createHandler(service) {
 
       if (req.method === 'POST') {
         // A custom header forces a CORS preflight for cross-origin callers; only the page's own JSON client sends it.
-        if (req.headers['x-dsh-github-panel'] !== '1') {
+        if (req.headers['x-dsh-github-h'] !== '1') {
           return sendJson(res, 400, { ok: false, error: { code: 'bad-request', message: '缺少请求标识。' } })
         }
         if (!/^application\/json\b/i.test(String(req.headers['content-type'] ?? ''))) {
@@ -149,5 +149,5 @@ export function apply(ctx) {
     kind: 'prefix',
     path: ROUTE_PREFIX,
     handler: createHandler(service),
-  }), 'dsh-github-panel: GitHub REST routes')
+  }), 'dsh-github-h: GitHub REST routes')
 }

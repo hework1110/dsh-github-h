@@ -131,7 +131,7 @@ try {
     assert.equal(calls[0].init.headers.Authorization, `Bearer ${VALID_TOKEN}`)
     assert.equal(calls[0].init.headers.Accept, 'application/vnd.github+json')
     assert.equal(calls[0].init.headers['X-GitHub-Api-Version'], '2022-11-28')
-    assert.equal(calls[0].init.headers['User-Agent'], 'dsh-github-panel')
+    assert.equal(calls[0].init.headers['User-Agent'], 'dsh-github-h')
     assert.equal(credentials.calls.writes.length, 0, '被 GitHub 拒绝的 token 不应写入凭据库')
     assert.equal(credentials.records.size, 0)
   })

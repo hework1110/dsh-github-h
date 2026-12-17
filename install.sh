@@ -1,46 +1,46 @@
 #!/usr/bin/env sh
-# dsh-github-panel one-click installer for macOS / Linux.
+# dsh-github-h one-click installer for macOS / Linux.
 #
 # Usage:
-#   sh install.sh                 # clone into ~/.dsh/plugins/dsh-github-panel, install deps, register profile
+#   sh install.sh                 # clone into ~/.dsh/plugins/dsh-github-h, install deps, register profile
 #   sh install.sh --help
 #
 # Environment overrides:
-#   DSH_GITHUB_PANEL_DIR    install directory (default: $HOME/.dsh/plugins/dsh-github-panel)
-#   DSH_GITHUB_PANEL_REPO   git repository URL or local path (default: GitHub repo)
-#   DSH_GITHUB_PANEL_REF    branch or tag to install (default: main)
+#   DSH_GITHUB_H_DIR    install directory (default: $HOME/.dsh/plugins/dsh-github-h)
+#   DSH_GITHUB_H_REPO   git repository URL or local path (default: GitHub repo)
+#   DSH_GITHUB_H_REF    branch or tag to install (default: main)
 #   DSH_PROFILE_DIR         DSH profile directory (default: auto-detected under ~/.dsh/profiles)
-#   DSH_GITHUB_PANEL_NO_PNPM=1  skip pnpm and always use the symlink fallback
+#   DSH_GITHUB_H_NO_PNPM=1  skip pnpm and always use the symlink fallback
 #
 # This script never asks for, reads, writes or prints a GitHub token. The token
 # is entered later in the workbench and stored in DSH's own credential store.
 
 set -eu
 
-PKG="dsh-github-panel"
-REPO_URL="${DSH_GITHUB_PANEL_REPO:-https://github.com/hework1110/dsh-github-panel.git}"
-REF="${DSH_GITHUB_PANEL_REF:-main}"
-INSTALL_DIR="${DSH_GITHUB_PANEL_DIR:-$HOME/.dsh/plugins/$PKG}"
+PKG="dsh-github-h"
+REPO_URL="${DSH_GITHUB_H_REPO:-https://github.com/hework1110/dsh-github-h.git}"
+REF="${DSH_GITHUB_H_REF:-main}"
+INSTALL_DIR="${DSH_GITHUB_H_DIR:-$HOME/.dsh/plugins/$PKG}"
 PROFILE_DIR="${DSH_PROFILE_DIR:-}"
 
-say()  { printf '[dsh-github-panel] %s\n' "$*"; }
-warn() { printf '[dsh-github-panel] warning: %s\n' "$*" >&2; }
-die()  { printf '[dsh-github-panel] error: %s\n' "$*" >&2; exit 1; }
+say()  { printf '[dsh-github-h] %s\n' "$*"; }
+warn() { printf '[dsh-github-h] warning: %s\n' "$*" >&2; }
+die()  { printf '[dsh-github-h] error: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-dsh-github-panel installer (macOS / Linux)
+dsh-github-h installer (macOS / Linux)
 
 Usage:
   sh install.sh          clone or update the plugin, install dependencies, and register it in your DSH profile
   sh install.sh --help   show this help
 
 Environment variables:
-  DSH_GITHUB_PANEL_DIR    install directory (default: $HOME/.dsh/plugins/dsh-github-panel)
-  DSH_GITHUB_PANEL_REPO   repository URL or local path (default: https://github.com/hework1110/dsh-github-panel.git)
-  DSH_GITHUB_PANEL_REF    branch or tag (default: main)
+  DSH_GITHUB_H_DIR    install directory (default: $HOME/.dsh/plugins/dsh-github-h)
+  DSH_GITHUB_H_REPO   repository URL or local path (default: https://github.com/hework1110/dsh-github-h.git)
+  DSH_GITHUB_H_REF    branch or tag (default: main)
   DSH_PROFILE_DIR         DSH profile directory (default: auto-detect; prefers ~/.dsh/profiles/desktop)
-  DSH_GITHUB_PANEL_NO_PNPM=1  always use the symlink fallback instead of pnpm
+  DSH_GITHUB_H_NO_PNPM=1  always use the symlink fallback instead of pnpm
 
 The script never handles GitHub tokens. After installation, fully quit and
 restart DSH, then connect from the GitHub workbench in the right sidebar.
@@ -92,7 +92,7 @@ elif [ -e "$INSTALL_DIR" ]; then
       git clone --depth 1 -- "$REPO_URL" "$INSTALL_DIR"
     fi
   else
-    die "install directory exists and is not a git checkout: $INSTALL_DIR. Choose another DSH_GITHUB_PANEL_DIR or move it away."
+    die "install directory exists and is not a git checkout: $INSTALL_DIR. Choose another DSH_GITHUB_H_DIR or move it away."
   fi
 else
   say "Cloning $REPO_URL"
@@ -195,7 +195,7 @@ say "Profile manifest: $REG_RESULT"
 
 # Link the dependency. Prefer pnpm (what DSH itself uses) and fall back to a symlink.
 LINKED=0
-if [ "${DSH_GITHUB_PANEL_NO_PNPM:-0}" != "1" ] && command -v pnpm >/dev/null 2>&1; then
+if [ "${DSH_GITHUB_H_NO_PNPM:-0}" != "1" ] && command -v pnpm >/dev/null 2>&1; then
   say "Linking with pnpm ..."
   if ( cd "$PROFILE_DIR" && pnpm install --prefer-offline ); then
     LINKED=1

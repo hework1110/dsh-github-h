@@ -40,7 +40,7 @@ foreach ($tool in @('git.exe', 'node.exe', 'npm.cmd')) {
     }
 }
 
-$work = Join-Path ([IO.Path]::GetTempPath()) ('dsh-github-panel-ps-' + [Guid]::NewGuid().ToString('N'))
+$work = Join-Path ([IO.Path]::GetTempPath()) ('dsh-github-h-ps-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
 
 try {
@@ -89,16 +89,16 @@ try {
     Pass 'first install exits 0'
 
     if (-not (Test-Path -LiteralPath (Join-Path $installDir 'package.json'))) { Fail 'plugin checkout is missing' }
-    if (-not (Test-Path -LiteralPath (Join-Path $profileDir 'node_modules\dsh-github-panel\package.json'))) { Fail 'profile node_modules link is missing' }
+    if (-not (Test-Path -LiteralPath (Join-Path $profileDir 'node_modules\dsh-github-h\package.json'))) { Fail 'profile node_modules link is missing' }
     Pass 'plugin source and profile link exist'
 
     $manifest = Get-Content -LiteralPath (Join-Path $profileDir 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    if (-not $manifest.dependencies.PSObject.Properties['dsh-github-panel']) { Fail 'profile dependencies lacks dsh-github-panel' }
-    $linkSpec = [string]$manifest.dependencies.'dsh-github-panel'
+    if (-not $manifest.dependencies.PSObject.Properties['dsh-github-h']) { Fail 'profile dependencies lacks dsh-github-h' }
+    $linkSpec = [string]$manifest.dependencies.'dsh-github-h'
     if (-not $linkSpec.StartsWith('link:')) { Fail "dependency is not a link: $linkSpec" }
     if ([string]$manifest.dependencies.'existing-plugin' -ne $existingLink) { Fail 'existing dependency was changed' }
     $bundles = @($manifest.dsh.profile.bundles)
-    if (@($bundles | Where-Object { $_ -eq 'dsh-github-panel' }).Count -ne 1) { Fail 'bundle list does not contain dsh-github-panel exactly once' }
+    if (@($bundles | Where-Object { $_ -eq 'dsh-github-h' }).Count -ne 1) { Fail 'bundle list does not contain dsh-github-h exactly once' }
     foreach ($required in @('@deepseek-ai/dsh-base', 'existing-plugin')) {
         if ($bundles -notcontains $required) { Fail "existing bundle was lost: $required" }
     }
@@ -121,7 +121,7 @@ try {
     $hash2 = (Get-FileHash -LiteralPath (Join-Path $profileDir 'package.json') -Algorithm SHA256).Hash
     if ($hash1 -ne $hash2) { Fail 'second install changed the profile manifest' }
     $manifest2 = Get-Content -LiteralPath (Join-Path $profileDir 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    if (@($manifest2.dsh.profile.bundles | Where-Object { $_ -eq 'dsh-github-panel' }).Count -ne 1) { Fail 'second install duplicated the bundle entry' }
+    if (@($manifest2.dsh.profile.bundles | Where-Object { $_ -eq 'dsh-github-h' }).Count -ne 1) { Fail 'second install duplicated the bundle entry' }
     Pass 'repeated install is idempotent (manifest unchanged, one backup)'
 
     Write-Host "`ninstall-ps1.test: all checks passed"

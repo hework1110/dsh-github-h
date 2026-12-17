@@ -8,11 +8,11 @@
 
 const API_BASE = 'https://api.github.com'
 const API_VERSION = '2022-11-28'
-const USER_AGENT = 'dsh-github-panel'
+const USER_AGENT = 'dsh-github-h'
 const REQUEST_TIMEOUT_MS = 20000
 
 /** Credential record written by this plugin when the user pastes a PAT. */
-export const OWN_RECORD_KEY = 'dsh-github-panel/token'
+export const OWN_RECORD_KEY = 'dsh-github-h/token'
 /** A GitHub credential some other DSH plugin already saved; reused read-only when present. */
 export const SHARED_RECORD_KEY = 'github/default'
 

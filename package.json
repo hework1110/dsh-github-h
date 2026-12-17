@@ -1,6 +1,6 @@
 {
-  "name": "dsh-github-panel",
-  "version": "1.0.0",
+  "name": "dsh-github-h",
+  "version": "1.0.1",
   "private": true,
   "description": "DSH right-sidebar GitHub workbench: connect with a Personal Access Token and browse a repository's Issues, Pull requests, and Actions runs.",
   "type": "module",
@@ -35,11 +35,11 @@
   "author": "hework1110",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hework1110/dsh-github-panel.git"
+    "url": "https://github.com/hework1110/dsh-github-h.git"
   },
-  "homepage": "https://github.com/hework1110/dsh-github-panel#readme",
+  "homepage": "https://github.com/hework1110/dsh-github-h#readme",
   "bugs": {
-    "url": "https://github.com/hework1110/dsh-github-panel/issues"
+    "url": "https://github.com/hework1110/dsh-github-h/issues"
   },
   "scripts": {
     "check": "node --check index.js && node --check github.js && node --check client.js",

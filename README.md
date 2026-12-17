@@ -1,8 +1,8 @@
-# dsh-github-panel · GitHub 工作台
+# dsh-github-h · GitHub 工作台
 
-[![CI](https://github.com/hework1110/dsh-github-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/hework1110/dsh-github-panel/actions/workflows/ci.yml)
+[![CI](https://github.com/hework1110/dsh-github-h/actions/workflows/ci.yml/badge.svg)](https://github.com/hework1110/dsh-github-h/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.0.0-informational)
+![Version](https://img.shields.io/badge/version-1.0.1-informational)
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）官方右侧栏加一个只读的 **GitHub 工作台**：用 Personal Access Token 连接 GitHub，在一个面板里查看仓库的 **Issues**、**Pull requests** 和 **Actions** 运行记录。
 
@@ -29,26 +29,26 @@
 **Windows（PowerShell 5.1+）**
 
 ```powershell
-git clone https://github.com/hework1110/dsh-github-panel.git
-cd dsh-github-panel
+git clone https://github.com/hework1110/dsh-github-h.git
+cd dsh-github-h
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 **macOS / Linux（POSIX sh）**
 
 ```sh
-git clone https://github.com/hework1110/dsh-github-panel.git
-cd dsh-github-panel
+git clone https://github.com/hework1110/dsh-github-h.git
+cd dsh-github-h
 sh install.sh
 ```
 
-脚本会把插件克隆到 `~/.dsh/plugins/dsh-github-panel`（Windows 为 `%USERPROFILE%\.dsh\plugins\dsh-github-panel`），执行依赖安装（本插件无第三方运行时依赖），然后自动找到 DSH profile：备份其 `package.json`，写入 `dsh-github-panel` 的 `link:` 依赖与 `dsh.profile.bundles` 条目，并用 pnpm（找不到时回退为符号链接 / NTFS junction）完成链接。重复运行是幂等的；已有克隆只会快进更新，不会强制覆盖本地改动。
+脚本会把插件克隆到 `~/.dsh/plugins/dsh-github-h`（Windows 为 `%USERPROFILE%\.dsh\plugins\dsh-github-h`），执行依赖安装（本插件无第三方运行时依赖），然后自动找到 DSH profile：备份其 `package.json`，写入 `dsh-github-h` 的 `link:` 依赖与 `dsh.profile.bundles` 条目，并用 pnpm（找不到时回退为符号链接 / NTFS junction）完成链接。重复运行是幂等的；已有克隆只会快进更新，不会强制覆盖本地改动。
 
 安装完成后**完全退出并重新启动 DSH**，再按[使用](#使用)操作。脚本不会询问、读取、写入或打印 GitHub Token。常用参数与手动安装步骤见 [docs/install.md](docs/install.md)。
 
 ### 方式二：在 DSH 插件页安装本地目录
 
-1. 克隆或下载本仓库，得到包含 `package.json` 的 `dsh-github-panel` 目录；
+1. 克隆或下载本仓库，得到包含 `package.json` 的 `dsh-github-h` 目录；
 2. 打开 DSH 的 **插件** 页 → 添加插件 → 选择该本地目录；
 3. 按页面提示启用，必要时重启 DSH。
 
@@ -72,9 +72,9 @@ sh install.sh
 
 ## 安全与隐私
 
-- **Token 存放位置**：由 Host 通过 `ctx.credentials.modifyRecord()` 写入 DSH 凭据库的记录 `dsh-github-panel/token`，不进插件配置、不进源码、不进会话日志。
-- **Token 发给谁**：只由 Host 进程作为 `Authorization: Bearer` 发往 `https://api.github.com`。浏览器端只访问 DSH 自身认证的 `/dsh-github-panel/api/*` 路由，响应带 `Cache-Control: no-store`，Token 不出现在任何响应里。
-- **已有 GitHub 凭据**：若 DSH 凭据库里有其他插件保存的 `github/default`，在未保存本插件 Token 时会只读复用它；在面板保存自己的 Token 后优先使用自己的。断开只删除 `dsh-github-panel/token`，不会修改或删除共享凭据。
+- **Token 存放位置**：由 Host 通过 `ctx.credentials.modifyRecord()` 写入 DSH 凭据库的记录 `dsh-github-h/token`，不进插件配置、不进源码、不进会话日志。
+- **Token 发给谁**：只由 Host 进程作为 `Authorization: Bearer` 发往 `https://api.github.com`。浏览器端只访问 DSH 自身认证的 `/dsh-github-h/api/*` 路由，响应带 `Cache-Control: no-store`，Token 不出现在任何响应里。
+- **已有 GitHub 凭据**：若 DSH 凭据库里有其他插件保存的 `github/default`，在未保存本插件 Token 时会只读复用它；在面板保存自己的 Token 后优先使用自己的。断开只删除 `dsh-github-h/token`，不会修改或删除共享凭据。
 - **只读**：GitHub REST 客户端只发送 `GET` 请求（另有 `/user` 身份验证用的 `GET`）。没有写入 GitHub 的能力。
 - **排障提示**：不要把 Token 贴进 Issue、聊天或截图。怀疑泄露时立即到 GitHub 设置里撤销旧 Token 并重新生成。
 
@@ -85,7 +85,7 @@ sh install.sh
 - 只读，没有创建 Issue、评论、合并 PR、重跑 Actions 等写操作。
 - Actions 只显示最近运行记录（每页 20 条），不含日志正文与产物；点击后在 GitHub 查看。
 - 仓库下拉最多列出账号最近更新的 50 个仓库；其它仓库用 `+` 手动输入 `owner/repo`。
-- 插件依赖 DSH Web 的同源认证页面；本机 DSH 页面能正常加载时，插件的 `/dsh-github-panel/api/*` 路由使用同一认证。不是匿名可访问的接口。
+- 插件依赖 DSH Web 的同源认证页面；本机 DSH 页面能正常加载时，插件的 `/dsh-github-h/api/*` 路由使用同一认证。不是匿名可访问的接口。
 - 会话日志与系统提示不会加入插件内容。
 - 其它 DSH 版本、英文界面实际渲染与浅色主题尚未逐一验证。
 - 本版本未发布到 npm（`private: true`）；通过本仓库源码 / 安装脚本 / 本地目录分发。

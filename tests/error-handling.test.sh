@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Error and rate-limit tests for dsh-github-panel.
+# Error and rate-limit tests for dsh-github-h.
 #
 # Covers the failure paths of the host-side GitHub client in github.js:
 #   - 429 Too Many Requests (primary rate limit), including GitHub's
@@ -40,7 +40,7 @@ const TOKEN = 'mock-token-for-tests-only-0123456789'
 const ctx = {
   credentials: {
     async readRecord(key) {
-      if (key === 'dsh-github-panel/token') {
+      if (key === 'dsh-github-h/token') {
         return { kind: 'grant', payload: { token: TOKEN } }
       }
       return undefined
@@ -166,7 +166,7 @@ await test('429 response becomes rate-limited / HTTP 429 and is not retried', as
   assert.equal(init.method, 'GET')
   assert.equal(init.headers.Authorization, `Bearer ${TOKEN}`)
   assert.equal(init.headers['X-GitHub-Api-Version'], '2022-11-28')
-  assert.equal(init.headers['User-Agent'], 'dsh-github-panel')
+  assert.equal(init.headers['User-Agent'], 'dsh-github-h')
   assert.ok(init.signal instanceof AbortSignal, 'fetch must receive an AbortSignal for timeout enforcement')
 })
 

@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  dsh-github-panel 的 Windows 一键安装脚本：克隆仓库、安装依赖、注册到 DSH profile。
+  dsh-github-h 的 Windows 一键安装脚本：克隆仓库、安装依赖、注册到 DSH profile。
 
 .DESCRIPTION
   默认依次执行：
@@ -16,13 +16,13 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 .EXAMPLE
-  .\install.ps1 -InstallDir 'D:\dsh-plugins\dsh-github-panel' -Ref main
+  .\install.ps1 -InstallDir 'D:\dsh-plugins\dsh-github-h' -Ref main
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoUrl = 'https://github.com/hework1110/dsh-github-panel.git',
+    [string]$RepoUrl = 'https://github.com/hework1110/dsh-github-h.git',
     [string]$Ref = 'main',
-    [string]$InstallDir = (Join-Path $HOME '.dsh\plugins\dsh-github-panel'),
+    [string]$InstallDir = (Join-Path $HOME '.dsh\plugins\dsh-github-h'),
     [string]$ProfileDir = '',
     [switch]$SkipDependencies,
     [switch]$SkipRegister
@@ -30,7 +30,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$PackageName = 'dsh-github-panel'
+$PackageName = 'dsh-github-h'
 
 function Write-Step {
     param([string]$Message)

@@ -1,14 +1,14 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-github-panel',
+  id: 'dsh-github-h',
   factory(require) {
     const React = require('react')
     const h = React.createElement
     const { useState, useEffect, useCallback, useRef } = React
 
-    const KIND = 'dsh-github-panel'
-    const NS = 'dsh-github-panel'
-    const STORAGE_KEY = 'dsh-github-panel:last-repo'
-    const API_ROOT = 'dsh-github-panel/api/'
+    const KIND = 'dsh-github-h'
+    const NS = 'dsh-github-h'
+    const STORAGE_KEY = 'dsh-github-h:last-repo'
+    const API_ROOT = 'dsh-github-h/api/'
     const RUNS_PER_PAGE = 20
 
     // ------------------------------------------------------------------ copy
@@ -263,7 +263,7 @@ window.__ModuleLoader__.load({
       const headers = {}
       if (body !== undefined) {
         headers['content-type'] = 'application/json'
-        headers['x-dsh-github-panel'] = '1'
+        headers['x-dsh-github-h'] = '1'
       }
       let response
       try {
@@ -1059,7 +1059,7 @@ window.__ModuleLoader__.load({
 
     function apply(ctx) {
       const t = ctx.locale.bind(NS)
-      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-github-panel: copy')
+      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-github-h: copy')
       ctx.effect(() => ctx.sidebarRightTabs.register({
         id: KIND,
         kind: KIND,
@@ -1072,10 +1072,10 @@ window.__ModuleLoader__.load({
           description: () => t('guideDescription'),
           icon: GitHubGlyph,
         }],
-      }), 'dsh-github-panel: right-sidebar tab type')
+      }), 'dsh-github-h: right-sidebar tab type')
       ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
         name: 'sidebar.right.pane.tab', key: KIND, locale: NS,
-      }, Workbench)), 'dsh-github-panel: right-sidebar tab body')
+      }, Workbench)), 'dsh-github-h: right-sidebar tab body')
       const openTabsStore = ctx.sidebarRight ? ctx.sidebarRight.openTabs : undefined
       const emptyTabs = []
       const subscribeTabs = (listener) => (openTabsStore && typeof openTabsStore.subscribe === 'function' ? openTabsStore.subscribe(listener) : () => {})
@@ -1084,7 +1084,7 @@ window.__ModuleLoader__.load({
         return Array.isArray(snapshot) ? snapshot : emptyTabs
       }
       ctx.effect(() => ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
-        name: 'conversation.input.right', id: 'dsh-github-panel-launcher', order: 12, locale: NS,
+        name: 'conversation.input.right', id: 'dsh-github-h-launcher', order: 12, locale: NS,
       }, function Launcher({ t: translate }) {
         const tabs = React.useSyncExternalStore(subscribeTabs, readTabs, readTabs)
         const isOpen = tabs.some(tab => tab && tab.kind === KIND)
@@ -1096,11 +1096,11 @@ window.__ModuleLoader__.load({
               try {
                 ctx.sidebarRight.openTab(KIND)
               } catch (error) {
-                console.warn('[dsh-github-panel] could not open the sidebar tab', error)
+                console.warn('[dsh-github-h] could not open the sidebar tab', error)
               }
             },
           }, h(GitHubGlyph, { size: 16 }), h('span', null, 'GitHub')))
-      })), 'dsh-github-panel: launcher')
+      })), 'dsh-github-h: launcher')
     }
 
     return { inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs'], apply }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Panel-data contract tests for dsh-github-panel.
+# Panel-data contract tests for dsh-github-h.
 # Run from anywhere: bash tests/panel-data.test.sh
 # Uses only Node.js built-ins and a mocked global fetch; no token or network is needed.
 set -euo pipefail
@@ -27,7 +27,7 @@ const CAROL = { login: 'carol', avatarUrl: 'https://avatars.example/carol.png', 
 const service = createGitHubPanelService({
   credentials: {
     async readRecord(key) {
-      if (key === 'dsh-github-panel/token') return { payload: { token: TOKEN } }
+      if (key === 'dsh-github-h/token') return { payload: { token: TOKEN } }
       return undefined
     },
   },

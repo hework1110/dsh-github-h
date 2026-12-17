@@ -16,13 +16,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 先启动一次 DSH Desktop 让它创建 `%USERPROFILE%\.dsh\profiles\desktop\package.json`；或者用 `-ProfileDir` / `DSH_PROFILE_DIR` 指向实际运行的 profile。找不到 profile 时 `install.sh` 会把插件装好并打印手动安装提示。
 
 **插件页里看不到 GitHub 工作台**
-确认插件已经启用、安装的是实际运行的 profile，并且已完全退出并重启 DSH。仍不行时检查 DSH 启动日志里有没有 `dsh-github-panel` 的加载错误。
+确认插件已经启用、安装的是实际运行的 profile，并且已完全退出并重启 DSH。仍不行时检查 DSH 启动日志里有没有 `dsh-github-h` 的加载错误。
 
 **提示安装目录已存在但不是 git 仓库**
-换一个 `-InstallDir` / `DSH_GITHUB_PANEL_DIR`，或确认目录可清理后移走再重试。脚本不会自动删除非空目录。
+换一个 `-InstallDir` / `DSH_GITHUB_H_DIR`，或确认目录可清理后移走再重试。脚本不会自动删除非空目录。
 
 **pnpm 安装失败**
-看脚本输出中的 pnpm 报错。可以在 Windows 上删除 `node_modules\dsh-github-panel` 后重试；Linux/macOS 可设置 `DSH_GITHUB_PANEL_NO_PNPM=1 sh install.sh` 跳过 pnpm，直接用符号链接回退。
+看脚本输出中的 pnpm 报错。可以在 Windows 上删除 `node_modules\dsh-github-h` 后重试；Linux/macOS 可设置 `DSH_GITHUB_H_NO_PNPM=1 sh install.sh` 跳过 pnpm，直接用符号链接回退。
 
 ## 连接相关
 

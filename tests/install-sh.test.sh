@@ -22,7 +22,7 @@ hostpath() {
   if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s\n' "$1"; fi
 }
 
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/dsh-github-panel-install.XXXXXX")"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/dsh-github-h-install.XXXXXX")"
 cleanup() { rm -rf "$WORK" 2>/dev/null || true; }
 trap cleanup EXIT HUP INT TERM
 
@@ -53,26 +53,26 @@ cp "$REPO_ROOT/package.json" "$REPO_ROOT/index.js" "$REPO_ROOT/github.js" "$REPO
 
 # --help and unknown arguments
 if sh "$INSTALLER" --help >"$LOGH" 2>&1; then pass "--help exits 0"; else fail "--help should exit 0"; fi
-grep -q 'DSH_GITHUB_PANEL_DIR' "$LOGH" || fail "--help should document DSH_GITHUB_PANEL_DIR"
+grep -q 'DSH_GITHUB_H_DIR' "$LOGH" || fail "--help should document DSH_GITHUB_H_DIR"
 if sh "$INSTALLER" --definitely-not-an-option >"$LOGBAD" 2>&1; then fail "unknown option should exit non-zero"; else pass "unknown option is rejected"; fi
 
 # First install.
-if ! env HOME="$HOME_DIR" DSH_PROFILE_DIR="$PROFILE_DIR" DSH_GITHUB_PANEL_REPO="$FIXTURE" DSH_GITHUB_PANEL_DIR="$INSTALL_DIR" DSH_GITHUB_PANEL_NO_PNPM=1 sh "$INSTALLER" >"$LOG1" 2>&1; then
+if ! env HOME="$HOME_DIR" DSH_PROFILE_DIR="$PROFILE_DIR" DSH_GITHUB_H_REPO="$FIXTURE" DSH_GITHUB_H_DIR="$INSTALL_DIR" DSH_GITHUB_H_NO_PNPM=1 sh "$INSTALLER" >"$LOG1" 2>&1; then
   tail -n 30 "$LOG1" >&2
   fail "first install failed"
 fi
 pass "first install exits 0"
 [ -f "$INSTALL_DIR/package.json" ] || fail "plugin checkout is missing"
-[ -f "$PROFILE_DIR/node_modules/dsh-github-panel/package.json" ] || fail "plugin link is missing in profile node_modules"
-grep -q '"dsh-github-panel": "link:' "$PROFILE_DIR/package.json" || fail "profile dependencies lacks link: entry"
-grep -q 'dsh-github-panel' "$PROFILE_DIR/package.json" || fail "profile manifest was not updated"
+[ -f "$PROFILE_DIR/node_modules/dsh-github-h/package.json" ] || fail "plugin link is missing in profile node_modules"
+grep -q '"dsh-github-h": "link:' "$PROFILE_DIR/package.json" || fail "profile dependencies lacks link: entry"
+grep -q 'dsh-github-h' "$PROFILE_DIR/package.json" || fail "profile manifest was not updated"
 node -e '
 const fs = require("node:fs");
 const m = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-if (!m.dependencies || !String(m.dependencies["dsh-github-panel"]).startsWith("link:")) process.exit(1);
+if (!m.dependencies || !String(m.dependencies["dsh-github-h"]).startsWith("link:")) process.exit(1);
 if (!m.dependencies["existing-plugin"]) process.exit(1);
 const b = m.dsh && m.dsh.profile && m.dsh.profile.bundles;
-if (!Array.isArray(b) || b.filter(x => x === "dsh-github-panel").length !== 1) process.exit(1);
+if (!Array.isArray(b) || b.filter(x => x === "dsh-github-h").length !== 1) process.exit(1);
 if (!b.includes("@deepseek-ai/dsh-base") || !b.includes("existing-plugin")) process.exit(1);
 ' "$PROFILE_DIR/package.json" || fail "profile manifest content is incorrect"
 pass "profile manifest keeps existing entries and adds link + bundle"
@@ -84,7 +84,7 @@ pass "profile manifest was backed up"
 HASH1="$(node -p "require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(process.argv[1])).digest('hex')" "$PROFILE_DIR/package.json")"
 
 # Second run: idempotent.
-if ! env HOME="$HOME_DIR" DSH_PROFILE_DIR="$PROFILE_DIR" DSH_GITHUB_PANEL_REPO="$FIXTURE" DSH_GITHUB_PANEL_DIR="$INSTALL_DIR" DSH_GITHUB_PANEL_NO_PNPM=1 sh "$INSTALLER" >"$LOG2" 2>&1; then
+if ! env HOME="$HOME_DIR" DSH_PROFILE_DIR="$PROFILE_DIR" DSH_GITHUB_H_REPO="$FIXTURE" DSH_GITHUB_H_DIR="$INSTALL_DIR" DSH_GITHUB_H_NO_PNPM=1 sh "$INSTALLER" >"$LOG2" 2>&1; then
   tail -n 30 "$LOG2" >&2
   fail "second install failed"
 fi
@@ -100,7 +100,7 @@ pass "repeated install is idempotent (manifest unchanged, one backup)"
 NOTGIT_DIR="$WORK_HOST/not-a-repo"
 mkdir -p "$NOTGIT_DIR"
 printf 'keep\n' > "$NOTGIT_DIR/keep.txt"
-if env HOME="$HOME_DIR" DSH_PROFILE_DIR="$PROFILE_DIR" DSH_GITHUB_PANEL_REPO="$FIXTURE" DSH_GITHUB_PANEL_DIR="$NOTGIT_DIR" DSH_GITHUB_PANEL_NO_PNPM=1 sh "$INSTALLER" >"$LOGNOTGIT" 2>&1; then
+if env HOME="$HOME_DIR" DSH_PROFILE_DIR="$PROFILE_DIR" DSH_GITHUB_H_REPO="$FIXTURE" DSH_GITHUB_H_DIR="$NOTGIT_DIR" DSH_GITHUB_H_NO_PNPM=1 sh "$INSTALLER" >"$LOGNOTGIT" 2>&1; then
   fail "installer should refuse a non-empty non-git install directory"
 fi
 [ -f "$NOTGIT_DIR/keep.txt" ] || fail "installer must not delete contents of a non-git directory"
@@ -110,7 +110,7 @@ pass "non-git install directory is refused without deleting its contents"
 NO_HOME="$WORK_HOST/home-empty"
 mkdir -p "$NO_HOME"
 NO_INSTALL="$WORK_HOST/plugin-no-profile"
-if ! env HOME="$NO_HOME" DSH_PROFILE_DIR="" DSH_GITHUB_PANEL_REPO="$FIXTURE" DSH_GITHUB_PANEL_DIR="$NO_INSTALL" DSH_GITHUB_PANEL_NO_PNPM=1 sh "$INSTALLER" >"$LOGNOP" 2>&1; then
+if ! env HOME="$NO_HOME" DSH_PROFILE_DIR="" DSH_GITHUB_H_REPO="$FIXTURE" DSH_GITHUB_H_DIR="$NO_INSTALL" DSH_GITHUB_H_NO_PNPM=1 sh "$INSTALLER" >"$LOGNOP" 2>&1; then
   tail -n 20 "$LOGNOP" >&2
   fail "installer without a DSH profile should still succeed after cloning"
 fi
