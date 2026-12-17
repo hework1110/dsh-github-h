@@ -1,0 +1,5 @@
+# dsh-github-panel: host half (GitHub REST proxy + PAT credential store)
+# and browser half (right-sidebar workbench, declared by dsh.client in package.json).
+- insert:
+    - id: dsh-github-panel
+      name: dsh-github-panel

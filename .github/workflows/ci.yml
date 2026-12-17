@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.19.0', '24.x']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Check version consistency
+        run: |
+          node -e "const fs=require('node:fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));const v=fs.readFileSync('VERSION','utf8').trim();if(!/^[0-9]+\.[0-9]+\.[0-9]+/.test(p.version))throw new Error('bad version: '+p.version);if(v!==p.version)throw new Error('VERSION '+v+' != package.json '+p.version);console.log('version OK:',v)"
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Core contract tests
+        run: npm test
+
+  installers-unix:
+    name: Installer tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check shell syntax
+        run: sh -n install.sh && bash -n tests/install-sh.test.sh && bash -n tests/run-core-tests.sh
+
+      - name: Installer smoke and idempotency test (isolated HOME)
+        run: bash tests/install-sh.test.sh
+
+  installers-windows:
+    name: Installer test (Windows PowerShell)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Installer smoke test (isolated profile, local fixture)
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\install-ps1.test.ps1

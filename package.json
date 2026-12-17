@@ -1,0 +1,65 @@
+{
+  "name": "dsh-github-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH right-sidebar GitHub workbench: connect with a Personal Access Token and browse a repository's Issues, Pull requests, and Actions runs.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "github.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "github",
+    "sidebar",
+    "issues",
+    "pull-requests",
+    "actions"
+  ],
+  "license": "MIT",
+  "author": "hework1110",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hework1110/dsh-github-panel.git"
+  },
+  "homepage": "https://github.com/hework1110/dsh-github-panel#readme",
+  "bugs": {
+    "url": "https://github.com/hework1110/dsh-github-panel/issues"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check github.js && node --check client.js",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

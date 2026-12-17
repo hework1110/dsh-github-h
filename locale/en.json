@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitHub workbench",
+    "description": "Adds a GitHub workbench to the right sidebar. Connect with a Personal Access Token (kept in the DSH host credential store) to browse a repository's issues, pull requests, and Actions runs. Open it from the GitHub button in the composer or from the sidebar guide; it only reads data and never writes to GitHub."
+  }
+}
