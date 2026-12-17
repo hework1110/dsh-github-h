@@ -19,6 +19,7 @@
 
 - 文档、插件描述与 Token 权限表更新：只读浏览需要读权限；写操作需要对应写权限（细粒度 Token 的 Issues / Pull requests / Actions 需 Read and write）。
 - 写操作可能以 DSH 共享凭据 `github/default` 的账号身份执行（若未保存本插件 Token）；建议在面板保存自己的 Token。
+- GitHub 仓库描述与 README 截图更新为写操作版说明，去掉旧的「（只读）」字样。
 
 ## [1.0.1] - 2026-12-17
 

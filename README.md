@@ -6,9 +6,9 @@
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）官方右侧栏加一个 **GitHub 工作台**：用 Personal Access Token 连接 GitHub，在一个面板里查看并操作仓库的 **Issues**、**Pull requests** 和 **Actions** 运行记录。
 
-![GitHub 工作台实际运行截图：Issues、Pull requests、Actions](docs/images/panel-overview.png)
+![GitHub 工作台实际运行截图：Issues 页签](docs/images/panel-issues.png)
 
-*实际运行截图（暗色主题）：左起依次为 Issues、Pull requests、Actions，示例仓库为 `actions/checkout`。*
+*实际运行截图（暗色主题，示例仓库为 `hework1110/dsh-github-h`）：Issues 列表与卡片下方的操作按钮。*
 
 ## 功能
 
@@ -24,6 +24,10 @@
 写操作示例（新建 Issue；评论 / 关闭 / 合并 / 重跑 / 取消都在各自卡片下方的操作按钮里）：
 
 ![新建 Issue 表单的实际运行截图](docs/images/panel-new-issue.png)
+
+![Actions 页签实际运行截图](docs/images/panel-actions.png)
+
+*Actions 页签的实际运行截图：已完成运行下方的「重跑」按钮；排队中 / 运行中的运行会显示「取消运行」。*
 
 ## 安装
 

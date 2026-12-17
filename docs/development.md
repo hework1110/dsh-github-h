@@ -66,4 +66,4 @@ npm test
 
 ## 截图
 
-`docs/images/panel-overview.png` 是实际运行截图（由三张右侧栏截图裁剪拼接）：Issues、Pull requests、Actions；示例仓库为公开的 `actions/checkout`。更新截图时请裁剪到右侧栏、确认不包含私有仓库、Token 或聊天内容。
+`docs/images/panel-issues.png`、`docs/images/panel-actions.png` 与 `docs/images/panel-new-issue.png` 是 v1.1 的实际运行截图（裁剪到右侧栏）：Issues、Actions 与新建 Issue 表单；示例仓库为公开的 `hework1110/dsh-github-h`。更新截图时请裁剪到右侧栏、确认不包含私有仓库、Token 或聊天内容。
