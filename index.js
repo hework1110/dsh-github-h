@@ -12,7 +12,7 @@ export const name = 'dsh-github-h'
 export const inject = ['webServer', 'credentials']
 
 const ROUTE_PREFIX = '/dsh-github-h/api'
-const MAX_BODY_BYTES = 16 * 1024
+const MAX_BODY_BYTES = 128 * 1024
 
 function sendJson(res, status, payload) {
   if (res.writableEnded || res.destroyed) return
@@ -125,6 +125,36 @@ function createHandler(service) {
           case '/disconnect': {
             await readJsonBody(req).catch(() => ({}))
             const result = await service.disconnect()
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/issues/create': {
+            const body = await readJsonBody(req)
+            const result = await service.createIssue(body.owner, body.repo, { title: body.title, body: body.body })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/issues/comment': {
+            const body = await readJsonBody(req)
+            const result = await service.addComment(body.owner, body.repo, { number: body.number, body: body.body })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/issues/state': {
+            const body = await readJsonBody(req)
+            const result = await service.setIssueState(body.owner, body.repo, { number: body.number, state: body.state })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/pulls/merge': {
+            const body = await readJsonBody(req)
+            const result = await service.mergePull(body.owner, body.repo, { number: body.number, method: body.method })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/runs/rerun': {
+            const body = await readJsonBody(req)
+            const result = await service.rerunRun(body.owner, body.repo, { runId: body.runId })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/runs/cancel': {
+            const body = await readJsonBody(req)
+            const result = await service.cancelRun(body.owner, body.repo, { runId: body.runId })
             return sendJson(res, 200, { ok: true, ...result })
           }
           default:

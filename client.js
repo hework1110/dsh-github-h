@@ -17,14 +17,14 @@ window.__ModuleLoader__.load({
       title: 'GitHub 工作台',
       tabTitle: 'GitHub',
       guideTitle: 'GitHub 工作台',
-      guideDescription: '查看仓库的 Issues、Pull requests 与 Actions',
+      guideDescription: '查看并操作仓库的 Issues、Pull requests 与 Actions',
       launcherTitle: '打开 GitHub 工作台',
       loading: '加载中…',
       retry: '重试',
       refresh: '刷新',
       errorTitle: '加载失败',
       connectTitle: '连接 GitHub',
-      connectIntro: '粘贴 Personal Access Token，连接后可在右侧栏查看仓库的 Issues、Pull requests 与 Actions。',
+      connectIntro: '粘贴 Personal Access Token，连接后可在右侧栏查看并操作仓库的 Issues、Pull requests 与 Actions。',
       manageTitle: 'GitHub 账户',
       tokenLabel: 'Personal Access Token',
       tokenPlaceholder: 'ghp_… 或 github_pat_…',
@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({
       saveToken: '保存并连接',
       cancel: '取消',
       tokenHint: 'Token 只保存在本机的 DSH 凭据库中，不会写入插件配置。',
-      scopeHint: '经典 Token 请勾选 repo 范围；细粒度 Token 至少授予目标仓库 Issues、Pull requests、Actions 的读取权限。',
+      scopeHint: '经典 Token 请勾选 repo 范围；细粒度 Token 需要目标仓库 Issues、Pull requests、Actions 的读写权限。只读浏览可只授予读取权限。',
       tokenLinksIntro: '还没有 Token？',
       classicToken: '创建经典 Token',
       fineGrainedToken: '创建细粒度 Token',
@@ -47,6 +47,48 @@ window.__ModuleLoader__.load({
       disconnect: '断开连接',
       confirmDisconnect: '确认断开',
       cancelDisconnect: '取消断开',
+      actionComment: '评论',
+      actionClose: '关闭',
+      actionReopen: '重新打开',
+      actionMerge: '合并',
+      actionRerun: '重跑',
+      actionCancelRun: '取消运行',
+      newIssue: '新建 Issue',
+      createIssueTitle: '新建 Issue',
+      issueTitleLabel: '标题',
+      issueTitlePlaceholder: 'Issue 标题',
+      issueBodyLabel: '正文（可选）',
+      issueBodyPlaceholder: '补充描述、复现步骤或背景…',
+      createIssueSubmit: '创建 Issue',
+      commentTitlePrefix: '评论',
+      commentPlaceholder: '写下评论…',
+      commentSubmit: '发表评论',
+      closeTitlePrefix: '关闭',
+      closeBody: '关闭后仍可重新打开。',
+      closeSubmit: '确认关闭',
+      reopenTitlePrefix: '重新打开',
+      reopenBody: '重新打开后它会回到打开状态。',
+      reopenSubmit: '重新打开',
+      mergeTitlePrefix: '合并 Pull request',
+      mergeBody: '合并会直接写入仓库，无法在面板中撤销（可稍后在 GitHub 上 revert）。',
+      mergeMethodLabel: '合并方式',
+      mergeMethodMerge: 'Merge commit',
+      mergeMethodSquash: 'Squash and merge',
+      mergeMethodRebase: 'Rebase and merge',
+      mergeSubmit: '确认合并',
+      rerunTitlePrefix: '重跑工作流运行',
+      rerunBody: '将重新运行这次工作流。',
+      rerunSubmit: '确认重跑',
+      cancelRunTitlePrefix: '取消工作流运行',
+      cancelRunBody: '正在运行或排队的作业会被取消。',
+      cancelRunSubmit: '确认取消',
+      noticeIssueCreated: '已创建 Issue',
+      noticeCommentAdded: '已发表评论',
+      noticeClosed: '已关闭',
+      noticeReopened: '已重新打开',
+      noticeMerged: '已合并 Pull request',
+      noticeRerun: '已请求重跑',
+      noticeCancelRun: '已请求取消',
       disconnectWarning: '断开后会删除本插件保存的 Token。',
       invalidCredential: '已保存的 GitHub 凭据已失效，请重新填写 Personal Access Token。',
       repoLabel: '仓库',
@@ -114,20 +156,21 @@ window.__ModuleLoader__.load({
       errStorage: '无法读写 DSH 凭据库。',
       errUnknown: '操作失败，请稍后重试。',
       errGitHub: 'GitHub 返回了错误。',
+      errConflict: '操作没有完成：状态可能已变化或存在冲突，请刷新后重试。',
     }
 
     const en = {
       title: 'GitHub workbench',
       tabTitle: 'GitHub',
       guideTitle: 'GitHub workbench',
-      guideDescription: 'Browse a repository’s issues, pull requests, and Actions',
+      guideDescription: 'Browse and act on a repository’s issues, pull requests, and Actions',
       launcherTitle: 'Open GitHub workbench',
       loading: 'Loading…',
       retry: 'Retry',
       refresh: 'Refresh',
       errorTitle: 'Could not load',
       connectTitle: 'Connect GitHub',
-      connectIntro: 'Paste a Personal Access Token to browse a repository’s issues, pull requests, and Actions from the right sidebar.',
+      connectIntro: 'Paste a Personal Access Token to browse and act on a repository’s issues, pull requests, and Actions from the right sidebar.',
       manageTitle: 'GitHub account',
       tokenLabel: 'Personal Access Token',
       tokenPlaceholder: 'ghp_… or github_pat_…',
@@ -138,7 +181,7 @@ window.__ModuleLoader__.load({
       saveToken: 'Save and connect',
       cancel: 'Cancel',
       tokenHint: 'The token stays in this machine’s DSH credential store and is never written to plugin configuration.',
-      scopeHint: 'Classic tokens need the repo scope; fine-grained tokens need read access to Issues, Pull requests, and Actions on the repositories you want to view.',
+      scopeHint: 'Classic tokens need the repo scope; fine-grained tokens need read and write access to Issues, Pull requests, and Actions on the repositories you want to change. Read-only access is enough for browsing only.',
       tokenLinksIntro: 'No token yet?',
       classicToken: 'Create a classic token',
       fineGrainedToken: 'Create a fine-grained token',
@@ -150,6 +193,48 @@ window.__ModuleLoader__.load({
       disconnect: 'Disconnect',
       confirmDisconnect: 'Confirm disconnect',
       cancelDisconnect: 'Cancel disconnect',
+      actionComment: 'Comment',
+      actionClose: 'Close',
+      actionReopen: 'Reopen',
+      actionMerge: 'Merge',
+      actionRerun: 'Rerun',
+      actionCancelRun: 'Cancel run',
+      newIssue: 'New issue',
+      createIssueTitle: 'New issue',
+      issueTitleLabel: 'Title',
+      issueTitlePlaceholder: 'Issue title',
+      issueBodyLabel: 'Description (optional)',
+      issueBodyPlaceholder: 'Add details, steps to reproduce, or context…',
+      createIssueSubmit: 'Create issue',
+      commentTitlePrefix: 'Comment on',
+      commentPlaceholder: 'Write a comment…',
+      commentSubmit: 'Post comment',
+      closeTitlePrefix: 'Close',
+      closeBody: 'You can reopen it later.',
+      closeSubmit: 'Confirm close',
+      reopenTitlePrefix: 'Reopen',
+      reopenBody: 'It will return to the open state.',
+      reopenSubmit: 'Reopen',
+      mergeTitlePrefix: 'Merge pull request',
+      mergeBody: 'Merging writes directly to the repository and cannot be undone from this panel (you can revert it on GitHub later).',
+      mergeMethodLabel: 'Merge method',
+      mergeMethodMerge: 'Merge commit',
+      mergeMethodSquash: 'Squash and merge',
+      mergeMethodRebase: 'Rebase and merge',
+      mergeSubmit: 'Confirm merge',
+      rerunTitlePrefix: 'Rerun workflow run',
+      rerunBody: 'This workflow run will be executed again.',
+      rerunSubmit: 'Confirm rerun',
+      cancelRunTitlePrefix: 'Cancel workflow run',
+      cancelRunBody: 'The queued or running jobs will be cancelled.',
+      cancelRunSubmit: 'Confirm cancel',
+      noticeIssueCreated: 'Issue created',
+      noticeCommentAdded: 'Comment posted',
+      noticeClosed: 'Closed',
+      noticeReopened: 'Reopened',
+      noticeMerged: 'Pull request merged',
+      noticeRerun: 'Rerun requested',
+      noticeCancelRun: 'Cancellation requested',
       disconnectWarning: 'Disconnecting deletes the token saved by this plugin.',
       invalidCredential: 'The saved GitHub credential is no longer valid. Enter a Personal Access Token again.',
       repoLabel: 'Repository',
@@ -217,6 +302,7 @@ window.__ModuleLoader__.load({
       errStorage: 'Could not read or write the DSH credential store.',
       errUnknown: 'Something went wrong. Try again later.',
       errGitHub: 'GitHub returned an error.',
+      errConflict: 'The operation did not complete: the state may have changed or there is a conflict. Refresh and try again.',
     }
 
     const ERROR_KEY = {
@@ -227,6 +313,7 @@ window.__ModuleLoader__.load({
       'forbidden': 'errForbidden',
       'not-found': 'errNotFound',
       'validation': 'errValidation',
+      'conflict': 'errConflict',
       'network': 'errNetwork',
       'timeout': 'errTimeout',
       'bad-request': 'errBadRequest',
@@ -238,7 +325,7 @@ window.__ModuleLoader__.load({
       'http-403': 'errForbidden',
       'http-404': 'errNotFound',
     }
-    const SHOW_DETAIL = new Set(['validation', 'forbidden', 'github-error'])
+    const SHOW_DETAIL = new Set(['validation', 'forbidden', 'github-error', 'conflict'])
 
     function errorText(error, t) {
       const code = error && error.code
@@ -395,8 +482,8 @@ window.__ModuleLoader__.load({
 .ghp-root h2 { margin: 0; }
 .ghp-root a { color: var(--dsw-alias-brand-primary); text-decoration: none; }
 .ghp-root a:hover { text-decoration: underline; }
-.ghp-root a.ghp-item { color: inherit; text-decoration: none; }
-.ghp-root a.ghp-item:hover { text-decoration: none; }
+.ghp-root a.ghp-item-main { display: block; color: inherit; text-decoration: none; }
+.ghp-root a.ghp-item-main:hover { text-decoration: none; }
 .ghp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; margin-bottom: 10px; }
 .ghp-account { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ghp-avatar { flex: none; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: var(--dsw-alias-bg-layer-2); }
@@ -424,7 +511,7 @@ window.__ModuleLoader__.load({
 .ghp-tab { flex: none; margin-bottom: -1px; padding: 6px 8px 7px; border: 0; border-bottom: 2px solid transparent; border-radius: 4px 4px 0 0; background: transparent; color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .ghp-tab:hover { color: var(--dsw-alias-label-primary); }
 .ghp-tab-active { border-bottom-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary); font-weight: 600; }
-.ghp-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; margin-top: 9px; }
+.ghp-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; flex: none; margin-top: 9px; }
 .ghp-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 999px; background: var(--dsw-alias-bg-layer-2); }
 .ghp-seg-btn { padding: 2px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.5; white-space: nowrap; }
 .ghp-seg-btn:hover { color: var(--dsw-alias-label-primary); }
@@ -433,6 +520,22 @@ window.__ModuleLoader__.load({
 .ghp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .ghp-item { display: block; padding: 9px 10px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); transition: border-color .12s ease, background .12s ease; }
 .ghp-item:hover { border-color: var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-2); }
+.ghp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--dsw-alias-border-l1); }
+.ghp-action-btn { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 7px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1; white-space: nowrap; }
+.ghp-action-btn:hover { background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent); color: var(--dsw-alias-label-primary); }
+.ghp-action-btn-accent { color: var(--dsw-alias-brand-primary); }
+.ghp-action-btn-danger:hover { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, transparent); color: var(--dsw-alias-state-error-primary); }
+.ghp-action-panel { flex: none; display: flex; flex-direction: column; gap: 7px; margin-top: 10px; padding: 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); }
+.ghp-action-title { color: var(--dsw-alias-label-primary); font-size: 12.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.ghp-action-target { margin-top: -4px; overflow: hidden; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.ghp-action-text { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 11.5px; line-height: 1.55; }
+.ghp-textarea { box-sizing: border-box; width: 100%; min-height: 72px; padding: 6px 8px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 6px; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; line-height: 1.5; resize: vertical; outline: none; }
+.ghp-textarea::placeholder { color: var(--dsw-alias-label-secondary); opacity: .65; }
+.ghp-textarea:focus { border-color: var(--dsw-alias-brand-primary); }
+.ghp-root textarea.ghp-textarea:focus-visible { outline: none; border-color: var(--dsw-alias-brand-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 25%, transparent); }
+.ghp-flash { flex: none; margin-top: 10px; padding: 7px 10px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.ghp-flash-success { border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 40%, transparent); background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 8%, transparent); }
+.ghp-btn-sm { height: 26px; padding: 0 9px; font-size: 11.5px; }
 .ghp-item-row { display: flex; align-items: flex-start; gap: 8px; }
 .ghp-item-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--dsw-alias-label-primary); }
 .ghp-run-title { margin-top: 1px; overflow: hidden; color: var(--dsw-alias-label-secondary); font-size: 11.5px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
@@ -555,61 +658,92 @@ window.__ModuleLoader__.load({
         rest > 0 ? h('span', { className: 'ghp-label' }, '+' + rest) : null)
     }
 
-    function IssueCard({ t, item }) {
+    function IssueCard({ t, item, onAction }) {
       const isOpen = item.state === 'open'
-      return h('a', { className: 'ghp-item', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
-        h('div', { className: 'ghp-item-row' },
-          h(StateDot, { tone: isOpen ? 'success' : 'error' }),
-          h('div', { className: 'ghp-item-title' }, item.title),
-          h('span', { className: 'ghp-chip ghp-chip-' + (isOpen ? 'success' : 'error') }, isOpen ? t('stateOpen') : t('stateClosed'))),
-        h('div', { className: 'ghp-item-meta' },
-          h('span', null, '#' + item.number),
-          item.user && item.user.login ? h('span', null, item.user.login) : null,
-          h('span', null, relativeTime(item.updatedAt, Date.now())),
-          item.comments > 0 ? h('span', null, item.comments + ' ' + t(item.comments === 1 ? 'commentsSuffixOne' : 'commentsSuffix')) : null),
-        h(Labels, { labels: item.labels }))
+      const target = { number: item.number, title: item.title, isPull: false }
+      return h('div', { className: 'ghp-item' },
+        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+          h('div', { className: 'ghp-item-row' },
+            h(StateDot, { tone: isOpen ? 'success' : 'error' }),
+            h('div', { className: 'ghp-item-title' }, item.title),
+            h('span', { className: 'ghp-chip ghp-chip-' + (isOpen ? 'success' : 'error') }, isOpen ? t('stateOpen') : t('stateClosed'))),
+          h('div', { className: 'ghp-item-meta' },
+            h('span', null, '#' + item.number),
+            item.user && item.user.login ? h('span', null, item.user.login) : null,
+            h('span', null, relativeTime(item.updatedAt, Date.now())),
+            item.comments > 0 ? h('span', null, item.comments + ' ' + t(item.comments === 1 ? 'commentsSuffixOne' : 'commentsSuffix')) : null),
+          h(Labels, { labels: item.labels })),
+        h('div', { className: 'ghp-actions' },
+          h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'comment', item: target }) }, t('actionComment')),
+          isOpen
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', onClick: () => onAction({ type: 'close', item: target }) }, t('actionClose'))
+            : h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'reopen', item: target }) }, t('actionReopen'))))
     }
 
-    function PullCard({ t, item }) {
+    function PullCard({ t, item, onAction }) {
       const isMerged = Boolean(item.mergedAt)
       const tone = item.draft ? 'idle' : isMerged ? 'brand' : item.state === 'open' ? 'success' : 'error'
       const statusText = item.draft ? t('draft') : isMerged ? t('merged') : item.state === 'open' ? t('prOpen') : t('prClosed')
-      return h('a', { className: 'ghp-item', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
-        h('div', { className: 'ghp-item-row' },
-          h(StateDot, { tone, pulse: false }),
-          h('div', { className: 'ghp-item-title' }, item.title),
-          h('span', { className: 'ghp-chip ghp-chip-' + tone }, statusText)),
-        h('div', { className: 'ghp-item-meta' },
-          h('span', null, '#' + item.number),
-          item.user && item.user.login ? h('span', null, item.user.login) : null,
-          h('span', null, relativeTime(item.updatedAt, Date.now())),
-          item.comments > 0 ? h('span', null, item.comments + ' ' + t(item.comments === 1 ? 'commentsSuffixOne' : 'commentsSuffix')) : null),
-        item.head && item.base
-          ? h('div', { className: 'ghp-branch', title: item.head + ' → ' + item.base },
-            h('span', { className: 'ghp-branch-name', title: item.head }, item.head),
-            h('span', { 'aria-hidden': true }, '→'),
-            h('span', { className: 'ghp-branch-name', title: item.base }, item.base))
-          : null,
-        h(Labels, { labels: item.labels }))
+      const target = { number: item.number, title: item.title, isPull: true }
+      return h('div', { className: 'ghp-item' },
+        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+          h('div', { className: 'ghp-item-row' },
+            h(StateDot, { tone, pulse: false }),
+            h('div', { className: 'ghp-item-title' }, item.title),
+            h('span', { className: 'ghp-chip ghp-chip-' + tone }, statusText)),
+          h('div', { className: 'ghp-item-meta' },
+            h('span', null, '#' + item.number),
+            item.user && item.user.login ? h('span', null, item.user.login) : null,
+            h('span', null, relativeTime(item.updatedAt, Date.now())),
+            item.comments > 0 ? h('span', null, item.comments + ' ' + t(item.comments === 1 ? 'commentsSuffixOne' : 'commentsSuffix')) : null),
+          item.head && item.base
+            ? h('div', { className: 'ghp-branch', title: item.head + ' → ' + item.base },
+              h('span', { className: 'ghp-branch-name', title: item.head }, item.head),
+              h('span', { 'aria-hidden': true }, '→'),
+              h('span', { className: 'ghp-branch-name', title: item.base }, item.base))
+            : null,
+          h(Labels, { labels: item.labels })),
+        h('div', { className: 'ghp-actions' },
+          h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'comment', item: target }) }, t('actionComment')),
+          isMerged
+            ? null
+            : (item.state === 'open'
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', onClick: () => onAction({ type: 'close', item: target }) }, t('actionClose'))
+              : h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'reopen', item: target }) }, t('actionReopen'))),
+          item.state === 'open' && !item.draft && !isMerged
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'merge', item: target }) }, t('actionMerge'))
+            : null))
     }
 
-    function RunCard({ t, item }) {
+    function RunCard({ t, item, onAction }) {
       const info = runStatusInfo(item, t)
-      return h('a', { className: 'ghp-item', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
-        h('div', { className: 'ghp-item-row' },
-          h(StateDot, { tone: info.tone, pulse: info.pulse }),
-          h('div', { className: 'ghp-item-title' },
-            item.name,
-            item.title && item.title !== item.name ? h('div', { className: 'ghp-run-title' }, item.title) : null),
-          h('span', { className: 'ghp-chip ghp-chip-' + info.tone }, info.text)),
-        h('div', { className: 'ghp-item-meta ghp-run-meta' },
-          h('span', null, '#' + item.number),
-          item.branch ? h('span', null, item.branch) : null,
-          item.event ? h('span', null, item.event) : null,
-          h('span', null, relativeTime(item.updatedAt || item.createdAt, Date.now()))))
+      const active = item.status === 'queued' || item.status === 'in_progress' || item.status === 'waiting' || item.status === 'pending' || item.status === 'requested'
+      const target = { id: item.id, number: item.number, name: item.name, title: item.title }
+      return h('div', { className: 'ghp-item' },
+        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+          h('div', { className: 'ghp-item-row' },
+            h(StateDot, { tone: info.tone, pulse: info.pulse }),
+            h('div', { className: 'ghp-item-title' },
+              item.name,
+              item.title && item.title !== item.name ? h('div', { className: 'ghp-run-title' }, item.title) : null),
+            h('span', { className: 'ghp-chip ghp-chip-' + info.tone }, info.text)),
+          h('div', { className: 'ghp-item-meta ghp-run-meta' },
+            h('span', null, '#' + item.number),
+            item.branch ? h('span', null, item.branch) : null,
+            item.event ? h('span', null, item.event) : null,
+            h('span', null, relativeTime(item.updatedAt || item.createdAt, Date.now())))),
+        item.status === 'completed' || active
+          ? h('div', { className: 'ghp-actions' },
+            item.status === 'completed'
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
+              : null,
+            active
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
+              : null)
+          : null)
     }
 
-    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore }) {
+    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction }) {
       if (list.phase === 'loading') {
         return h('div', { className: 'ghp-loading', role: 'status' },
           h('span', { className: 'ghp-spinner', 'aria-hidden': true }),
@@ -638,14 +772,114 @@ window.__ModuleLoader__.load({
       }
       return h('div', { className: 'ghp-list' },
         list.items.map(item => {
-          if (tab === 'issues') return h(IssueCard, { key: 'issue-' + item.number, t, item })
-          if (tab === 'pulls') return h(PullCard, { key: 'pull-' + item.number, t, item })
-          return h(RunCard, { key: 'run-' + item.id, t, item })
+          if (tab === 'issues') return h(IssueCard, { key: 'issue-' + item.number, t, item, onAction })
+          if (tab === 'pulls') return h(PullCard, { key: 'pull-' + item.number, t, item, onAction })
+          return h(RunCard, { key: 'run-' + item.id, t, item, onAction })
         }),
         list.error ? h('div', { className: 'ghp-error', role: 'alert' }, errorText(list.error, t)) : null,
         list.hasMore
           ? h('button', { type: 'button', className: 'ghp-btn ghp-btn-block', onClick: onLoadMore, disabled: loadingMore }, loadingMore ? t('loadingMore') : t('loadMore'))
           : null)
+    }
+
+    function ActionPanel({ t, action, busy, error, onSubmit, onCancel }) {
+      const [text, setText] = useState('')
+      const [title, setTitle] = useState('')
+      const [method, setMethod] = useState('merge')
+      const kind = action.type
+      const item = action.item || {}
+      const targetText = item.title || item.name || ''
+
+      const heading = kind === 'createIssue' ? t('createIssueTitle')
+        : kind === 'comment' ? t('commentTitlePrefix') + ' #' + item.number
+          : kind === 'close' ? t('closeTitlePrefix') + ' #' + item.number
+            : kind === 'reopen' ? t('reopenTitlePrefix') + ' #' + item.number
+              : kind === 'merge' ? t('mergeTitlePrefix') + ' #' + item.number
+                : kind === 'rerun' ? t('rerunTitlePrefix') + ' #' + item.number
+                  : t('cancelRunTitlePrefix') + ' #' + item.number
+
+      const submit = (event) => {
+        event.preventDefault()
+        if (busy) return
+        if (kind === 'createIssue') {
+          if (title.trim() === '') return
+          onSubmit({ title: title.trim(), body: text.trim() })
+        } else if (kind === 'comment') {
+          if (text.trim() === '') return
+          onSubmit({ body: text.trim() })
+        } else if (kind === 'merge') {
+          onSubmit({ method })
+        } else {
+          onSubmit({})
+        }
+      }
+
+      const cancelButton = h('button', { type: 'button', className: 'ghp-btn ghp-btn-ghost', onClick: onCancel, disabled: busy }, t('cancel'))
+      const errorBlock = error ? h('div', { className: 'ghp-error', role: 'alert' }, error) : null
+      const targetLine = targetText ? h('div', { className: 'ghp-action-target', title: targetText }, '#' + item.number + ' · ' + targetText) : null
+
+      if (kind === 'createIssue') {
+        const createDisabled = busy || title.trim() === ''
+        return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+          h('div', { className: 'ghp-action-title' }, heading),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('issueTitleLabel')),
+            h('input', { className: 'ghp-input', value: title, onChange: event => setTitle(event.target.value), placeholder: t('issueTitlePlaceholder'), autoFocus: true, disabled: busy, spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('issueBodyLabel')),
+            h('textarea', { className: 'ghp-textarea', value: text, onChange: event => setText(event.target.value), placeholder: t('issueBodyPlaceholder'), rows: 4, disabled: busy })),
+          errorBlock,
+          h('div', { className: 'ghp-form-actions' },
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: createDisabled }, busy ? t('loading') : t('createIssueSubmit')),
+            cancelButton))
+      }
+
+      if (kind === 'comment') {
+        return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+          h('div', { className: 'ghp-action-title' }, heading),
+          targetLine,
+          h('textarea', { className: 'ghp-textarea', value: text, onChange: event => setText(event.target.value), placeholder: t('commentPlaceholder'), rows: 4, autoFocus: true, disabled: busy, 'aria-label': t('commentPlaceholder') }),
+          errorBlock,
+          h('div', { className: 'ghp-form-actions' },
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: busy || text.trim() === '' }, busy ? t('loading') : t('commentSubmit')),
+            cancelButton))
+      }
+
+      if (kind === 'merge') {
+        return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+          h('div', { className: 'ghp-action-title' }, heading),
+          targetLine,
+          h('p', { className: 'ghp-action-text' }, t('mergeBody')),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('mergeMethodLabel')),
+            h('select', { className: 'ghp-select', value: method, onChange: event => setMethod(event.target.value), disabled: busy },
+              h('option', { value: 'merge' }, t('mergeMethodMerge')),
+              h('option', { value: 'squash' }, t('mergeMethodSquash')),
+              h('option', { value: 'rebase' }, t('mergeMethodRebase')))),
+          errorBlock,
+          h('div', { className: 'ghp-form-actions' },
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: busy }, busy ? t('loading') : t('mergeSubmit')),
+            cancelButton))
+      }
+
+      // Confirmation-only actions: close, reopen, rerun, cancelRun.
+      const bodyKey = kind === 'close' ? 'closeBody'
+        : kind === 'reopen' ? 'reopenBody'
+          : kind === 'rerun' ? 'rerunBody'
+            : 'cancelRunBody'
+      const submitKey = kind === 'close' ? 'closeSubmit'
+        : kind === 'reopen' ? 'reopenSubmit'
+          : kind === 'rerun' ? 'rerunSubmit'
+            : 'cancelRunSubmit'
+      const tone = kind === 'close' || kind === 'cancelRun' ? 'ghp-btn-danger' : 'ghp-btn-accent'
+      return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+        h('div', { className: 'ghp-action-title' }, heading),
+        targetLine,
+        h('p', { className: 'ghp-action-text' }, t(bodyKey)),
+        errorBlock,
+        h('div', { className: 'ghp-form-actions' },
+          h('button', { type: 'submit', className: 'ghp-btn ' + tone, disabled: busy }, busy ? t('loading') : t(submitKey)),
+          cancelButton))
     }
 
     function TokenForm({ t, busy, error, invalid, invalidNote, onSubmit, submitLabel, onCancel }) {
@@ -720,6 +954,10 @@ window.__ModuleLoader__.load({
       const [manualOpen, setManualOpen] = useState(false)
       const [manualValue, setManualValue] = useState('')
       const [manualError, setManualError] = useState('')
+      const [action, setAction] = useState(null)
+      const [actionBusy, setActionBusy] = useState(false)
+      const [actionError, setActionError] = useState('')
+      const [notice, setNotice] = useState('')
       const listRef = useRef(list)
       listRef.current = list
       const uid = React.useId()
@@ -777,6 +1015,18 @@ window.__ModuleLoader__.load({
           if (repoKey) localStorage.setItem(STORAGE_KEY, repoKey)
         } catch {}
       }, [repoKey])
+
+      useEffect(() => {
+        setAction(null)
+        setActionError('')
+        setActionBusy(false)
+      }, [repoKey, tab, effectiveState])
+
+      useEffect(() => {
+        if (!notice) return undefined
+        const timer = setTimeout(() => setNotice(''), 6000)
+        return () => clearTimeout(timer)
+      }, [notice])
 
       useEffect(() => {
         if (!connected || !repoKey) {
@@ -908,6 +1158,9 @@ window.__ModuleLoader__.load({
         setTokenErrorInvalid(false)
         setDisconnectError('')
         setConfirmDisc(false)
+        setAction(null)
+        setActionError('')
+        setNotice('')
         setView('account')
       }
 
@@ -917,6 +1170,98 @@ window.__ModuleLoader__.load({
         setDisconnectError('')
         setConfirmDisc(false)
         setView('main')
+      }
+
+      const actionKeyOf = (next) => next.type + ':' + (next.item ? String(next.item.id || next.item.number || '') : '')
+
+      const beginAction = (next) => {
+        if (actionBusy) return
+        setAction(next)
+        setActionError('')
+        setNotice('')
+      }
+
+      const cancelAction = () => {
+        if (actionBusy) return
+        setAction(null)
+        setActionError('')
+      }
+
+      const applyLocalListUpdate = (updater) => {
+        const currentKey = repoKey + '|' + tab + '|' + effectiveState
+        setList(prev => (prev.key === currentKey ? { ...prev, items: updater(prev.items) } : prev))
+      }
+
+      const submitAction = async (values) => {
+        if (!action || actionBusy) return
+        const parts = parseRepoKey(repoKey)
+        if (parts === null) {
+          setActionError(t('errBadRequest'))
+          return
+        }
+        const owner = parts[0]
+        const repoName = parts[1]
+        setActionBusy(true)
+        setActionError('')
+        try {
+          let message = ''
+          if (action.type === 'createIssue') {
+            const result = await apiRequest('issues/create', { method: 'POST', body: { owner, repo: repoName, title: values.title, body: values.body } })
+            message = t('noticeIssueCreated') + ' #' + result.issue.number
+            if (filter === 'open' || filter === 'all') {
+              const viewer = status.phase === 'ready' && status.data.user ? status.data.user : null
+              const created = {
+                number: result.issue.number,
+                title: result.issue.title,
+                state: result.issue.state || 'open',
+                user: viewer ? { login: viewer.login || '', avatarUrl: viewer.avatarUrl || '', htmlUrl: viewer.htmlUrl || '' } : null,
+                comments: 0,
+                labels: [],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                htmlUrl: result.issue.htmlUrl || '',
+              }
+              applyLocalListUpdate(items => (items.some(item => item.number === created.number) ? items : [created, ...items]))
+            }
+          } else if (action.type === 'comment') {
+            const number = action.item.number
+            await apiRequest('issues/comment', { method: 'POST', body: { owner, repo: repoName, number, body: values.body } })
+            message = t('noticeCommentAdded') + ' #' + number
+            applyLocalListUpdate(items => items.map(item => (item.number === number ? { ...item, comments: (Number(item.comments) || 0) + 1 } : item)))
+          } else if (action.type === 'close' || action.type === 'reopen') {
+            const state = action.type === 'close' ? 'closed' : 'open'
+            const number = action.item.number
+            const result = await apiRequest('issues/state', { method: 'POST', body: { owner, repo: repoName, number, state } })
+            const actualState = result.state === 'closed' || result.state === 'open' ? result.state : state
+            message = (actualState === 'closed' ? t('noticeClosed') : t('noticeReopened')) + ' #' + number
+            applyLocalListUpdate(items => {
+              if (filter === 'all') return items.map(item => (item.number === number ? { ...item, state: actualState } : item))
+              if ((filter === 'open' && actualState === 'closed') || (filter === 'closed' && actualState === 'open')) return items.filter(item => item.number !== number)
+              return items
+            })
+          } else if (action.type === 'merge') {
+            const number = action.item.number
+            await apiRequest('pulls/merge', { method: 'POST', body: { owner, repo: repoName, number, method: values.method } })
+            message = t('noticeMerged') + ' #' + number
+            applyLocalListUpdate(items => {
+              if (filter === 'all') return items.map(item => (item.number === number ? { ...item, state: 'closed', mergedAt: new Date().toISOString() } : item))
+              return items.filter(item => item.number !== number)
+            })
+          } else if (action.type === 'rerun' || action.type === 'cancelRun') {
+            const runId = action.item.id
+            await apiRequest(action.type === 'rerun' ? 'runs/rerun' : 'runs/cancel', { method: 'POST', body: { owner, repo: repoName, runId } })
+            message = (action.type === 'rerun' ? t('noticeRerun') : t('noticeCancelRun')) + ' #' + action.item.number
+            if (action.type === 'rerun') {
+              applyLocalListUpdate(items => items.map(item => (item.id === runId ? { ...item, status: 'queued', conclusion: '' } : item)))
+            }
+          }
+          setAction(null)
+          setNotice(message)
+        } catch (error) {
+          setActionError(errorText(error, t))
+        } finally {
+          setActionBusy(false)
+        }
       }
 
       const rootStyle = { display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }
@@ -984,7 +1329,10 @@ window.__ModuleLoader__.load({
                 h('button', {
                   key: value, type: 'button', className: 'ghp-seg-btn' + (filter === value ? ' ghp-seg-btn-active' : ''),
                   'aria-pressed': filter === value ? 'true' : 'false', onClick: () => setFilter(value),
-                }, label))))
+                }, label))),
+            tab === 'issues'
+              ? h('button', { type: 'button', className: 'ghp-btn ghp-btn-accent ghp-btn-sm', disabled: actionBusy, onClick: () => beginAction({ type: 'createIssue' }) }, t('newIssue'))
+              : null)
         } else if (visibleList.phase === 'ready' && visibleList.totalCount !== null) {
           filterRow = h('div', { className: 'ghp-filter-row' },
             h('span', { className: 'ghp-meta-text' }, t('runsTotal') + ': ' + visibleList.totalCount))
@@ -1043,11 +1391,16 @@ window.__ModuleLoader__.load({
                     onClick: () => setTab(id),
                   }, label))),
               filterRow,
+              notice ? h('div', { className: 'ghp-flash ghp-flash-success', role: 'status' }, notice) : null,
+              action ? h(ActionPanel, {
+                key: actionKeyOf(action), t, action, busy: actionBusy, error: actionError,
+                onSubmit: submitAction, onCancel: cancelAction,
+              }) : null,
               h('div', { className: 'ghp-scroll', id: tabPanelId, role: 'tabpanel', 'aria-labelledby': tabButtonId(tab), tabIndex: -1 },
                 h(ListBody, {
                   t, list: visibleList, tab, filter: effectiveState,
                   onRetry: () => setRefreshTick(value => value + 1),
-                  onLoadMore: loadMore, loadingMore,
+                  onLoadMore: loadMore, loadingMore, onAction: beginAction,
                 })))
             : null)
       }

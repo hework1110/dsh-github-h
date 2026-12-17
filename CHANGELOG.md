@@ -2,6 +2,24 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.1.0] - 2026-12-17
+
+### 新增（从只读升级为可选择写入）
+
+- **新建 Issue**：Issues 页签的「新建 Issue」按钮，填写标题与可选正文，确认后创建。
+- **评论**：Issue / Pull request 卡片上的「评论」按钮，内联编辑并发表评论。
+- **关闭 / 重新打开**：Issue / Pull request 卡片上的状态操作，带确认。
+- **合并 Pull request**：打开中的非草稿 PR 可合并，可选 merge commit / squash / rebase 并确认。
+- **Actions 进阶操作**：已完成运行可以「重跑」，排队中 / 运行中的运行可以「取消运行」，均带确认。
+- 所有写操作仅在用户点击并在面板中确认后发出；成功后显示提示并自动刷新列表；失败时在表单内显示 GitHub 错误详情（如权限不足、合并冲突、分支保护）。
+- Host 新增写接口：`POST /dsh-github-h/api/issues/create`、`/issues/comment`、`/issues/state`、`/pulls/merge`、`/runs/rerun`、`/runs/cancel`；新增错误码 `conflict`（GitHub 405/409）。
+- 新增离线写操作契约测试 `tests/write-operations.test.sh`（10 项），并纳入 `npm test` / CI。
+
+### 变更
+
+- 文档、插件描述与 Token 权限表更新：只读浏览需要读权限；写操作需要对应写权限（细粒度 Token 的 Issues / Pull requests / Actions 需 Read and write）。
+- 写操作可能以 DSH 共享凭据 `github/default` 的账号身份执行（若未保存本插件 Token）；建议在面板保存自己的 Token。
+
 ## [1.0.1] - 2026-12-17
 
 ### 变更
@@ -31,5 +49,6 @@
 - 仅在 DSH 0.3.0-rc.3 desktop profile 上实测；其它 DSH 版本、Web profile、macOS / Linux 真机未逐一验证。
 - 未发布到 npm（`private: true`），通过 GitHub 仓库 / 安装脚本 / 本地目录分发。
 
+[1.1.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.1.0
 [1.0.1]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.0.1
 [1.0.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.0.0

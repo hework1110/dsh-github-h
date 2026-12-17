@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/hework1110/dsh-github-h/actions/workflows/ci.yml/badge.svg)](https://github.com/hework1110/dsh-github-h/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.0.1-informational)
+![Version](https://img.shields.io/badge/version-1.1.0-informational)
 
-给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）官方右侧栏加一个只读的 **GitHub 工作台**：用 Personal Access Token 连接 GitHub，在一个面板里查看仓库的 **Issues**、**Pull requests** 和 **Actions** 运行记录。
+给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）官方右侧栏加一个 **GitHub 工作台**：用 Personal Access Token 连接 GitHub，在一个面板里查看并操作仓库的 **Issues**、**Pull requests** 和 **Actions** 运行记录。
 
 ![GitHub 工作台实际运行截图：Issues、Pull requests、Actions](docs/images/panel-overview.png)
 
@@ -14,11 +14,16 @@
 
 - **右侧栏工作台**：在官方右侧栏注册 `GitHub` 页面；输入框工具行的 **GitHub** 按钮和右侧栏引导页的「GitHub 工作台」都可以打开它。
 - **Issues / Pull requests / Actions**：状态筛选（打开 / 已关闭 / 全部）、加载更多、刷新、点击条目在 GitHub 打开、显示作者、时间、评论数、标签、分支、工作流状态等。
+- **进阶操作（v1.1 新增，写前确认）**：新建 Issue；在 Issue / Pull request 上评论；关闭或重新打开 Issue / PR；合并 PR（可选 merge commit / squash / rebase）；重跑或取消 Actions 运行。写操作只会在你点击按钮并在面板中确认后发出。
 - **仓库选择**：下拉列出账号可访问的最近更新仓库；也可点 `+` 手动输入 `owner/repo`（支持粘贴 `https://github.com/owner/repo`）。
 - **Personal Access Token**：在面板里粘贴、验证并保存；Token 只进入 DSH 本机凭据库，不写入插件配置，不出现在接口响应里，也不在窗口里回显。
-- **只读**：只调用 GitHub 读取接口，不会创建 Issue、评论、合并 PR 或触发工作流。
+- **权限决定能力**：浏览只需要读权限；要使用写操作，Token 需具备对应的写权限（见下方权限表）。插件不会在后台自动执行任何写操作。
 - **零运行时依赖、无需构建**：一个 bundle 包（Host 半 + Client 半 + 两个 locale JSON + 图标）。
 - 中英文界面，样式只使用 DSH 的主题 token。
+
+写操作示例（新建 Issue；评论 / 关闭 / 合并 / 重跑 / 取消都在各自卡片下方的操作按钮里）：
+
+![新建 Issue 表单的实际运行截图](docs/images/panel-new-issue.png)
 
 ## 安装
 
@@ -59,14 +64,15 @@ sh install.sh
 1. 点击输入框工具行的 **GitHub** 按钮，或打开右侧栏，在引导页点击 **GitHub 工作台**。
 2. 首次使用：粘贴 GitHub Personal Access Token，点击 **连接**。插件会先向 GitHub 的 `GET /user` 验证身份并显示你的 GitHub 账号。
 3. 顶部选择仓库（或点 `+` 输入 `owner/repo`），在 **Issues / Pull requests / Actions** 之间切换、筛选、加载更多、刷新。
-4. 右上角钥匙按钮打开 **GitHub 账户**：更换 Token、断开连接（只删除本插件保存的 Token；不会撤销 GitHub 上的令牌）。
+4. 进阶操作：Issues 页签点击 **新建 Issue**；每个 Issue / PR 卡片底部的 **评论 / 关闭 / 重新打开 / 合并**；Actions 卡片的 **重跑 / 取消运行**。点击后会在列表上方出现表单或确认框，确认后才会向 GitHub 写入；成功后有绿色提示并自动刷新列表。
+5. 右上角钥匙按钮打开 **GitHub 账户**：更换 Token、断开连接（只删除本插件保存的 Token；不会撤销 GitHub 上的令牌）。
 
 ### Token 权限
 
 | 类型 | 创建入口 | 至少需要的权限 |
 |---|---|---|
-| 经典 Token（Classic） | <https://github.com/settings/tokens/new?scopes=repo> | `repo` 范围（可读取公有 / 私有仓库的 Issues、Pull requests、Actions） |
-| 细粒度 Token（Fine-grained） | <https://github.com/settings/personal-access-tokens/new> | 目标仓库的 **Issues: Read**、**Pull requests: Read**、**Actions: Read**，以及基础 **Metadata: Read** |
+| 经典 Token（Classic） | <https://github.com/settings/tokens/new?scopes=repo> | `repo` 范围（可使用公有 / 私有仓库的 Issues、Pull requests、Actions 读写操作；只读浏览可只申请读取范围） |
+| 细粒度 Token（Fine-grained） | <https://github.com/settings/personal-access-tokens/new> | 只读浏览：**Issues / Pull requests / Actions: Read** + **Metadata: Read**；要写：上述三项改为 **Read and write** |
 
 建议给 Token 设置过期时间与用途备注。插件**不会**读取 `.env` 或环境变量里的 `GITHUB_TOKEN`；只通过面板表单接收 Token。
 
@@ -74,15 +80,15 @@ sh install.sh
 
 - **Token 存放位置**：由 Host 通过 `ctx.credentials.modifyRecord()` 写入 DSH 凭据库的记录 `dsh-github-h/token`，不进插件配置、不进源码、不进会话日志。
 - **Token 发给谁**：只由 Host 进程作为 `Authorization: Bearer` 发往 `https://api.github.com`。浏览器端只访问 DSH 自身认证的 `/dsh-github-h/api/*` 路由，响应带 `Cache-Control: no-store`，Token 不出现在任何响应里。
-- **已有 GitHub 凭据**：若 DSH 凭据库里有其他插件保存的 `github/default`，在未保存本插件 Token 时会只读复用它；在面板保存自己的 Token 后优先使用自己的。断开只删除 `dsh-github-h/token`，不会修改或删除共享凭据。
-- **只读**：GitHub REST 客户端只发送 `GET` 请求（另有 `/user` 身份验证用的 `GET`）。没有写入 GitHub 的能力。
+- **已有 GitHub 凭据**：若 DSH 凭据库里有其他插件保存的 `github/default`，在未保存本插件 Token 时会复用它（包括在确认后用于写操作，以该凭据对应账号身份执行）；在面板保存自己的 Token 后优先使用自己的。断开只删除 `dsh-github-h/token`，不会修改或删除共享凭据。
+- **写操作**：除 `GET` 请求外，只会在你主动点击并确认后由 Host 发送写请求：`POST` 创建 Issue、评论与重跑/取消 Actions，`PATCH` 关闭/重新打开 Issue/PR，`PUT` 合并 PR。没有删除仓库、删分支、改仓库设置或强制推送等操作。写操作全部通过 `https://api.github.com` 完成，且需要你的 Token 本身具备写权限。
 - **排障提示**：不要把 Token 贴进 Issue、聊天或截图。怀疑泄露时立即到 GitHub 设置里撤销旧 Token 并重新生成。
 
 更完整的访问模型与数据边界见 [docs/security-privacy.md](docs/security-privacy.md)；漏洞报告方式见 [SECURITY.md](SECURITY.md)。
 
 ## 已知限制
 
-- 只读，没有创建 Issue、评论、合并 PR、重跑 Actions 等写操作。
+- 写操作限于：新建 Issue、评论、关闭 / 重新打开 Issue 或 PR、合并 PR、重跑 / 取消 Actions 运行。不支持编辑已有 Issue/PR 正文、修改标签 / 指派人、创建 PR 或分支、删除仓库 / 分支等。
 - Actions 只显示最近运行记录（每页 20 条），不含日志正文与产物；点击后在 GitHub 查看。
 - 仓库下拉最多列出账号最近更新的 50 个仓库；其它仓库用 `+` 手动输入 `owner/repo`。
 - 插件依赖 DSH Web 的同源认证页面；本机 DSH 页面能正常加载时，插件的 `/dsh-github-h/api/*` 路由使用同一认证。不是匿名可访问的接口。
@@ -93,7 +99,8 @@ sh install.sh
 ## 验证状态
 
 - 实际运行：在 DSH `0.3.0-rc.3` desktop profile 中安装并验证了账号连接、仓库选择、Issues / Pull requests / Actions 的真实 GitHub 数据、Token 保存 / 断开 / 重新连接、凭据回退与空状态。
-- 自动化：`npm run check`、`npm test`（鉴权、面板数据、错误处理三组离线契约测试）、Unix 安装脚本冒烟测试、PowerShell 安装器隔离测试；GitHub Actions 会在 push / PR 时运行它们。
+- 写操作（v1.1）：在真实仓库里通过面板验证了新建 Issue、评论、关闭 / 重新打开，以及在 Actions 页签对最新 CI 运行发起「重跑」（GitHub 产生第 2 次 attempt 并成功）。合并 PR 与取消 Actions 由离线契约测试和界面模拟测试覆盖，尚未在真实 PR / 运行上执行。
+- 自动化：`npm run check`、`npm test`（鉴权、面板数据、错误处理、写操作四组离线契约测试）、Unix 安装脚本冒烟测试、PowerShell 安装器隔离测试；GitHub Actions 会在 push / PR 时运行它们。
 - 安装脚本的测试使用隔离的临时目录与合成 DSH profile，不读写真实 `~/.dsh` 与真实凭据。**没有**在全新机器上做过真实安装；macOS / Linux 真机与 DSH Web profile 未验证。
 
 ## 开发与测试

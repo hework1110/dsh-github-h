@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "GitHub 工作台",
-    "description": "在 DSH 官方右侧栏加入 GitHub 工作台。用 Personal Access Token 连接（Token 保存在本机 DSH 凭据库），查看仓库的 Issues、Pull requests 与 Actions 运行记录。可从输入框旁的 GitHub 按钮或右侧栏引导页打开；只读取数据，不向 GitHub 写入任何内容。"
+    "description": "在 DSH 官方右侧栏加入 GitHub 工作台。用 Personal Access Token 连接（Token 保存在本机 DSH 凭据库），查看仓库的 Issues、Pull requests 与 Actions 运行记录；并可新建 Issue、评论、关闭/重开、合并 PR、重跑或取消 Actions。写操作需要 Token 具备对应写权限，且只在你点击并确认后执行。可从输入框旁的 GitHub 按钮或右侧栏引导页打开。"
   }
 }

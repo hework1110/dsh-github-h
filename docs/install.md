@@ -72,7 +72,7 @@ sh install.sh
 3. 粘贴 GitHub Personal Access Token → **连接**。看到 GitHub 账号名与「已连接」即认证成功。
 4. 选择仓库（或 `+` 输入 `owner/repo`），能加载 Issues / Pull requests / Actions 中任一页签数据即安装成功。
 
-Token 权限与创建入口见 [README 的 Token 权限表](../README.md#token-权限)。
+写操作（新建 Issue、评论、关闭/重开、合并 PR、重跑/取消 Actions）需要 Token 具备对应写权限；只读浏览可只授予读取权限。Token 权限与创建入口见 [README 的 Token 权限表](../README.md#token-权限)。
 
 ## 更新
 

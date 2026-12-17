@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 status=0
-for suite in tests/auth.test.sh tests/panel-data.test.sh tests/error-handling.test.sh; do
+for suite in tests/auth.test.sh tests/panel-data.test.sh tests/error-handling.test.sh tests/write-operations.test.sh; do
   printf '\n===== %s =====\n' "$suite"
   if bash "$suite"; then
     printf 'OK: %s\n' "$suite"

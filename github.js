@@ -13,7 +13,7 @@ const REQUEST_TIMEOUT_MS = 20000
 
 /** Credential record written by this plugin when the user pastes a PAT. */
 export const OWN_RECORD_KEY = 'dsh-github-h/token'
-/** A GitHub credential some other DSH plugin already saved; reused read-only when present. */
+/** A GitHub credential some other DSH plugin already saved; reused when this plugin has no own token. */
 export const SHARED_RECORD_KEY = 'github/default'
 
 const OWNER_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
@@ -97,6 +97,11 @@ function toGitHubError(status, data, text) {
       httpStatus: 404, detail, githubStatus: status,
     })
   }
+  if (status === 405 || status === 409) {
+    return new GitHubPanelError('conflict', 'GitHub 无法完成这次修改（可能状态已变化或存在冲突）。', {
+      httpStatus: 409, detail, githubStatus: status,
+    })
+  }
   if (status === 422) {
     return new GitHubPanelError('validation', 'GitHub 拒绝了这次请求。', {
       httpStatus: 422, detail, githubStatus: status,
@@ -168,6 +173,27 @@ function normalizeState(state) {
 function normalizePage(page) {
   const value = Number(page)
   return Number.isFinite(value) && value >= 1 ? Math.min(Math.floor(value), 100) : 1
+}
+
+function normalizeNumber(value) {
+  const number = Number(value)
+  if (!Number.isInteger(number) || number < 1) throw badRequest('bad-request', '编号不正确。')
+  return number
+}
+
+function requiredText(value, label, max) {
+  const text = typeof value === 'string' ? value.trim() : ''
+  if (text === '') throw badRequest('bad-request', `${label}不能为空。`)
+  if (text.length > max) throw badRequest('bad-request', `${label}不能超过 ${max} 个字符。`)
+  return text
+}
+
+function optionalText(value, label, max) {
+  if (value === undefined || value === null) return ''
+  if (typeof value !== 'string') throw badRequest('bad-request', `${label}格式不正确。`)
+  const text = value.trim()
+  if (text.length > max) throw badRequest('bad-request', `${label}不能超过 ${max} 个字符。`)
+  return text
 }
 
 function hasNextLink(linkHeader) {
@@ -431,5 +457,89 @@ export function createGitHubPanelService(ctx) {
     }
   }
 
-  return { status, connect, disconnect, listRepos, getRepo, listIssues, listPulls, listRuns }
+  // ------------------------------------------------------------ write actions
+
+  async function createIssue(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const title = requiredText(options.title, 'Issue 标题', 256)
+    const body = optionalText(options.body, 'Issue 正文', 65536)
+    const { token } = await requireToken()
+    const payload = { title }
+    if (body !== '') payload.body = body
+    const { data } = await githubRequest(token, 'POST', `${base}/issues`, payload)
+    if (!data || typeof data.number !== 'number') {
+      throw new GitHubPanelError('github-error', 'GitHub 返回了无法识别的 Issue。')
+    }
+    return {
+      issue: {
+        number: data.number,
+        title: cleanText(data.title, 300),
+        state: data.state === 'closed' ? 'closed' : 'open',
+        htmlUrl: data.html_url || '',
+      },
+    }
+  }
+
+  async function addComment(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const number = normalizeNumber(options.number)
+    const body = requiredText(options.body, '评论内容', 65536)
+    const { token } = await requireToken()
+    const { data } = await githubRequest(token, 'POST', `${base}/issues/${number}/comments`, { body })
+    return {
+      comment: {
+        id: data && data.id !== undefined ? data.id : null,
+        htmlUrl: data && typeof data.html_url === 'string' ? data.html_url : '',
+      },
+    }
+  }
+
+  async function setIssueState(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const number = normalizeNumber(options.number)
+    if (options.state !== 'open' && options.state !== 'closed') {
+      throw badRequest('bad-request', 'Issue 状态不正确。')
+    }
+    const { token } = await requireToken()
+    const { data } = await githubRequest(token, 'PATCH', `${base}/issues/${number}`, { state: options.state })
+    return { number, state: data && (data.state === 'closed' || data.state === 'open') ? data.state : options.state }
+  }
+
+  async function mergePull(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const number = normalizeNumber(options.number)
+    const method = typeof options.method === 'string' ? options.method : 'merge'
+    if (method !== 'merge' && method !== 'squash' && method !== 'rebase') {
+      throw badRequest('bad-request', '不支持的合并方式。')
+    }
+    const { token } = await requireToken()
+    const { data } = await githubRequest(token, 'PUT', `${base}/pulls/${number}/merge`, { merge_method: method })
+    if (!data || data.merged !== true) {
+      throw new GitHubPanelError('validation', 'GitHub 没有合并这个 Pull request。', {
+        httpStatus: 422, detail: cleanText(data && data.message, 220),
+      })
+    }
+    return { merged: true, sha: typeof data.sha === 'string' ? data.sha : '', message: cleanText(data.message, 160) }
+  }
+
+  async function rerunRun(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const runId = normalizeNumber(options.runId)
+    const { token } = await requireToken()
+    await githubRequest(token, 'POST', `${base}/actions/runs/${runId}/rerun`)
+    return { runId, requested: true }
+  }
+
+  async function cancelRun(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const runId = normalizeNumber(options.runId)
+    const { token } = await requireToken()
+    await githubRequest(token, 'POST', `${base}/actions/runs/${runId}/cancel`)
+    return { runId, requested: true }
+  }
+
+  return {
+    status, connect, disconnect, listRepos, getRepo, listIssues, listPulls, listRuns,
+    createIssue, addComment, setIssueState, mergePull, rerunRun, cancelRun,
+  }
 }

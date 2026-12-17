@@ -20,6 +20,7 @@
 - 成功响应统一 `{ ok: true, ... }`；失败响应 `{ ok: false, error: { code, message, detail? } }`，并映射到合适的 HTTP 状态码。错误码稳定，便于客户端本地化。
 - `listIssues` 会自动跳过只含 PR 的 GitHub issues 页（GitHub 的 `/issues` 会混入 PR）；返回的 `page` 是最后消费到的页码，客户端加载更多时从 `page + 1` 继续。
 - 凭据读顺序：`dsh-github-h/token` → 只读回退 `github/default`；`connect` 只写前者；`disconnect` 只删前者。
+- 写操作：`createIssue`、`addComment`、`setIssueState`、`mergePull`、`rerunRun`、`cancelRun`（均由 `index.js` 的 POST 路由暴露，参数校验失败时不发网络请求）。`toGitHubError` 把 405/409 归为 `conflict`，422 为 `validation`，403 为 `forbidden`。
 
 ### Client 注册
 
@@ -49,17 +50,18 @@ npm test
 | `tests/auth.test.sh` | Token 缺失 / 格式非法 / 401 / 已保存失效 / 连接成功 / 共享凭据回退（6 项） |
 | `tests/panel-data.test.sh` | 账号、仓库、Issue/PR/Actions 字段映射、分页、PR 过滤、标签截断、跳过纯 PR 页（9 项） |
 | `tests/error-handling.test.sh` | 429 / 403 限流 / 超时 / 网络错误 / 5xx / 坏负载 / 401 / 404 / 422（15 项） |
+| `tests/write-operations.test.sh` | 新建 Issue、评论、关闭/重开、合并 PR、重跑/取消 Actions 的请求方法/路径/请求体、输入校验与写错误码映射（10 项） |
 | `tests/install-sh.test.sh` | `install.sh` 在临时 HOME 与本地 git 夹具上的全新安装、profile 注册、备份、链接、重复执行幂等、--help 与错误目录处理 |
 | `tests/install-ps1.test.ps1` | `install.ps1` 在隔离临时目录的 Windows PowerShell 冒烟：克隆、注册、链接、备份、重复执行幂等 |
 
-`tests/run-core-tests.sh` 是前三组的总入口，逐个执行并汇总退出码；`npm test` 通过 `tests/run-tests.mjs` 自动寻找可用的 bash（Windows 上会查找 Git Bash）。
+`tests/run-core-tests.sh` 是前四组的总入口，逐个执行并汇总退出码；`npm test` 通过 `tests/run-tests.mjs` 自动寻找可用的 bash（Windows 上会查找 Git Bash）。
 
 ## CI 与发布
 
 - `.github/workflows/ci.yml`：push / PR 到 `main` 运行核心测试与 Linux / Windows 安装器检查。
 - `.github/workflows/security.yml`：gitleaks 密钥扫描（全历史）。
 - 发版步骤：更新 `package.json` 的 `version`、`VERSION` 的首行、`CHANGELOG.md`，确认 `npm run check` 与 `npm test` 通过，打 `vX.Y.Z` 标签并推送；如仓库仍为 private，先在 GitHub Settings 确认可见性。
-- 版本：当前 `1.0.1`，SemVer。`package.json` 是版本唯一来源，`VERSION` 为其副本（单行）。
+- 版本：当前 `1.1.0`，SemVer。`package.json` 是版本唯一来源，`VERSION` 为其副本（单行）。
 - 提交信息建议使用 Conventional Commits；不要在提交、截图或 Issue 里包含 Token 与个人路径。
 
 ## 截图

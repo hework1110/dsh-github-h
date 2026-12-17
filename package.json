@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-h",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "description": "DSH right-sidebar GitHub workbench: connect with a Personal Access Token and browse a repository's Issues, Pull requests, and Actions runs.",
   "type": "module",
