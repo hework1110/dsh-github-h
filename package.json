@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-h",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "DSH right-sidebar GitHub workbench: browse and search issues, pull requests and Actions; read details; edit, comment, review, merge, dispatch workflows and manage runs with a Personal Access Token.",
   "type": "module",
   "main": "index.js",

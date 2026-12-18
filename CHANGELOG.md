@@ -2,6 +2,23 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.1] - 2026-12-18
+
+### 新增
+
+- **Actions 运行详情在面板内展开**：点击运行卡片展开运行摘要（分支、触发事件、触发者、提交、尝试次数、创建 / 更新时间）以及 Jobs 与步骤状态；再次点击收起。
+- 运行卡片不再点击即跳转 GitHub；每张卡片操作区始终有明确的「在 GitHub 打开 ↗」外链，需主动点击才打开 GitHub（日志与产物仍在 GitHub 查看）。
+- Host 新增只读接口 `GET /dsh-github-h/api/run-detail`（`getRunDetail`），读取单个运行与 `jobs?filter=latest`；Jobs 接口失败时仍展示运行信息并标记 `jobsUnavailable`。
+
+### 修复
+
+- 避免误点 Actions 运行卡片后跳转 GitHub 并遇到浏览器会话 2FA 重定向页面；展开详情、重跑 / 取消运行等操作均留在面板内。
+
+### 测试
+
+- `tests/extended-operations.test.sh` 增至 12 项，新增运行详情 / Jobs / 步骤映射与 Jobs 不可用降级测试。
+- `tests/client-ui.test.mjs` 增加断言：运行卡片不是外链、点击展开显示 Jobs 与步骤、显式外链属性正确、可收起。
+
 ## [1.2.0] - 2026-12-18
 
 ### 新增
@@ -80,6 +97,7 @@
 - 仅在 DSH 0.3.0-rc.3 desktop profile 上实测；其它 DSH 版本、Web profile、macOS / Linux 真机未逐一验证。
 - 未发布到 npm（`private: true`），通过 GitHub 仓库 / 安装脚本 / 本地目录分发。
 
+[1.2.1]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.2.1
 [1.2.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.2.0
 [1.1.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.1.0
 [1.0.1]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.0.1

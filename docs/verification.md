@@ -21,8 +21,8 @@
 ## 自动化测试
 
 - `npm run check`：`scripts/build-client.mjs --check`（源码分片与 `client.js` 一致）与三个入口语法检查通过。
-- `npm test`：鉴权、面板数据、错误处理、写操作、扩展操作五组离线契约测试全部通过；扩展操作 11 项包含共享凭据写拒绝、Search 过滤、详情、编辑、评审、草稿切换、工作流触发、重跑失败任务、合并状态与额度查询。
-- `npm run test:ui`：jsdom + React 渲染真实 `client.js` 的 Workbench，5 项交互测试全部通过，覆盖：列表操作与 PR 合并阻断、详情与编辑、搜索筛选、创建 / 评论 / 关闭与本地审计、评审 / 草稿 / 合并 / 触发工作流 / 重跑失败任务、共享凭据锁定写按钮、英文界面与 focus 刷新。
+- `npm test`：鉴权、面板数据、错误处理、写操作、扩展操作五组离线契约测试全部通过；扩展操作 12 项包含共享凭据写拒绝、Search 过滤、详情、编辑、评审、草稿切换、工作流触发、重跑失败任务、合并状态、额度查询与运行详情 Jobs / 步骤。
+- `npm run test:ui`：jsdom + React 渲染真实 `client.js` 的 Workbench，5 项交互测试全部通过，覆盖：列表操作与 PR 合并阻断、详情与编辑、搜索筛选、创建 / 评论 / 关闭与本地审计、评审 / 草稿 / 合并 / 触发工作流 / 重跑失败任务、运行卡片展开详情与显式外链、共享凭据锁定写按钮、英文界面与 focus 刷新。
 - `tests/install-sh.test.sh` 与 `tests/install-ps1.test.ps1`：在隔离临时目录与合成 profile 上通过（不触碰真实 `~/.dsh`）。
 
 ## 兼容性视觉冒烟
@@ -36,3 +36,10 @@
 - 浅色主题用的是 DSH token 语义的浅色取值做渲染冒烟，未覆盖 DSH 所有主题 / 缩放组合。
 - npm 发布工作流已就绪，但仓库没有配置 `NPM_TOKEN`，1.2.0 尚未实际发布到 npm。
 - 重跑失败任务（`rerun-failed-jobs`）只有离线契约测试覆盖，没有构造真实失败运行来触发；Actions 日志、diff、行内评审评论等仍跳转 GitHub。
+
+## v1.2.1 追加
+
+- 问题：点击 Actions 运行卡片会直接跳转 GitHub；当浏览器会话需要二次验证时，会被 GitHub 重定向到 Two-factor settings 页面，造成“点运行就跳走”的困扰。
+- 修改：运行卡片改为按钮，点击在面板内展开运行摘要、Jobs 与步骤状态；`getRunDetail` 增加 `/run-detail` 只读接口；每张运行卡片底部始终有明确的「在 GitHub 打开 ↗」链接，用户主动点击才打开 GitHub（日志仍需在 GitHub 查看）。
+- 真实 API 验证：对真实 CI 运行 `50210022299` 调用 `getRunDetail`，返回 4 个 Jobs 与完整步骤；对被取消的 `Publish` 运行 `50209780408` 也返回 1 个 Job（completed / cancelled）和步骤，面板可展开查看。
+- 自动化验证：扩展操作测试增至 12 项；jsdom UI 测试断言运行卡片不是外链、点击展开详情显示 Jobs / 步骤、外链存在且指向 `/actions/runs/123`，并可再次点击收起。

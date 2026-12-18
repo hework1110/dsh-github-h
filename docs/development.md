@@ -25,6 +25,7 @@
 - 凭据读顺序：`dsh-github-h/token` → 只读回退 `github/default`；`connect` 只写前者；`disconnect` 只删前者。**写操作只允许前者**：`requireWriteToken()` 遇到共享凭据会返回 `write-requires-own-token`（403），不会向 GitHub 发请求。
 - 写操作：`createIssue`、`addComment`、`setIssueState`、`mergePull`、`rerunRun`、`cancelRun`、`rerunFailedRun`、`updateItem`、`submitReview`、`setPullDraft`、`dispatchWorkflow`（均由 `index.js` 的 POST 路由暴露，参数校验失败时不发网络请求）。`toGitHubError` 把 405/409 归为 `conflict`，422 为 `validation`，403 为 `forbidden`。
 - 只读扩展：`getIssueDetail`（正文 / 评论 / 时间线 / PR 信息）、`getPullStatus` / `listPullStatuses`（`mergeable`、`mergeable_state`、check-runs、最新评审、`canMerge`）、`listWorkflows`、`getRateLimit`。
+- Actions 运行详情：`getRunDetail` 读取单个运行及 `jobs?filter=latest`，映射 Jobs 与步骤状态；Jobs 接口失败时仍返回运行信息并标记 `jobsUnavailable`。
 - 合并安全：`getPullStatus` 只有在 PR 打开、非草稿、未合并、`mergeable === true`、状态在 `clean` / `unstable` / `has_hooks` 中、Checks 非 failure、无请求修改时返回 `canMerge: true`；`mergePull` 接受 `sha` 并随 `PUT /pulls/{n}/merge` 发送。
 - GraphQL 仅用于 REST 没有的草稿 / 就绪 mutation（`convertPullRequestToDraft` / `markPullRequestReadyForReview`）。
 
@@ -61,8 +62,8 @@ npm run test:ui
 | `tests/panel-data.test.sh` | 账号、仓库、Issue/PR/Actions 字段映射、分页、PR 过滤、标签截断、跳过纯 PR 页（9 项） |
 | `tests/error-handling.test.sh` | 429 / 403 限流 / 超时 / 网络错误 / 5xx / 坏负载 / 401 / 404 / 422（15 项） |
 | `tests/write-operations.test.sh` | 新建 Issue、评论、关闭/重开、合并 PR、重跑/取消 Actions 的请求方法/路径/请求体、输入校验与写错误码映射（10 项） |
-| `tests/extended-operations.test.sh` | 共享凭据写拒绝、Search 过滤、详情、编辑（Issue / PR 双端点）、评审、草稿切换、工作流列表 / 触发、重跑失败任务、合并状态聚合、额度查询（11 项） |
-| `tests/client-ui.test.mjs` | jsdom + React 界面交互：列表操作、合并阻断、详情与编辑、搜索筛选、创建 / 评论 / 关闭与审计、评审 / 草稿 / 合并 / 触发 / 重跑失败、共享凭据锁定、英文界面与焦点刷新（5 项） |
+| `tests/extended-operations.test.sh` | 共享凭据写拒绝、Search 过滤、详情、编辑（Issue / PR 双端点）、评审、草稿切换、工作流列表 / 触发、重跑失败任务、合并状态聚合、额度查询、运行详情与 Jobs / 步骤（12 项） |
+| `tests/client-ui.test.mjs` | jsdom + React 界面交互：列表操作、合并阻断、详情与编辑、搜索筛选、创建 / 评论 / 关闭与审计、评审 / 草稿 / 合并 / 触发 / 重跑失败、运行卡片展开详情 / 显式外链、共享凭据锁定、英文界面与焦点刷新（5 项） |
 | `tests/install-sh.test.sh` | `install.sh` 在临时 HOME 与本地 git 夹具上的全新安装、profile 注册、备份、链接、重复执行幂等、--help 与错误目录处理 |
 | `tests/install-ps1.test.ps1` | `install.ps1` 在隔离临时目录的 Windows PowerShell 冒烟：克隆、注册、链接、备份、重复执行幂等 |
 
@@ -75,7 +76,7 @@ npm run test:ui
 - `.github/workflows/publish.yml`：GitHub Release 发布后（或手动触发）在存在 `NPM_TOKEN` Secret 时执行 `npm publish --provenance --access public`；未配置 Secret 时跳过并记录。由 `release.yml` 用 `GITHUB_TOKEN` 自动创建的 Release 不会触发 `release: published`，此时可手动运行 Publish workflow。
 - `.github/workflows/security.yml`：gitleaks 密钥扫描（全历史）。
 - 发版步骤：更新 `package.json` 的 `version`、`VERSION` 的首行、`CHANGELOG.md`，确认 `npm run check`、`npm test`、`npm run test:ui` 通过，提交后打 `vX.Y.Z` 标签并推送；`release.yml` 会自动创建 Release（如尚未创建）。需要 npm 发布时，在仓库 Secrets 配置 `NPM_TOKEN`。
-- 版本：当前 `1.2.0`，SemVer。`package.json` 是版本唯一来源，`VERSION` 为其副本（单行）；`package-lock.json` 需与 `package.json` 同步。
+- 版本：当前 `1.2.1`，SemVer。`package.json` 是版本唯一来源，`VERSION` 为其副本（单行）；`package-lock.json` 需与 `package.json` 同步。
 - 提交信息建议使用 Conventional Commits；不要在提交、截图或 Issue 里包含 Token 与个人路径。
 
 ## 截图

@@ -291,6 +291,22 @@ window.__ModuleLoader__.load({
       rateLimitLabel: "API 剩余",
       rateLimitSearch: "搜索剩余",
       rateLimitUnavailable: "配额未知",
+      runDetailToggle: "展开或收起运行详情",
+      runDetailLoading: "正在加载运行详情…",
+      runDetailError: "加载运行详情失败",
+      runDetailsHeading: "运行详情",
+      runJobsHeading: "任务",
+      runNoJobs: "暂无任务信息",
+      runJobsUnavailable: "任务列表暂时不可用",
+      runDetailBranch: "分支",
+      runDetailEvent: "触发事件",
+      runDetailActor: "触发者",
+      runDetailAttempt: "尝试次数",
+      runDetailCommit: "提交",
+      runDetailCreated: "创建于",
+      runDetailUpdated: "更新于",
+      runDetailSteps: "步骤",
+      runNoSteps: "暂无步骤",
     }
 
     const en = {
@@ -571,6 +587,22 @@ window.__ModuleLoader__.load({
       rateLimitLabel: "API remaining",
       rateLimitSearch: "Search remaining",
       rateLimitUnavailable: "Rate limit unknown",
+      runDetailToggle: "Show or hide run details",
+      runDetailLoading: "Loading run details…",
+      runDetailError: "Failed to load run details",
+      runDetailsHeading: "Run details",
+      runJobsHeading: "Jobs",
+      runNoJobs: "No jobs available",
+      runJobsUnavailable: "Job list is temporarily unavailable",
+      runDetailBranch: "Branch",
+      runDetailEvent: "Event",
+      runDetailActor: "Actor",
+      runDetailAttempt: "Attempt",
+      runDetailCommit: "Commit",
+      runDetailCreated: "Created",
+      runDetailUpdated: "Updated",
+      runDetailSteps: "Steps",
+      runNoSteps: "No steps",
     }
 
     const ERROR_KEY = {
@@ -953,6 +985,23 @@ window.__ModuleLoader__.load({
 .ghp-skeleton-w30 { width: 30%; }
 @keyframes ghp-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 .ghp-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 2px; }
+.ghp-run-chevron { flex: none; margin-left: 2px; color: var(--dsw-alias-label-secondary); font-size: 10px; line-height: 1; }
+.ghp-run-detail { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--dsw-alias-border-l1); }
+.ghp-kv-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 8px; align-items: baseline; font-size: 11px; line-height: 1.45; }
+.ghp-kv-key { color: var(--dsw-alias-label-secondary); white-space: nowrap; }
+.ghp-kv-val { min-width: 0; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.ghp-kv-val code { padding: 0 4px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 4px; background: var(--dsw-alias-bg-layer-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
+.ghp-run-jobs { display: flex; flex-direction: column; gap: 6px; }
+.ghp-job { padding: 7px 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 6px; background: var(--dsw-alias-bg-base); }
+.ghp-job-head { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.ghp-job-head .ghp-dot { margin-top: 4px; }
+.ghp-job-name { flex: 1 1 auto; min-width: 0; color: var(--dsw-alias-label-primary); font-size: 11.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.ghp-step-list { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; padding-left: 14px; }
+.ghp-step { display: flex; align-items: flex-start; gap: 5px; min-width: 0; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.45; }
+.ghp-step .ghp-dot { width: 6px; height: 6px; margin-top: 5px; }
+.ghp-step-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ghp-step-status { flex: none; max-width: 45%; overflow: hidden; color: var(--dsw-alias-label-secondary); font-size: 10.5px; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.ghp-run-detail-error { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { .ghp-spinner, .ghp-pulse, .ghp-skeleton-line { animation: none; } }
 `
 
@@ -962,7 +1011,6 @@ window.__ModuleLoader__.load({
 .ghp-launch-open { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
 .ghp-launch:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
 `
-
     function GitHubGlyph({ size = 22, className }) {
       return h('svg', {
         width: size, height: size, viewBox: '0 0 36 36', fill: 'none', className,
@@ -1137,40 +1185,92 @@ window.__ModuleLoader__.load({
             : null))
     }
 
-    function RunCard({ t, item, onAction, writeLocked }) {
+    function RunCard({ t, item, onAction, writeLocked, runDetail, onToggleRun, onRetryRun }) {
       const info = runStatusInfo(item, t)
       const active = item.status === 'queued' || item.status === 'in_progress' || item.status === 'waiting' || item.status === 'pending' || item.status === 'requested'
       const target = { id: item.id, number: item.number, name: item.name, title: item.title }
       const lockTitle = writeLocked ? t('writeRequiresOwnToken') : undefined
       const canRerunFailed = item.status === 'completed' && ['failure', 'timed_out', 'startup_failure'].includes(item.conclusion)
+      const expanded = Boolean(runDetail && runDetail.id === item.id)
+      const detail = expanded ? runDetail : null
+      const detailReady = detail && detail.phase === 'ready' && detail.data
+      const jobs = detailReady && Array.isArray(detail.data.jobs) ? detail.data.jobs : []
+      const runInfo = detailReady && detail.data.run ? detail.data.run : null
+      const kv = (key, value) => (value === undefined || value === null || value === '' ? null
+        : h(React.Fragment, null, h('span', { className: 'ghp-kv-key' }, t(key)), h('span', { className: 'ghp-kv-val' }, value)))
+      let detailBody = null
+      if (detail && detail.phase === 'loading') {
+        detailBody = h('div', { className: 'ghp-action-text', role: 'status' }, h('span', { className: 'ghp-spinner', 'aria-hidden': true }), ' ' + t('runDetailLoading'))
+      } else if (detail && detail.phase === 'error') {
+        detailBody = h('div', { className: 'ghp-run-detail-error' },
+          h('span', { className: 'ghp-error' }, errorText(detail.error, t)),
+          h('button', { type: 'button', className: 'ghp-btn ghp-btn-sm', onClick: () => onRetryRun(item) }, t('retry')))
+      } else if (detailReady) {
+        detailBody = h(React.Fragment, null,
+          h('div', { className: 'ghp-kv-grid' },
+            kv('runDetailBranch', runInfo && runInfo.branch),
+            kv('runDetailEvent', runInfo && runInfo.event),
+            kv('runDetailActor', runInfo && runInfo.actor && runInfo.actor.login),
+            kv('runDetailCommit', runInfo && runInfo.headSha ? h('code', null, runInfo.headSha) : ''),
+            kv('runDetailAttempt', runInfo && runInfo.attempt ? '#' + runInfo.attempt : ''),
+            kv('runDetailCreated', runInfo && runInfo.createdAt ? relativeTime(runInfo.createdAt, Date.now()) : ''),
+            kv('runDetailUpdated', runInfo && runInfo.updatedAt ? relativeTime(runInfo.updatedAt, Date.now()) : '')),
+          h('div', { className: 'ghp-detail-section-title' }, t('runJobsHeading') + (jobs.length > 0 ? ' (' + jobs.length + ')' : '')),
+          detail.data.jobsUnavailable
+            ? h('div', { className: 'ghp-detail-body-empty' }, t('runJobsUnavailable'))
+            : (jobs.length === 0
+              ? h('div', { className: 'ghp-detail-body-empty' }, t('runNoJobs'))
+              : h('div', { className: 'ghp-run-jobs' },
+                jobs.map(job => {
+                  const jobInfo = runStatusInfo(job, t)
+                  return h('div', { key: job.id, className: 'ghp-job' },
+                    h('div', { className: 'ghp-job-head' },
+                      h(StateDot, { tone: jobInfo.tone, pulse: jobInfo.pulse }),
+                      h('span', { className: 'ghp-job-name' }, job.name),
+                      h('span', { className: 'ghp-chip ghp-chip-' + jobInfo.tone }, jobInfo.text)),
+                    job.steps && job.steps.length > 0
+                      ? h('div', { className: 'ghp-step-list' },
+                        job.steps.map(step => {
+                          const stepInfo = runStatusInfo(step, t)
+                          return h('div', { key: step.number, className: 'ghp-step' },
+                            h(StateDot, { tone: stepInfo.tone, pulse: stepInfo.pulse }),
+                            h('span', { className: 'ghp-step-name' }, step.name),
+                            h('span', { className: 'ghp-step-status', title: stepInfo.text }, stepInfo.text))
+                        }))
+                      : h('div', { className: 'ghp-detail-body-empty' }, t('runNoSteps')))
+                }))))
+      }
       return h('div', { className: 'ghp-item' },
-        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+        h('button', { type: 'button', className: 'ghp-item-main', title: t('runDetailToggle'), 'aria-expanded': expanded ? 'true' : 'false', onClick: () => onToggleRun(item) },
           h('div', { className: 'ghp-item-row' },
             h(StateDot, { tone: info.tone, pulse: info.pulse }),
             h('div', { className: 'ghp-item-title' },
               item.name,
               item.title && item.title !== item.name ? h('div', { className: 'ghp-run-title' }, item.title) : null),
-            h('span', { className: 'ghp-chip ghp-chip-' + info.tone }, info.text)),
+            h('span', { className: 'ghp-chip ghp-chip-' + info.tone }, info.text),
+            h('span', { className: 'ghp-run-chevron', 'aria-hidden': true }, expanded ? '▾' : '▸')),
           h('div', { className: 'ghp-item-meta ghp-run-meta' },
             h('span', null, '#' + item.number),
             item.branch ? h('span', null, item.branch) : null,
             item.event ? h('span', null, item.event) : null,
             h('span', null, relativeTime(item.updatedAt || item.createdAt, Date.now())))),
-        item.status === 'completed' || active
-          ? h('div', { className: 'ghp-actions' },
-            item.status === 'completed'
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
-              : null,
-            canRerunFailed
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerunFailed', item: target }) }, t('actionRerunFailed'))
-              : null,
-            active
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
-              : null)
-          : null)
+        expanded && detailBody
+          ? h('div', { className: 'ghp-run-detail' }, detailBody)
+          : null,
+        h('div', { className: 'ghp-actions' },
+          item.status === 'completed'
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
+            : null,
+          canRerunFailed
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerunFailed', item: target }) }, t('actionRerunFailed'))
+            : null,
+          active
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
+            : null,
+          h('a', { className: 'ghp-action-btn ghp-action-btn-external', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') }, t('openOnGitHub') + ' ↗')))
     }
 
-    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction, onOpenDetail, writeLocked, pullStatuses, filtersActive }) {
+    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction, onOpenDetail, writeLocked, pullStatuses, filtersActive, runDetail, onToggleRun, onRetryRun }) {
       if (list.phase === 'loading') return h(SkeletonList, { t })
       if (list.phase === 'error') {
         return h('div', { className: 'ghp-error-box', role: 'alert' },
@@ -1198,7 +1298,7 @@ window.__ModuleLoader__.load({
         list.items.map(item => {
           if (tab === 'issues') return h(IssueCard, { key: 'issue-' + item.number, t, item, onAction, onOpenDetail, writeLocked })
           if (tab === 'pulls') return h(PullCard, { key: 'pull-' + item.number, t, item, onAction, onOpenDetail, writeLocked, status: pullStatuses ? pullStatuses[item.number] : undefined })
-          return h(RunCard, { key: 'run-' + item.id, t, item, onAction, writeLocked })
+          return h(RunCard, { key: 'run-' + item.id, t, item, onAction, writeLocked, runDetail, onToggleRun, onRetryRun })
         }),
         list.error ? h('div', { className: 'ghp-error', role: 'alert' }, errorText(list.error, t)) : null,
         list.hasMore
@@ -1662,7 +1762,6 @@ window.__ModuleLoader__.load({
           info.language ? h('span', null, info.language) : null,
           info.defaultBranch ? h('span', null, info.defaultBranch) : null))
     }
-
     const EMPTY_FILTERS = { query: '', author: '', label: '', assignee: '', sort: 'updated' }
     const AUDIT_KEY = 'dsh-github-h:audit'
     const MAX_AUDIT = 24
@@ -1706,6 +1805,7 @@ window.__ModuleLoader__.load({
       const [actionError, setActionError] = useState('')
       const [notice, setNotice] = useState('')
       const [detail, setDetail] = useState(null)
+      const [runDetail, setRunDetail] = useState(null)
       const [pullStatuses, setPullStatuses] = useState({})
       const [rateLimit, setRateLimit] = useState(null)
       const [audit, setAudit] = useState(() => readAudit())
@@ -1714,6 +1814,9 @@ window.__ModuleLoader__.load({
       const detailRef = useRef(detail)
       detailRef.current = detail
       const detailSeqRef = useRef(0)
+      const runDetailRef = useRef(runDetail)
+      runDetailRef.current = runDetail
+      const runDetailSeqRef = useRef(0)
       const refreshTimerRef = useRef(null)
       const uid = React.useId()
       const tabButtonId = (id) => 'ghp-tab-' + uid + '-' + id
@@ -1812,6 +1915,31 @@ window.__ModuleLoader__.load({
         } catch {}
       }
 
+      const fetchRunDetail = async (runId, silent) => {
+        const parts = parseRepoKey(repoKey)
+        if (parts === null || !runId) return
+        const seq = ++runDetailSeqRef.current
+        if (!silent) setRunDetail({ id: runId, phase: 'loading', data: null, error: null })
+        try {
+          const data = await apiRequest('run-detail?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1]) + '&runId=' + encodeURIComponent(runId))
+          if (seq !== runDetailSeqRef.current) return
+          setRunDetail({ id: runId, phase: 'ready', data, error: null })
+        } catch (error) {
+          if (seq !== runDetailSeqRef.current || silent) return
+          setRunDetail({ id: runId, phase: 'error', data: null, error })
+        }
+      }
+
+      const toggleRunDetail = (item) => {
+        const current = runDetailRef.current
+        if (current && current.id === item.id) {
+          runDetailSeqRef.current += 1
+          setRunDetail(null)
+        } else {
+          void fetchRunDetail(item.id, false)
+        }
+      }
+
       const openDetail = (number, isPull) => {
         setAction(null)
         setActionError('')
@@ -1856,6 +1984,8 @@ window.__ModuleLoader__.load({
         setPullStatuses({})
         setDetail(null)
         detailSeqRef.current += 1
+        setRunDetail(null)
+        runDetailSeqRef.current += 1
       }, [repoKey, tab])
 
       useEffect(() => {
@@ -1961,6 +2091,8 @@ window.__ModuleLoader__.load({
         if (refreshTick === 0 || !connected) return
         const current = detailRef.current
         if (current && current.phase === 'ready' && current.number) void fetchDetail(current.number, current.isPull, true)
+        const currentRun = runDetailRef.current
+        if (currentRun && currentRun.phase === 'ready' && currentRun.id) void fetchRunDetail(currentRun.id, true)
       }, [refreshTick, connected])
 
       const refreshAll = useCallback(() => {
@@ -2190,6 +2322,7 @@ window.__ModuleLoader__.load({
             if (action.type === 'rerun' || action.type === 'rerunFailed') {
               applyLocalListUpdate(items => items.map(item => (item.id === runId ? { ...item, status: 'queued', conclusion: '' } : item)))
             }
+            if (runDetailRef.current && runDetailRef.current.id === runId) void fetchRunDetail(runId, true)
           } else if (action.type === 'edit') {
             const number = action.item.number
             await apiRequest('issues/update', { method: 'POST', body: { owner, repo: repoName, number, title: values.title, body: values.body, labels: values.labels, assignees: values.assignees, milestone: values.milestone, isPull: Boolean(action.item.isPull) } })
@@ -2362,6 +2495,7 @@ window.__ModuleLoader__.load({
                   onLoadMore: loadMore, loadingMore, onAction: beginAction,
                   onOpenDetail: openDetail, writeLocked, pullStatuses,
                   filtersActive: filtersActive && tab !== 'runs',
+                  runDetail, onToggleRun: toggleRunDetail, onRetryRun: item => { void fetchRunDetail(item.id, false) },
                 })))
             : null)
         body = h(React.Fragment, null,

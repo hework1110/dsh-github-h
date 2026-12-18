@@ -41,6 +41,7 @@
       const [actionError, setActionError] = useState('')
       const [notice, setNotice] = useState('')
       const [detail, setDetail] = useState(null)
+      const [runDetail, setRunDetail] = useState(null)
       const [pullStatuses, setPullStatuses] = useState({})
       const [rateLimit, setRateLimit] = useState(null)
       const [audit, setAudit] = useState(() => readAudit())
@@ -49,6 +50,9 @@
       const detailRef = useRef(detail)
       detailRef.current = detail
       const detailSeqRef = useRef(0)
+      const runDetailRef = useRef(runDetail)
+      runDetailRef.current = runDetail
+      const runDetailSeqRef = useRef(0)
       const refreshTimerRef = useRef(null)
       const uid = React.useId()
       const tabButtonId = (id) => 'ghp-tab-' + uid + '-' + id
@@ -147,6 +151,31 @@
         } catch {}
       }
 
+      const fetchRunDetail = async (runId, silent) => {
+        const parts = parseRepoKey(repoKey)
+        if (parts === null || !runId) return
+        const seq = ++runDetailSeqRef.current
+        if (!silent) setRunDetail({ id: runId, phase: 'loading', data: null, error: null })
+        try {
+          const data = await apiRequest('run-detail?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1]) + '&runId=' + encodeURIComponent(runId))
+          if (seq !== runDetailSeqRef.current) return
+          setRunDetail({ id: runId, phase: 'ready', data, error: null })
+        } catch (error) {
+          if (seq !== runDetailSeqRef.current || silent) return
+          setRunDetail({ id: runId, phase: 'error', data: null, error })
+        }
+      }
+
+      const toggleRunDetail = (item) => {
+        const current = runDetailRef.current
+        if (current && current.id === item.id) {
+          runDetailSeqRef.current += 1
+          setRunDetail(null)
+        } else {
+          void fetchRunDetail(item.id, false)
+        }
+      }
+
       const openDetail = (number, isPull) => {
         setAction(null)
         setActionError('')
@@ -191,6 +220,8 @@
         setPullStatuses({})
         setDetail(null)
         detailSeqRef.current += 1
+        setRunDetail(null)
+        runDetailSeqRef.current += 1
       }, [repoKey, tab])
 
       useEffect(() => {
@@ -296,6 +327,8 @@
         if (refreshTick === 0 || !connected) return
         const current = detailRef.current
         if (current && current.phase === 'ready' && current.number) void fetchDetail(current.number, current.isPull, true)
+        const currentRun = runDetailRef.current
+        if (currentRun && currentRun.phase === 'ready' && currentRun.id) void fetchRunDetail(currentRun.id, true)
       }, [refreshTick, connected])
 
       const refreshAll = useCallback(() => {
@@ -525,6 +558,7 @@
             if (action.type === 'rerun' || action.type === 'rerunFailed') {
               applyLocalListUpdate(items => items.map(item => (item.id === runId ? { ...item, status: 'queued', conclusion: '' } : item)))
             }
+            if (runDetailRef.current && runDetailRef.current.id === runId) void fetchRunDetail(runId, true)
           } else if (action.type === 'edit') {
             const number = action.item.number
             await apiRequest('issues/update', { method: 'POST', body: { owner, repo: repoName, number, title: values.title, body: values.body, labels: values.labels, assignees: values.assignees, milestone: values.milestone, isPull: Boolean(action.item.isPull) } })
@@ -697,6 +731,7 @@
                   onLoadMore: loadMore, loadingMore, onAction: beginAction,
                   onOpenDetail: openDetail, writeLocked, pullStatuses,
                   filtersActive: filtersActive && tab !== 'runs',
+                  runDetail, onToggleRun: toggleRunDetail, onRetryRun: item => { void fetchRunDetail(item.id, false) },
                 })))
             : null)
         body = h(React.Fragment, null,

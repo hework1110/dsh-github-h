@@ -1004,10 +1004,48 @@ export function createGitHubPanelService(ctx) {
     return { rateLimit: { core: pick(resources.core), search: pick(resources.search), graphql: pick(resources.graphql) } }
   }
 
+  async function getRunDetail(owner, repo, options = {}) {
+    const base = validateRepo(owner, repo)
+    const runId = normalizeNumber(options.runId)
+    const { token } = await requireToken()
+    const [runRes, jobsRes] = await Promise.all([
+      githubRequest(token, 'GET', `${base}/actions/runs/${runId}`),
+      githubRequest(token, 'GET', `${base}/actions/runs/${runId}/jobs?per_page=50&filter=latest`).catch(() => null),
+    ])
+    const runData = runRes.data
+    if (!runData || typeof runData !== 'object') throw new GitHubPanelError('github-error', 'GitHub 返回了无法识别的 Actions 运行。')
+    const rawJobs = jobsRes && jobsRes.data && Array.isArray(jobsRes.data.jobs) ? jobsRes.data.jobs : []
+    return {
+      run: {
+        ...mapRun(runData),
+        startedAt: runData.run_started_at || runData.created_at || null,
+        headSha: typeof runData.head_sha === 'string' ? runData.head_sha.slice(0, 7) : '',
+      },
+      jobs: rawJobs.map(job => ({
+        id: job.id,
+        name: cleanText(job.name || 'Job', 120),
+        status: job.status || '',
+        conclusion: job.conclusion || '',
+        startedAt: job.started_at || null,
+        completedAt: job.completed_at || null,
+        htmlUrl: job.html_url || '',
+        steps: Array.isArray(job.steps)
+          ? job.steps.map(step => ({
+            number: Number(step.number) || 0,
+            name: cleanText(step.name || '', 120),
+            status: step.status || '',
+            conclusion: step.conclusion || '',
+          }))
+          : [],
+      })),
+      jobsUnavailable: jobsRes === null,
+    }
+  }
+
   return {
     status, connect, disconnect, listRepos, getRepo, listIssues, listPulls, listRuns,
     createIssue, addComment, setIssueState, mergePull, rerunRun, cancelRun,
     rerunFailedRun, getPullStatus, listPullStatuses, getIssueDetail, updateItem, submitReview, setPullDraft,
-    listWorkflows, dispatchWorkflow, getRateLimit,
+    listWorkflows, dispatchWorkflow, getRateLimit, getRunDetail,
   }
 }

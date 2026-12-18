@@ -304,6 +304,46 @@ test('getRateLimit maps core/search/graphql resources', async () => {
   assert.equal(requestLog[0].url.pathname, '/rate_limit')
 })
 
+test('getRunDetail maps a run and its jobs/steps, tolerating unavailable jobs', async () => {
+  requestLog = []
+  responder = async url => {
+    if (url.pathname === '/repos/acme/widgets/actions/runs/55') {
+      return json({
+        id: 55, name: 'CI', display_title: 'Fix the tests', run_number: 8, run_attempt: 2, event: 'push',
+        status: 'completed', conclusion: 'failure', head_branch: 'fix', head_sha: 'abcdef1234567890', actor: { login: 'alice' },
+        created_at: '2026-12-18T01:00:00Z', updated_at: '2026-12-18T01:05:00Z', run_started_at: '2026-12-18T01:01:00Z',
+        html_url: 'https://github.com/acme/widgets/actions/runs/55',
+      })
+    }
+    if (url.pathname === '/repos/acme/widgets/actions/runs/55/jobs') {
+      const jobs = [{ id: 501, name: 'test', status: 'completed', conclusion: 'failure', started_at: '2026-12-18T01:01:00Z', completed_at: '2026-12-18T01:04:00Z', html_url: 'https://github.com/acme/widgets/actions/runs/55/job/501', steps: [{ number: 1, name: 'Set up job', status: 'completed', conclusion: 'success' }, { number: 2, name: 'Run tests', status: 'completed', conclusion: 'failure' }] }]
+      return json({ total_count: 1, jobs })
+    }
+    throw new Error('Unexpected request: ' + url.pathname)
+  }
+  const result = await service.getRunDetail('acme', 'widgets', { runId: 55 })
+  assert.equal(result.run.number, 8)
+  assert.equal(result.run.attempt, 2)
+  assert.equal(result.run.headSha, 'abcdef1')
+  assert.equal(result.run.startedAt, '2026-12-18T01:01:00Z')
+  assert.equal(result.jobs.length, 1)
+  assert.equal(result.jobs[0].name, 'test')
+  assert.equal(result.jobs[0].steps.length, 2)
+  assert.equal(result.jobs[0].steps[1].name, 'Run tests')
+  assert.equal(result.jobsUnavailable, false)
+  assert.equal(requestLog.length, 2)
+
+  requestLog = []
+  responder = async url => {
+    if (url.pathname === '/repos/acme/widgets/actions/runs/55') return json({ id: 55, name: 'CI', status: 'queued', run_number: 1, run_attempt: 1 })
+    if (url.pathname === '/repos/acme/widgets/actions/runs/55/jobs') return json({ message: 'unavailable' }, { status: 502 })
+    throw new Error('Unexpected request: ' + url.pathname)
+  }
+  const partial = await service.getRunDetail('acme', 'widgets', { runId: 55 })
+  assert.equal(partial.jobs.length, 0)
+  assert.equal(partial.jobsUnavailable, true)
+})
+
 let failed = 0
 for (let index = 0; index < tests.length; index += 1) {
   const { name, fn } = tests[index]

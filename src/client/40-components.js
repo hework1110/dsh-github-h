@@ -172,40 +172,92 @@
             : null))
     }
 
-    function RunCard({ t, item, onAction, writeLocked }) {
+    function RunCard({ t, item, onAction, writeLocked, runDetail, onToggleRun, onRetryRun }) {
       const info = runStatusInfo(item, t)
       const active = item.status === 'queued' || item.status === 'in_progress' || item.status === 'waiting' || item.status === 'pending' || item.status === 'requested'
       const target = { id: item.id, number: item.number, name: item.name, title: item.title }
       const lockTitle = writeLocked ? t('writeRequiresOwnToken') : undefined
       const canRerunFailed = item.status === 'completed' && ['failure', 'timed_out', 'startup_failure'].includes(item.conclusion)
+      const expanded = Boolean(runDetail && runDetail.id === item.id)
+      const detail = expanded ? runDetail : null
+      const detailReady = detail && detail.phase === 'ready' && detail.data
+      const jobs = detailReady && Array.isArray(detail.data.jobs) ? detail.data.jobs : []
+      const runInfo = detailReady && detail.data.run ? detail.data.run : null
+      const kv = (key, value) => (value === undefined || value === null || value === '' ? null
+        : h(React.Fragment, null, h('span', { className: 'ghp-kv-key' }, t(key)), h('span', { className: 'ghp-kv-val' }, value)))
+      let detailBody = null
+      if (detail && detail.phase === 'loading') {
+        detailBody = h('div', { className: 'ghp-action-text', role: 'status' }, h('span', { className: 'ghp-spinner', 'aria-hidden': true }), ' ' + t('runDetailLoading'))
+      } else if (detail && detail.phase === 'error') {
+        detailBody = h('div', { className: 'ghp-run-detail-error' },
+          h('span', { className: 'ghp-error' }, errorText(detail.error, t)),
+          h('button', { type: 'button', className: 'ghp-btn ghp-btn-sm', onClick: () => onRetryRun(item) }, t('retry')))
+      } else if (detailReady) {
+        detailBody = h(React.Fragment, null,
+          h('div', { className: 'ghp-kv-grid' },
+            kv('runDetailBranch', runInfo && runInfo.branch),
+            kv('runDetailEvent', runInfo && runInfo.event),
+            kv('runDetailActor', runInfo && runInfo.actor && runInfo.actor.login),
+            kv('runDetailCommit', runInfo && runInfo.headSha ? h('code', null, runInfo.headSha) : ''),
+            kv('runDetailAttempt', runInfo && runInfo.attempt ? '#' + runInfo.attempt : ''),
+            kv('runDetailCreated', runInfo && runInfo.createdAt ? relativeTime(runInfo.createdAt, Date.now()) : ''),
+            kv('runDetailUpdated', runInfo && runInfo.updatedAt ? relativeTime(runInfo.updatedAt, Date.now()) : '')),
+          h('div', { className: 'ghp-detail-section-title' }, t('runJobsHeading') + (jobs.length > 0 ? ' (' + jobs.length + ')' : '')),
+          detail.data.jobsUnavailable
+            ? h('div', { className: 'ghp-detail-body-empty' }, t('runJobsUnavailable'))
+            : (jobs.length === 0
+              ? h('div', { className: 'ghp-detail-body-empty' }, t('runNoJobs'))
+              : h('div', { className: 'ghp-run-jobs' },
+                jobs.map(job => {
+                  const jobInfo = runStatusInfo(job, t)
+                  return h('div', { key: job.id, className: 'ghp-job' },
+                    h('div', { className: 'ghp-job-head' },
+                      h(StateDot, { tone: jobInfo.tone, pulse: jobInfo.pulse }),
+                      h('span', { className: 'ghp-job-name' }, job.name),
+                      h('span', { className: 'ghp-chip ghp-chip-' + jobInfo.tone }, jobInfo.text)),
+                    job.steps && job.steps.length > 0
+                      ? h('div', { className: 'ghp-step-list' },
+                        job.steps.map(step => {
+                          const stepInfo = runStatusInfo(step, t)
+                          return h('div', { key: step.number, className: 'ghp-step' },
+                            h(StateDot, { tone: stepInfo.tone, pulse: stepInfo.pulse }),
+                            h('span', { className: 'ghp-step-name' }, step.name),
+                            h('span', { className: 'ghp-step-status', title: stepInfo.text }, stepInfo.text))
+                        }))
+                      : h('div', { className: 'ghp-detail-body-empty' }, t('runNoSteps')))
+                }))))
+      }
       return h('div', { className: 'ghp-item' },
-        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+        h('button', { type: 'button', className: 'ghp-item-main', title: t('runDetailToggle'), 'aria-expanded': expanded ? 'true' : 'false', onClick: () => onToggleRun(item) },
           h('div', { className: 'ghp-item-row' },
             h(StateDot, { tone: info.tone, pulse: info.pulse }),
             h('div', { className: 'ghp-item-title' },
               item.name,
               item.title && item.title !== item.name ? h('div', { className: 'ghp-run-title' }, item.title) : null),
-            h('span', { className: 'ghp-chip ghp-chip-' + info.tone }, info.text)),
+            h('span', { className: 'ghp-chip ghp-chip-' + info.tone }, info.text),
+            h('span', { className: 'ghp-run-chevron', 'aria-hidden': true }, expanded ? '▾' : '▸')),
           h('div', { className: 'ghp-item-meta ghp-run-meta' },
             h('span', null, '#' + item.number),
             item.branch ? h('span', null, item.branch) : null,
             item.event ? h('span', null, item.event) : null,
             h('span', null, relativeTime(item.updatedAt || item.createdAt, Date.now())))),
-        item.status === 'completed' || active
-          ? h('div', { className: 'ghp-actions' },
-            item.status === 'completed'
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
-              : null,
-            canRerunFailed
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerunFailed', item: target }) }, t('actionRerunFailed'))
-              : null,
-            active
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
-              : null)
-          : null)
+        expanded && detailBody
+          ? h('div', { className: 'ghp-run-detail' }, detailBody)
+          : null,
+        h('div', { className: 'ghp-actions' },
+          item.status === 'completed'
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
+            : null,
+          canRerunFailed
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerunFailed', item: target }) }, t('actionRerunFailed'))
+            : null,
+          active
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
+            : null,
+          h('a', { className: 'ghp-action-btn ghp-action-btn-external', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') }, t('openOnGitHub') + ' ↗')))
     }
 
-    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction, onOpenDetail, writeLocked, pullStatuses, filtersActive }) {
+    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction, onOpenDetail, writeLocked, pullStatuses, filtersActive, runDetail, onToggleRun, onRetryRun }) {
       if (list.phase === 'loading') return h(SkeletonList, { t })
       if (list.phase === 'error') {
         return h('div', { className: 'ghp-error-box', role: 'alert' },
@@ -233,7 +285,7 @@
         list.items.map(item => {
           if (tab === 'issues') return h(IssueCard, { key: 'issue-' + item.number, t, item, onAction, onOpenDetail, writeLocked })
           if (tab === 'pulls') return h(PullCard, { key: 'pull-' + item.number, t, item, onAction, onOpenDetail, writeLocked, status: pullStatuses ? pullStatuses[item.number] : undefined })
-          return h(RunCard, { key: 'run-' + item.id, t, item, onAction, writeLocked })
+          return h(RunCard, { key: 'run-' + item.id, t, item, onAction, writeLocked, runDetail, onToggleRun, onRetryRun })
         }),
         list.error ? h('div', { className: 'ghp-error', role: 'alert' }, errorText(list.error, t)) : null,
         list.hasMore
@@ -697,4 +749,3 @@
           info.language ? h('span', null, info.language) : null,
           info.defaultBranch ? h('span', null, info.defaultBranch) : null))
     }
-

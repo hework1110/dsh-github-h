@@ -110,6 +110,16 @@ function createApi(options = {}) {
     if (pathname === 'runs') {
       return makeResponse({ ok: true, items: clone(state.runs), page: 1, totalCount: state.runs.length, hasMore: false })
     }
+    if (pathname === 'run-detail') {
+      const runId = Number(query.get('runId'))
+      const run = state.runs.find(item => item.id === runId) || state.runs[0]
+      return makeResponse({
+        ok: true,
+        run: { ...clone(run), startedAt: now, headSha: 'abc1234', attempt: 1, actor: { login: 'tester' } },
+        jobs: [{ id: 1, name: 'test', status: 'completed', conclusion: 'failure', steps: [{ number: 1, name: 'Set up job', status: 'completed', conclusion: 'success' }, { number: 2, name: 'Run tests', status: 'completed', conclusion: 'failure' }] }],
+        jobsUnavailable: false,
+      })
+    }
     if (pathname === 'workflows') {
       return makeResponse({ ok: true, workflows: [{ id: 123, name: 'CI', path: '.github/workflows/ci.yml', state: 'active' }] })
     }
@@ -443,6 +453,18 @@ test('PR review, draft toggle, merge confirmation and Actions dispatch/rerunFail
 
     await ui.click(ui.findText('tabActions'))
     await ui.waitFor(() => ui.container.querySelectorAll('.ghp-item').length === 1, 'runs list')
+    assert.equal(ui.container.querySelectorAll('a.ghp-item-main').length, 0, 'run cards are not external links')
+    await ui.click(ui.container.querySelector('.ghp-item-main'))
+    await ui.waitFor(() => ui.container.textContent.includes('runJobsHeading') && ui.container.textContent.includes('Run tests'), 'run detail jobs')
+    assert.match(ui.container.textContent, /runDetailBranch/)
+    assert.match(ui.container.textContent, /Set up job/)
+    const externalLink = ui.container.querySelector('a.ghp-action-btn-external')
+    assert.ok(externalLink, 'explicit external link is present')
+    assert.equal(externalLink.getAttribute('href'), 'https://github.com/o/r/actions/runs/123')
+    assert.equal(externalLink.getAttribute('target'), '_blank')
+    assert.ok(ui.state.requestLog.some(req => req.pathname === 'run-detail' && req.query.get('runId') === '123'))
+    await ui.click(ui.container.querySelector('.ghp-item-main'))
+    await ui.waitFor(() => !ui.container.textContent.includes('runJobsHeading'), 'run detail collapsed')
     assert.ok(ui.findText('actionRerunFailed'), 'rerun failed button for failed run')
     await ui.click(ui.findText('actionRerunFailed'))
     await ui.waitFor(() => ui.container.querySelector('.ghp-action-panel'), 'rerun failed panel')

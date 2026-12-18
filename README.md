@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hework1110/dsh-github-h/actions/workflows/ci.yml/badge.svg)](https://github.com/hework1110/dsh-github-h/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.2.0-informational)
+![Version](https://img.shields.io/badge/version-1.2.1-informational)
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）官方右侧栏加一个 **GitHub 工作台**：用 Personal Access Token 连接 GitHub，在一个面板里搜索、查看并操作仓库的 **Issues**、**Pull requests** 和 **Actions** 运行记录。
 
@@ -13,7 +13,7 @@
 ## 功能
 
 - **右侧栏工作台**：在官方右侧栏注册 `GitHub` 页面；输入框工具行的 **GitHub** 按钮和右侧栏引导页的「GitHub 工作台」都可以打开它。
-- **Issues / Pull requests / Actions**：状态筛选（打开 / 已关闭 / 全部）、加载更多、刷新、显示作者、时间、评论数、标签、分支、工作流状态等。
+- **Issues / Pull requests / Actions**：状态筛选（打开 / 已关闭 / 全部）、加载更多、刷新、显示作者、时间、评论数、标签、分支、工作流状态等。Actions 运行卡片点击后在面板内展开运行信息、Jobs 与步骤状态；「在 GitHub 打开 ↗」是显式外链，不会再因为点卡片而跳走。
 - **搜索、筛选与排序**：按标题 / 正文关键词搜索，按作者、标签、指派人筛选，按最近更新 / 最新创建 / 评论最多排序；结果通过 GitHub Search API 获取。
 - **Issue / PR 详情**：点击卡片进入面板内详情，查看正文、标签、指派人、里程碑、时间线与评论；在详情页内评论、编辑、关闭 / 重开，或打开 GitHub。
 - **PR 合并就绪检查**：PR 卡片与合并确认框显示 `mergeable` / `mergeable_state`、Checks 和评审概况；有冲突、检查失败、被分支保护阻止或请求修改时会阻止合并按钮并说明原因；合并时携带期望的 head SHA。
@@ -73,7 +73,7 @@ sh install.sh
 1. 点击输入框工具行的 **GitHub** 按钮，或打开右侧栏，在引导页点击 **GitHub 工作台**。
 2. 首次使用：粘贴 GitHub Personal Access Token，点击 **连接**。插件会先向 GitHub 的 `GET /user` 验证身份并显示你的 GitHub 账号。
 3. 顶部选择仓库（或点 `+` 输入 `owner/repo`），在 **Issues / Pull requests / Actions** 之间切换、加载更多、刷新。用 **搜索 / 筛选** 展开关键词、作者、标签、指派人和排序。
-4. 点击 Issue / PR 卡片进入详情：查看正文、评论、时间线和 PR 分支 / 改动统计；在详情页底部操作。PR 合并前先看卡片和确认框中的合并状态、Checks、评审。
+4. 点击 Issue / PR 卡片进入详情：查看正文、评论、时间线和 PR 分支 / 改动统计；在详情页底部操作。PR 合并前先看卡片和确认框中的合并状态、Checks、评审。Actions 运行卡片点击后在面板内展开运行摘要、Jobs 与步骤状态；需要看日志时再点「在 GitHub 打开 ↗」。
 5. 进阶操作：Issues 页签 **新建 Issue**；卡片底部 **评论 / 关闭 / 重新打开 / 合并 / 重跑 / 取消运行 / 重跑失败任务**；Actions 页签 **触发工作流**。点击后出现表单或确认框，确认后才会写入 GitHub；成功后有绿色提示并刷新列表。
 6. 右上角钥匙按钮打开 **GitHub 账户**：更换 Token、断开连接（只删除本插件保存的 Token；不会撤销 GitHub 上的令牌），以及查看 / 清空 **最近写操作**。
 
@@ -105,7 +105,7 @@ sh install.sh
 - 写操作覆盖：新建 Issue、评论、编辑标题 / 正文 / 标签 / 指派人 / 里程碑、关闭 / 重新打开、PR 评审、草稿 / 就绪切换、合并 PR、重跑 / 取消 / 重跑失败任务、手动触发 `workflow_dispatch`。不支持创建 PR 或分支、合并队列 / auto-merge、删除评论或仓库、改仓库设置、强制推送、Git 分支操作、行内评审评论和 diff 查看；这些请在 GitHub 上完成。
 - 写操作必须使用本插件自己的 Token；DSH 共享凭据只读。合并受 GitHub 分支保护、必需检查和评审规则约束。
 - PR 卡片只自动获取当前页前 12 个 PR 的合并状态；其余 PR 在点「合并」时获取，或打开详情时获取。
-- Actions 只显示最近运行记录（每页 20 条），不含日志正文、job 列表与产物；点击后在 GitHub 查看。手动触发工作流时输入需填写 JSON 对象，值会按字符串发送。
+- Actions 只显示最近运行记录（每页 20 条）；运行卡片可展开 Jobs 与步骤状态，但不含日志正文与产物，日志需点「在 GitHub 打开 ↗」查看。手动触发工作流时输入需填写 JSON 对象，值会按字符串发送。
 - 搜索 API 有更低的频率限制（认证用户通常 30 次/分钟）；关键词 / 作者 / 标签 / 指派人筛选或 PR 按评论数排序时使用 Search API，接口会返回相应错误提示。
 - Actions 自动刷新只在存在排队中 / 运行中的运行时启动（每 12 秒），其他情况使用手动刷新或窗口重新获得焦点时的刷新。
 - 仓库下拉最多列出账号最近更新的 50 个仓库；其它仓库用 `+` 手动输入 `owner/repo`。
@@ -118,6 +118,7 @@ sh install.sh
 
 - 实际运行（v1.1）：在 DSH `0.3.0-rc.3` desktop profile 中安装并验证了账号连接、仓库选择、Issues / Pull requests / Actions 的真实 GitHub 数据、Token 保存 / 断开 / 重新连接、凭据回退与空状态；通过面板验证了新建 Issue、评论、关闭 / 重新打开，以及 Actions 重跑。
 - v1.2：真实 GitHub 仓库验证了 [PR #2](https://github.com/hework1110/dsh-github-h/pull/2) 的合并就绪状态、草稿 / 就绪切换、评论评审与携带 head SHA 的 squash 合并，并验证了 `Publish` 工作流手动触发与取消（运行 [50209780408](https://github.com/hework1110/dsh-github-h/actions/runs/50209780408) → `cancelled`）。自动化包含 Host 契约测试（5 组：鉴权、数据映射、错误处理、写操作、扩展操作）、jsdom UI 交互测试（5 项）、Unix / PowerShell 安装器测试；v1.2 本轮没有在 DSH 宿主窗口内重新逐项点击新界面，详见 [docs/verification.md](docs/verification.md)。
+- v1.2.1：Actions 运行卡片改为面板内展开运行详情（Jobs / 步骤），外链改为显式「在 GitHub 打开 ↗」；真实 CI 运行 `50210022299` 的 `getRunDetail` 返回 4 个 Jobs 与完整步骤，单元测试与 jsdom UI 测试覆盖展开 / 收起和外链。
 - 安装脚本的测试使用隔离的临时目录与合成 DSH profile，不读写真实 `~/.dsh` 与真实凭据。**没有**在全新机器上做过真实安装；macOS / Linux 真机与 DSH Web profile 未验证。
 
 ## 开发与测试

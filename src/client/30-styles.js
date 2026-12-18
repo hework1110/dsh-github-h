@@ -181,6 +181,23 @@
 .ghp-skeleton-w30 { width: 30%; }
 @keyframes ghp-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 .ghp-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 2px; }
+.ghp-run-chevron { flex: none; margin-left: 2px; color: var(--dsw-alias-label-secondary); font-size: 10px; line-height: 1; }
+.ghp-run-detail { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--dsw-alias-border-l1); }
+.ghp-kv-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 8px; align-items: baseline; font-size: 11px; line-height: 1.45; }
+.ghp-kv-key { color: var(--dsw-alias-label-secondary); white-space: nowrap; }
+.ghp-kv-val { min-width: 0; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.ghp-kv-val code { padding: 0 4px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 4px; background: var(--dsw-alias-bg-layer-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
+.ghp-run-jobs { display: flex; flex-direction: column; gap: 6px; }
+.ghp-job { padding: 7px 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 6px; background: var(--dsw-alias-bg-base); }
+.ghp-job-head { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.ghp-job-head .ghp-dot { margin-top: 4px; }
+.ghp-job-name { flex: 1 1 auto; min-width: 0; color: var(--dsw-alias-label-primary); font-size: 11.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.ghp-step-list { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; padding-left: 14px; }
+.ghp-step { display: flex; align-items: flex-start; gap: 5px; min-width: 0; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.45; }
+.ghp-step .ghp-dot { width: 6px; height: 6px; margin-top: 5px; }
+.ghp-step-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ghp-step-status { flex: none; max-width: 45%; overflow: hidden; color: var(--dsw-alias-label-secondary); font-size: 10.5px; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.ghp-run-detail-error { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { .ghp-spinner, .ghp-pulse, .ghp-skeleton-line { animation: none; } }
 `
 
@@ -190,4 +207,3 @@
 .ghp-launch-open { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
 .ghp-launch:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
 `
-

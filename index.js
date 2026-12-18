@@ -126,6 +126,10 @@ function createHandler(service) {
             const result = await service.listWorkflows(queryValue(url, 'owner'), queryValue(url, 'repo'))
             return sendJson(res, 200, { ok: true, ...result })
           }
+          case '/run-detail': {
+            const result = await service.getRunDetail(queryValue(url, 'owner'), queryValue(url, 'repo'), { runId: queryValue(url, 'runId') })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
           default:
             return sendJson(res, 404, { ok: false, error: { code: 'not-found', message: '未知接口。' } })
         }
