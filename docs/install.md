@@ -76,7 +76,7 @@ sh install.sh
 
 ### npm 发布状态
 
-`package.json` 已移除 `private` 并配置 `publishConfig.access = public`，仓库提供 `.github/workflows/publish.yml`：在 GitHub Release 发布时，如果仓库 Secrets 配置了 `NPM_TOKEN`，会自动执行 `npm publish --provenance --access public`。**当前仓库尚未配置该 Secret，所以 1.2.0 还没有发布到 npm**；请使用上面的脚本或本地目录方式安装。维护者可先用 `npm pack --dry-run` 检查包内容。
+`package.json` 已移除 `private` 并配置 `publishConfig.access = public`，仓库提供 `.github/workflows/publish.yml`：在 GitHub Release 发布或手动运行 Publish workflow 时，如果仓库 Secrets 配置了 `NPM_TOKEN`，会执行 `npm publish --provenance --access public`。**当前仓库尚未配置该 Secret，所以 1.2.0 还没有发布到 npm**；请使用上面的脚本或本地目录方式安装。维护者可先用 `npm pack --dry-run` 检查包内容。注意：由 `release.yml` 使用 `GITHUB_TOKEN` 自动创建的 Release 不会触发后续 `release: published` workflow，需要时请在 Actions 里手动运行一次 Publish。
 
 ## 更新
 

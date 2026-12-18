@@ -111,13 +111,13 @@ sh install.sh
 - 仓库下拉最多列出账号最近更新的 50 个仓库；其它仓库用 `+` 手动输入 `owner/repo`。
 - 插件依赖 DSH Web 的同源认证页面；本机 DSH 页面能正常加载时，插件的 `/dsh-github-h/api/*` 路由使用同一认证。不是匿名可访问的接口。
 - 会话日志与系统提示不会加入插件内容。
-- 其它 DSH 版本尚未逐一验证；英文界面由 jsdom UI 测试覆盖，浅色主题与极窄右侧栏的视觉回归仍需真机确认。
-- 包元数据已为 npm 发布做好准备（去掉 `private`、配置 `publishConfig` 与 `.github/workflows/publish.yml`），但仓库尚未配置 `NPM_TOKEN`，所以目前仍通过本仓库源码 / 安装脚本 / 本地目录分发；配置 token 后，发布 Release 会自动执行 npm publish。
+- 其它 DSH 版本尚未逐一验证；英文界面由 jsdom UI 测试覆盖；浅色主题与 320px 窄侧栏用真实 Workbench 做过静态渲染冒烟，尚未做 DSH 完整壳的像素级视觉回归。
+- 包元数据已为 npm 发布做好准备（去掉 `private`、配置 `publishConfig` 与 `.github/workflows/publish.yml`），但仓库尚未配置 `NPM_TOKEN`，所以目前仍通过本仓库源码 / 安装脚本 / 本地目录分发；配置 token 后，手动运行 Publish workflow（或手动发布 GitHub Release）会执行 npm publish。由 `release.yml` 自动创建的 Release 使用 `GITHUB_TOKEN`，可能需要到 Actions 里手动运行一次 Publish。
 
 ## 验证状态
 
 - 实际运行（v1.1）：在 DSH `0.3.0-rc.3` desktop profile 中安装并验证了账号连接、仓库选择、Issues / Pull requests / Actions 的真实 GitHub 数据、Token 保存 / 断开 / 重新连接、凭据回退与空状态；通过面板验证了新建 Issue、评论、关闭 / 重新打开，以及 Actions 重跑。
-- v1.2 验证见发布时补充；自动化包含 Host 契约测试（鉴权、数据映射、错误处理、写操作、扩展操作）、jsdom UI 交互测试、Unix / PowerShell 安装器测试，CI 在 push / PR 时运行。
+- v1.2：真实 GitHub 仓库验证了 [PR #2](https://github.com/hework1110/dsh-github-h/pull/2) 的合并就绪状态、草稿 / 就绪切换、评论评审与携带 head SHA 的 squash 合并，并验证了 `Publish` 工作流手动触发与取消（运行 [50209780408](https://github.com/hework1110/dsh-github-h/actions/runs/50209780408) → `cancelled`）。自动化包含 Host 契约测试（5 组：鉴权、数据映射、错误处理、写操作、扩展操作）、jsdom UI 交互测试（5 项）、Unix / PowerShell 安装器测试；v1.2 本轮没有在 DSH 宿主窗口内重新逐项点击新界面，详见 [docs/verification.md](docs/verification.md)。
 - 安装脚本的测试使用隔离的临时目录与合成 DSH profile，不读写真实 `~/.dsh` 与真实凭据。**没有**在全新机器上做过真实安装；macOS / Linux 真机与 DSH Web profile 未验证。
 
 ## 开发与测试
@@ -143,6 +143,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/install-ps1.test.ps1  
 | [docs/troubleshooting.md](docs/troubleshooting.md) | 常见问题与排查 |
 | [docs/security-privacy.md](docs/security-privacy.md) | 访问模型、凭据边界、数据处理 |
 | [docs/development.md](docs/development.md) | 架构、本地开发、测试、发布约定 |
+| [docs/verification.md](docs/verification.md) | v1.2 真实操作、自动化与兼容性验证记录 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | 贡献指南与安全政策 |
 

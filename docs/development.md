@@ -72,7 +72,7 @@ npm run test:ui
 
 - `.github/workflows/ci.yml`：push / PR 到 `main` 运行版本一致性、`npm run check`（构建一致性 + 语法）、核心契约测试、jsdom UI 测试与 Linux / Windows 安装器检查。
 - `.github/workflows/release.yml`：tag `v*` 或手动触发时校验 tag / package.json / VERSION / CHANGELOG，缺少 GitHub Release 时自动创建。
-- `.github/workflows/publish.yml`：GitHub Release 发布后（或手动触发）在存在 `NPM_TOKEN` Secret 时执行 `npm publish --provenance --access public`；未配置 Secret 时跳过并记录。
+- `.github/workflows/publish.yml`：GitHub Release 发布后（或手动触发）在存在 `NPM_TOKEN` Secret 时执行 `npm publish --provenance --access public`；未配置 Secret 时跳过并记录。由 `release.yml` 用 `GITHUB_TOKEN` 自动创建的 Release 不会触发 `release: published`，此时可手动运行 Publish workflow。
 - `.github/workflows/security.yml`：gitleaks 密钥扫描（全历史）。
 - 发版步骤：更新 `package.json` 的 `version`、`VERSION` 的首行、`CHANGELOG.md`，确认 `npm run check`、`npm test`、`npm run test:ui` 通过，提交后打 `vX.Y.Z` 标签并推送；`release.yml` 会自动创建 Release（如尚未创建）。需要 npm 发布时，在仓库 Secrets 配置 `NPM_TOKEN`。
 - 版本：当前 `1.2.0`，SemVer。`package.json` 是版本唯一来源，`VERSION` 为其副本（单行）；`package-lock.json` 需与 `package.json` 同步。
