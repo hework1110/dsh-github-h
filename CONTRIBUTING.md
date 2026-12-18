@@ -28,7 +28,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\install-ps1.test.ps1
 - 分支从 `main` 创建；提交信息建议 [Conventional Commits](https://www.conventionalcommits.org/)（如 `fix:`、`feat:`、`docs:`）。
 - 版本号只在发布时统一更新：`package.json` 为唯一来源，`VERSION` 同步为单行，`CHANGELOG.md` 记一条；不要顺手改。
 - 改插件代码时保持零第三方运行时依赖；不新增构建步骤；样式只用 DSH 主题 token。
-- Host 侧不允许把 Token 写入配置、日志或会话记录；写操作必须由用户在面板中显式确认，禁止后台静默写入或绕过确认。
+- Host 侧不允许把 Token 写入配置、日志或会话记录；写操作必须由用户在面板中显式确认，禁止后台静默写入或绕过确认；写操作只能使用本插件自己保存的 Token，共享 `github/default` 仅可用于读取。
+- 修改 `client.js` 时请编辑 `src/client/*.js` 分片并运行 `npm run build`；CI 会执行 `npm run check`、`npm test` 与 `npm run test:ui`。
 - 用户可见文案同时更新 `client.js` 里的 `zh` 与 `en` 词典和 `locale/*.json` 元数据。
 - 涉及 UI 的改动请附改前 / 改后截图（裁剪到右侧栏、确认没有 Token、私有仓库或聊天内容）。截图可重新生成 `docs/images/` 下的示例。
 - 不要提交 `.env`、Token、个人路径、真实 `~/.dsh` 或任何凭据。

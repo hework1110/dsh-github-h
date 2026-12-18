@@ -70,9 +70,13 @@ sh install.sh
 1. 完全退出并重新启动 DSH。
 2. 在会话里点击输入框工具行的 **GitHub** 按钮，或打开右侧栏，在引导页点击 **GitHub 工作台**。
 3. 粘贴 GitHub Personal Access Token → **连接**。看到 GitHub 账号名与「已连接」即认证成功。
-4. 选择仓库（或 `+` 输入 `owner/repo`），能加载 Issues / Pull requests / Actions 中任一页签数据即安装成功。
+4. 选择仓库（或 `+` 输入 `owner/repo`），能加载 Issues / Pull requests / Actions 中任一页签数据即安装成功；再检查：搜索 / 筛选面板能打开、Issue 卡片能进入详情、PR 卡片能显示合并状态。
 
-写操作（新建 Issue、评论、关闭/重开、合并 PR、重跑/取消 Actions）需要 Token 具备对应写权限；只读浏览可只授予读取权限。Token 权限与创建入口见 [README 的 Token 权限表](../README.md#token-权限)。
+写操作（新建/编辑 Issue 与 PR、评论、标签/指派人/里程碑、评审、草稿/就绪切换、关闭/重开、合并 PR、触发工作流、重跑/取消 Actions）需要使用**本插件保存的** Token，并具备对应写权限；只授予读取权限的 Token 仍可浏览、搜索和看详情。DSH 共享凭据 `github/default` 只读，不能执行写操作。Token 权限与创建入口见 [README 的 Token 权限表](../README.md#token-权限)。
+
+### npm 发布状态
+
+`package.json` 已移除 `private` 并配置 `publishConfig.access = public`，仓库提供 `.github/workflows/publish.yml`：在 GitHub Release 发布时，如果仓库 Secrets 配置了 `NPM_TOKEN`，会自动执行 `npm publish --provenance --access public`。**当前仓库尚未配置该 Secret，所以 1.2.0 还没有发布到 npm**；请使用上面的脚本或本地目录方式安装。维护者可先用 `npm pack --dry-run` 检查包内容。
 
 ## 更新
 

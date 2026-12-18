@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "GitHub workbench",
-    "description": "Adds a GitHub workbench to the right sidebar. Connect with a Personal Access Token (kept in the DSH host credential store) to browse a repository's issues, pull requests, and Actions runs, and to create issues, comment, close/reopen, merge pull requests, and rerun or cancel Actions. Writes require a token with the matching scopes and only happen after you confirm them in the panel. Open it from the GitHub button in the composer or from the sidebar guide."
+    "description": "Adds a GitHub workbench to the right sidebar. Connect with a Personal Access Token (kept in the DSH host credential store) to search issues and pull requests, read details, comments and timelines, and review Actions runs. After confirmation you can edit, comment, review, merge pull requests, dispatch workflows, and manage runs; merge checks show conflicts, checks and reviews first. Write actions require this plugin's own token with matching write scopes. Open it from the GitHub button in the composer or from the sidebar guide."
   }
 }

@@ -12,7 +12,7 @@ export const name = 'dsh-github-h'
 export const inject = ['webServer', 'credentials']
 
 const ROUTE_PREFIX = '/dsh-github-h/api'
-const MAX_BODY_BYTES = 128 * 1024
+const MAX_BODY_BYTES = 512 * 1024
 
 function sendJson(res, status, payload) {
   if (res.writableEnded || res.destroyed) return
@@ -88,12 +88,16 @@ function createHandler(service) {
           case '/issues': {
             const result = await service.listIssues(queryValue(url, 'owner'), queryValue(url, 'repo'), {
               state: queryValue(url, 'state'), page: queryValue(url, 'page'),
+              query: queryValue(url, 'query'), author: queryValue(url, 'author'), label: queryValue(url, 'label'),
+              assignee: queryValue(url, 'assignee'), sort: queryValue(url, 'sort'),
             })
             return sendJson(res, 200, { ok: true, ...result })
           }
           case '/pulls': {
             const result = await service.listPulls(queryValue(url, 'owner'), queryValue(url, 'repo'), {
               state: queryValue(url, 'state'), page: queryValue(url, 'page'),
+              query: queryValue(url, 'query'), author: queryValue(url, 'author'), label: queryValue(url, 'label'),
+              assignee: queryValue(url, 'assignee'), sort: queryValue(url, 'sort'),
             })
             return sendJson(res, 200, { ok: true, ...result })
           }
@@ -101,6 +105,25 @@ function createHandler(service) {
             const result = await service.listRuns(queryValue(url, 'owner'), queryValue(url, 'repo'), {
               page: queryValue(url, 'page'),
             })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/rate-limit':
+            return sendJson(res, 200, { ok: true, ...(await service.getRateLimit()) })
+          case '/pulls/status': {
+            const result = await service.getPullStatus(queryValue(url, 'owner'), queryValue(url, 'repo'), { number: queryValue(url, 'number') })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/pulls/statuses': {
+            const numbers = queryValue(url, 'numbers').split(',').map(value => value.trim()).filter(Boolean)
+            const result = await service.listPullStatuses(queryValue(url, 'owner'), queryValue(url, 'repo'), { numbers })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/detail': {
+            const result = await service.getIssueDetail(queryValue(url, 'owner'), queryValue(url, 'repo'), { number: queryValue(url, 'number') })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/workflows': {
+            const result = await service.listWorkflows(queryValue(url, 'owner'), queryValue(url, 'repo'))
             return sendJson(res, 200, { ok: true, ...result })
           }
           default:
@@ -144,7 +167,7 @@ function createHandler(service) {
           }
           case '/pulls/merge': {
             const body = await readJsonBody(req)
-            const result = await service.mergePull(body.owner, body.repo, { number: body.number, method: body.method })
+            const result = await service.mergePull(body.owner, body.repo, { number: body.number, method: body.method, sha: body.sha })
             return sendJson(res, 200, { ok: true, ...result })
           }
           case '/runs/rerun': {
@@ -155,6 +178,36 @@ function createHandler(service) {
           case '/runs/cancel': {
             const body = await readJsonBody(req)
             const result = await service.cancelRun(body.owner, body.repo, { runId: body.runId })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/runs/rerun-failed': {
+            const body = await readJsonBody(req)
+            const result = await service.rerunFailedRun(body.owner, body.repo, { runId: body.runId })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/issues/update': {
+            const body = await readJsonBody(req)
+            const result = await service.updateItem(body.owner, body.repo, {
+              number: body.number, title: body.title, body: body.body, labels: body.labels,
+              assignees: body.assignees, milestone: body.milestone, isPull: body.isPull,
+            })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/pulls/review': {
+            const body = await readJsonBody(req)
+            const result = await service.submitReview(body.owner, body.repo, { number: body.number, event: body.event, body: body.body })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/pulls/draft': {
+            const body = await readJsonBody(req)
+            const result = await service.setPullDraft(body.owner, body.repo, { number: body.number, draft: body.draft })
+            return sendJson(res, 200, { ok: true, ...result })
+          }
+          case '/workflows/dispatch': {
+            const body = await readJsonBody(req)
+            const result = await service.dispatchWorkflow(body.owner, body.repo, {
+              workflowId: body.workflowId, ref: body.ref, inputs: body.inputs,
+            })
             return sendJson(res, 200, { ok: true, ...result })
           }
           default:

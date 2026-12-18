@@ -157,6 +157,140 @@ window.__ModuleLoader__.load({
       errUnknown: '操作失败，请稍后重试。',
       errGitHub: 'GitHub 返回了错误。',
       errConflict: '操作没有完成：状态可能已变化或存在冲突，请刷新后重试。',
+      actionEdit: "编辑",
+      actionReview: "评审",
+      actionDraft: "转为草稿",
+      actionReady: "标记为就绪",
+      actionDispatch: "触发工作流",
+      actionRerunFailed: "重跑失败任务",
+      editTitlePrefix: "编辑",
+      editLabelsLabel: "标签（英文逗号分隔）",
+      editLabelsPlaceholder: "例如 bug, enhancement",
+      editAssigneesLabel: "指派给（英文逗号分隔用户名）",
+      editAssigneesPlaceholder: "例如 octocat",
+      editMilestoneLabel: "里程碑编号（可留空）",
+      editMilestonePlaceholder: "留空表示不设置里程碑",
+      editSubmit: "保存修改",
+      noticeUpdated: "已更新",
+      reviewTitlePrefix: "评审",
+      reviewEventLabel: "评审类型",
+      reviewEventComment: "评论",
+      reviewEventApprove: "批准",
+      reviewEventRequestChanges: "请求修改",
+      reviewBodyLabel: "评审意见（请求修改时必填）",
+      reviewBodyPlaceholder: "写下你的评审意见…",
+      reviewSubmit: "提交评审",
+      noticeReviewSubmitted: "已提交评审",
+      draftTitlePrefix: "转为草稿",
+      draftBody: "转为草稿后这个 PR 将不能合并，之后可以重新标记为就绪。",
+      draftSubmit: "转为草稿",
+      readyTitlePrefix: "标记为就绪",
+      readyBody: "标记为就绪后这个 PR 就可以被评审和合并。",
+      readySubmit: "标记为就绪",
+      noticeDraftChanged: "已更新草稿状态",
+      dispatchTitle: "触发工作流",
+      dispatchWorkflowLabel: "工作流",
+      dispatchRefLabel: "分支或标签",
+      dispatchInputsLabel: "输入（JSON 对象，可留空）",
+      dispatchInputsPlaceholder: "{\"environment\":\"staging\"}",
+      dispatchSubmit: "触发工作流",
+      dispatchNoWorkflows: "没有可手动触发的工作流",
+      dispatchInvalidInputs: "输入必须是 JSON 对象",
+      dispatchInputsNotObject: "工作流输入必须是 JSON 对象",
+      dispatchLoadFailed: "加载工作流失败",
+      noticeDispatched: "已触发工作流",
+      rerunFailedTitlePrefix: "重跑失败任务",
+      rerunFailedBody: "将只重新运行这次运行中失败的任务。",
+      rerunFailedSubmit: "重跑失败任务",
+      noticeRerunFailed: "已请求重跑失败任务",
+      mergeCheckLoading: "正在检查合并状态…",
+      mergeCheckFailed: "无法检查合并状态",
+      mergeBlocked: "当前无法合并",
+      mergeReady: "可合并",
+      mergeStatusLabel: "合并状态",
+      mergeChecksLabel: "检查",
+      mergeReviewsLabel: "评审",
+      mergeChecksSuccess: "检查通过",
+      mergeChecksFailure: "检查未通过",
+      mergeChecksPending: "检查进行中",
+      mergeChecksNone: "无检查",
+      mergeChecksUnknown: "检查状态未知",
+      mergeApproved: "已批准",
+      mergeChangesRequested: "请求修改",
+      mergeStateClean: "可合并",
+      mergeStateDirty: "存在冲突",
+      mergeStateBlocked: "被分支保护阻止",
+      mergeStateBehind: "落后于目标分支",
+      mergeStateUnstable: "有检查未通过",
+      mergeStateDraft: "草稿",
+      mergeStateUnknown: "状态未知",
+      mergeStateHasHooks: "可合并（含钩子）",
+      mergeNoReviews: "暂无评审",
+      backToList: "返回列表",
+      detailTitle: "详情",
+      detailError: "加载详情失败",
+      detailBodyEmpty: "没有正文",
+      detailCommentsHeading: "评论",
+      detailTimelineHeading: "时间线",
+      detailNoComments: "还没有评论",
+      detailNoTimeline: "暂无时间线事件",
+      detailCreated: "创建于",
+      detailUpdated: "更新于",
+      detailClosed: "关闭于",
+      detailAssignees: "指派给",
+      detailMilestone: "里程碑",
+      detailLabels: "标签",
+      detailFiles: "个文件",
+      detailChanges: "更改",
+      detailPullDetails: "Pull request 信息",
+      detailReviewDecision: "合并检查",
+      timelineClosed: "关闭了条目",
+      timelineReopened: "重新打开了条目",
+      timelineLabeled: "添加了标签",
+      timelineUnlabeled: "移除了标签",
+      timelineAssigned: "指派了成员",
+      timelineUnassigned: "取消了指派",
+      timelineReferenced: "引用了提交",
+      timelineMerged: "合并了条目",
+      timelineRenamed: "重命名了条目",
+      timelineReviewRequested: "请求了评审",
+      timelineReviewRequestRemoved: "取消了评审请求",
+      timelineHeadRefForcePushed: "强制推送了分支",
+      timelineCommitted: "提交了代码",
+      timelineLocked: "锁定了对话",
+      timelineUnlocked: "解锁了对话",
+      timelineOther: "发生了事件",
+      filterToggle: "搜索 / 筛选",
+      searchPlaceholder: "搜索标题或正文…",
+      filterAuthorPlaceholder: "作者（用户名）",
+      filterLabelPlaceholder: "标签",
+      filterAssigneePlaceholder: "指派给（用户名）",
+      filterSortLabel: "排序",
+      sortUpdated: "最近更新",
+      sortCreated: "最新创建",
+      sortComments: "评论最多",
+      filterApply: "应用筛选",
+      filterClear: "清除筛选",
+      filterActiveHint: "有筛选条件",
+      noResults: "没有符合条件的条目",
+      writeLockedBanner: "当前使用 DSH 共享凭据：仅可浏览。要执行写操作，请在「GitHub 账户」中保存自己的 Token。",
+      writeRequiresOwnToken: "写操作需要先保存自己的 Token",
+      errOwnTokenRequired: "写操作需要使用本插件保存的 Personal Access Token；当前使用的是共享凭据（仅支持浏览）。请到「GitHub 账户」保存自己的 Token。",
+      detailNoPermission: "Token 权限不足，无法访问该资源。",
+      detailNotMergeable: "GitHub 判定这个 PR 当前无法合并。",
+      detailBranchModified: "分支在检查之后已被修改，请刷新后重试。",
+      detailAlreadyExists: "相关对象已存在（例如已有打开的 PR 或分支）。",
+      detailSelfReview: "GitHub 不允许批准或请求修改自己的 PR。",
+      detailTooLarge: "内容或请求过大，GitHub 拒绝了这次请求。",
+      detailRateLimited: "GitHub API 请求过于频繁，请稍后再试。",
+      detailValidation: "GitHub 校验未通过。",
+      detailWorkflowDispatch: "该工作流未启用 workflow_dispatch，或分支/标签不支持手动触发。",
+      auditTitle: "最近写操作",
+      auditEmpty: "还没有写操作记录",
+      auditClear: "清空记录",
+      rateLimitLabel: "API 剩余",
+      rateLimitSearch: "搜索剩余",
+      rateLimitUnavailable: "配额未知",
     }
 
     const en = {
@@ -303,12 +437,147 @@ window.__ModuleLoader__.load({
       errUnknown: 'Something went wrong. Try again later.',
       errGitHub: 'GitHub returned an error.',
       errConflict: 'The operation did not complete: the state may have changed or there is a conflict. Refresh and try again.',
+      actionEdit: "Edit",
+      actionReview: "Review",
+      actionDraft: "Convert to draft",
+      actionReady: "Mark ready",
+      actionDispatch: "Run workflow",
+      actionRerunFailed: "Rerun failed jobs",
+      editTitlePrefix: "Edit",
+      editLabelsLabel: "Labels (comma-separated)",
+      editLabelsPlaceholder: "e.g. bug, enhancement",
+      editAssigneesLabel: "Assignees (comma-separated usernames)",
+      editAssigneesPlaceholder: "e.g. octocat",
+      editMilestoneLabel: "Milestone number (optional)",
+      editMilestonePlaceholder: "Leave empty for no milestone",
+      editSubmit: "Save changes",
+      noticeUpdated: "Updated",
+      reviewTitlePrefix: "Review",
+      reviewEventLabel: "Review type",
+      reviewEventComment: "Comment",
+      reviewEventApprove: "Approve",
+      reviewEventRequestChanges: "Request changes",
+      reviewBodyLabel: "Review comment (required to request changes)",
+      reviewBodyPlaceholder: "Write your review…",
+      reviewSubmit: "Submit review",
+      noticeReviewSubmitted: "Review submitted",
+      draftTitlePrefix: "Convert to draft",
+      draftBody: "A draft pull request cannot be merged. You can mark it ready again later.",
+      draftSubmit: "Convert to draft",
+      readyTitlePrefix: "Mark ready for review",
+      readyBody: "Once ready, this pull request can be reviewed and merged.",
+      readySubmit: "Mark ready",
+      noticeDraftChanged: "Draft state updated",
+      dispatchTitle: "Run workflow",
+      dispatchWorkflowLabel: "Workflow",
+      dispatchRefLabel: "Branch or tag",
+      dispatchInputsLabel: "Inputs (JSON object, optional)",
+      dispatchInputsPlaceholder: "{\"environment\":\"staging\"}",
+      dispatchSubmit: "Run workflow",
+      dispatchNoWorkflows: "No manually runnable workflows",
+      dispatchInvalidInputs: "Inputs must be a JSON object",
+      dispatchInputsNotObject: "Workflow inputs must be a JSON object",
+      dispatchLoadFailed: "Failed to load workflows",
+      noticeDispatched: "Workflow dispatched",
+      rerunFailedTitlePrefix: "Rerun failed jobs",
+      rerunFailedBody: "Only the failed jobs in this run will be rerun.",
+      rerunFailedSubmit: "Rerun failed jobs",
+      noticeRerunFailed: "Failed jobs rerun requested",
+      mergeCheckLoading: "Checking merge status…",
+      mergeCheckFailed: "Could not check merge status",
+      mergeBlocked: "Not ready to merge",
+      mergeReady: "Ready to merge",
+      mergeStatusLabel: "Merge status",
+      mergeChecksLabel: "Checks",
+      mergeReviewsLabel: "Reviews",
+      mergeChecksSuccess: "Checks passed",
+      mergeChecksFailure: "Checks failed",
+      mergeChecksPending: "Checks pending",
+      mergeChecksNone: "No checks",
+      mergeChecksUnknown: "Checks unknown",
+      mergeApproved: "Approved",
+      mergeChangesRequested: "Changes requested",
+      mergeStateClean: "Ready to merge",
+      mergeStateDirty: "Has conflicts",
+      mergeStateBlocked: "Blocked by branch protection",
+      mergeStateBehind: "Behind base branch",
+      mergeStateUnstable: "Checks failing",
+      mergeStateDraft: "Draft",
+      mergeStateUnknown: "Status unknown",
+      mergeStateHasHooks: "Mergeable (hooks)",
+      mergeNoReviews: "No reviews yet",
+      backToList: "Back to list",
+      detailTitle: "Details",
+      detailError: "Failed to load details",
+      detailBodyEmpty: "No description",
+      detailCommentsHeading: "Comments",
+      detailTimelineHeading: "Timeline",
+      detailNoComments: "No comments yet",
+      detailNoTimeline: "No timeline events",
+      detailCreated: "Created",
+      detailUpdated: "Updated",
+      detailClosed: "Closed",
+      detailAssignees: "Assignees",
+      detailMilestone: "Milestone",
+      detailLabels: "Labels",
+      detailFiles: "files",
+      detailChanges: "Changes",
+      detailPullDetails: "Pull request details",
+      detailReviewDecision: "Merge checks",
+      timelineClosed: "closed this",
+      timelineReopened: "reopened this",
+      timelineLabeled: "added label",
+      timelineUnlabeled: "removed label",
+      timelineAssigned: "assigned",
+      timelineUnassigned: "unassigned",
+      timelineReferenced: "referenced commit",
+      timelineMerged: "merged this",
+      timelineRenamed: "renamed this",
+      timelineReviewRequested: "requested a review",
+      timelineReviewRequestRemoved: "removed a review request",
+      timelineHeadRefForcePushed: "force-pushed the branch",
+      timelineCommitted: "committed",
+      timelineLocked: "locked the conversation",
+      timelineUnlocked: "unlocked the conversation",
+      timelineOther: "event",
+      filterToggle: "Search / filters",
+      searchPlaceholder: "Search title or body…",
+      filterAuthorPlaceholder: "Author (username)",
+      filterLabelPlaceholder: "Label",
+      filterAssigneePlaceholder: "Assignee (username)",
+      filterSortLabel: "Sort",
+      sortUpdated: "Recently updated",
+      sortCreated: "Newest",
+      sortComments: "Most commented",
+      filterApply: "Apply filters",
+      filterClear: "Clear filters",
+      filterActiveHint: "Filters applied",
+      noResults: "No matching items",
+      writeLockedBanner: "Using the shared DSH credential: read-only. To make changes, save your own token under GitHub account.",
+      writeRequiresOwnToken: "Save your own token to use write actions",
+      errOwnTokenRequired: "Write actions require this plugin's own Personal Access Token; the shared credential is read-only. Save your own token under GitHub account.",
+      detailNoPermission: "The token does not have permission to access this resource.",
+      detailNotMergeable: "GitHub reports this pull request is not mergeable right now.",
+      detailBranchModified: "The branch changed after checks; refresh and try again.",
+      detailAlreadyExists: "A related resource already exists (for example an open PR or branch).",
+      detailSelfReview: "GitHub does not allow approving or requesting changes on your own pull request.",
+      detailTooLarge: "The content or request is too large for GitHub.",
+      detailRateLimited: "GitHub API requests are too frequent; try again later.",
+      detailValidation: "GitHub validation failed.",
+      detailWorkflowDispatch: "This workflow does not support workflow_dispatch, or the ref does not allow manual runs.",
+      auditTitle: "Recent write actions",
+      auditEmpty: "No write actions yet",
+      auditClear: "Clear history",
+      rateLimitLabel: "API remaining",
+      rateLimitSearch: "Search remaining",
+      rateLimitUnavailable: "Rate limit unknown",
     }
 
     const ERROR_KEY = {
       'unauthorized': 'errUnauthorized',
       'invalid-token': 'errInvalidToken',
       'no-token': 'errNoToken',
+      'write-requires-own-token': 'errOwnTokenRequired',
       'rate-limited': 'errRateLimited',
       'forbidden': 'errForbidden',
       'not-found': 'errNotFound',
@@ -327,12 +596,35 @@ window.__ModuleLoader__.load({
     }
     const SHOW_DETAIL = new Set(['validation', 'forbidden', 'github-error', 'conflict'])
 
+    function explainDetail(detail, t) {
+      const text = String(detail || '').trim()
+      if (text === '') return ''
+      const rules = [
+        [/resource not accessible|must have admin rights|must have push access|not accessible by (personal access token|integration)/i, 'detailNoPermission'],
+        [/not mergeable|merge conflict/i, 'detailNotMergeable'],
+        [/head branch was modified|base branch was modified|head commit changed/i, 'detailBranchModified'],
+        [/already exists|already been taken|reference already exists/i, 'detailAlreadyExists'],
+        [/own pull request|approve your own|request changes on your own|cannot review your own/i, 'detailSelfReview'],
+        [/rate limit|secondary rate limit/i, 'detailRateLimited'],
+        [/too large|body is too long|maximum is \d+ characters/i, 'detailTooLarge'],
+        [/workflow does not have|workflow_dispatch.*not found|no ref found/i, 'detailWorkflowDispatch'],
+        [/validation failed/i, 'detailValidation'],
+      ]
+      for (const [pattern, key] of rules) {
+        if (pattern.test(text)) return t(key)
+      }
+      return text
+    }
+
     function errorText(error, t) {
       const code = error && error.code
       const key = ERROR_KEY[code]
       let text = key ? t(key) : (error && error.message ? error.message : t('errUnknown'))
       const detail = error && typeof error.detail === 'string' ? error.detail.trim() : ''
-      if (detail !== '' && SHOW_DETAIL.has(code) && !text.includes(detail)) text = text + ' ' + detail
+      if (detail !== '' && SHOW_DETAIL.has(code)) {
+        const explained = explainDetail(detail, t)
+        if (explained !== '' && !text.includes(explained)) text = text + ' ' + explained
+      }
       return text
     }
 
@@ -383,10 +675,17 @@ window.__ModuleLoader__.load({
       return data
     }
 
-    function requestList(owner, name, tab, state, page) {
+    function requestList(owner, name, tab, state, page, filters) {
       const query = 'owner=' + encodeURIComponent(owner) + '&repo=' + encodeURIComponent(name) + '&page=' + page
-      if (tab === 'issues') return apiRequest('issues?' + query + '&state=' + state)
-      if (tab === 'pulls') return apiRequest('pulls?' + query + '&state=' + state)
+      if (tab === 'issues' || tab === 'pulls') {
+        const f = filters || {}
+        const parts = ['state=' + state]
+        for (const key of ['query', 'author', 'label', 'assignee']) {
+          if (typeof f[key] === 'string' && f[key].trim() !== '') parts.push(key + '=' + encodeURIComponent(f[key].trim()))
+        }
+        if (typeof f.sort === 'string' && f.sort !== '') parts.push('sort=' + encodeURIComponent(f.sort))
+        return apiRequest((tab === 'issues' ? 'issues?' : 'pulls?') + query + '&' + parts.join('&'))
+      }
       return apiRequest('runs?' + query)
     }
 
@@ -482,8 +781,8 @@ window.__ModuleLoader__.load({
 .ghp-root h2 { margin: 0; }
 .ghp-root a { color: var(--dsw-alias-brand-primary); text-decoration: none; }
 .ghp-root a:hover { text-decoration: underline; }
-.ghp-root a.ghp-item-main { display: block; color: inherit; text-decoration: none; }
-.ghp-root a.ghp-item-main:hover { text-decoration: none; }
+.ghp-root .ghp-item-main { display: block; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.ghp-root .ghp-item-main:hover { text-decoration: none; }
 .ghp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; margin-bottom: 10px; }
 .ghp-account { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ghp-avatar { flex: none; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: var(--dsw-alias-bg-layer-2); }
@@ -525,6 +824,8 @@ window.__ModuleLoader__.load({
 .ghp-action-btn:hover { background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent); color: var(--dsw-alias-label-primary); }
 .ghp-action-btn-accent { color: var(--dsw-alias-brand-primary); }
 .ghp-action-btn-danger:hover { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, transparent); color: var(--dsw-alias-state-error-primary); }
+.ghp-action-btn:disabled { opacity: .45; cursor: default; }
+.ghp-root a.ghp-action-btn { text-decoration: none; }
 .ghp-action-panel { flex: none; display: flex; flex-direction: column; gap: 7px; margin-top: 10px; padding: 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); }
 .ghp-action-title { color: var(--dsw-alias-label-primary); font-size: 12.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
 .ghp-action-target { margin-top: -4px; overflow: hidden; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
@@ -607,7 +908,52 @@ window.__ModuleLoader__.load({
 .ghp-account-card .ghp-account-sub { max-width: 240px; }
 .ghp-danger { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 10px; border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, transparent); border-radius: 8px; font-size: 12px; line-height: 1.5; }
 .ghp-btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-@media (prefers-reduced-motion: reduce) { .ghp-spinner, .ghp-pulse { animation: none; } }
+.ghp-filter-panel { flex: none; display: flex; flex-direction: column; gap: 7px; margin-top: 8px; padding: 9px 10px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); }
+.ghp-filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ghp-filter-grid .ghp-input, .ghp-filter-grid .ghp-select { width: 100%; min-width: 0; height: 28px; font-size: 11.5px; }
+.ghp-filter-grid .ghp-field-span { grid-column: 1 / -1; }
+.ghp-filter-panel .ghp-field-label { font-size: 11px; }
+.ghp-filter-toggle { display: inline-flex; align-items: center; gap: 4px; }
+.ghp-filter-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dsw-alias-brand-primary); }
+.ghp-pr-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.4; }
+.ghp-pr-status-muted { opacity: .8; }
+.ghp-write-lock { flex: none; margin-top: 9px; padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary) 40%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 8%, transparent); color: var(--dsw-alias-label-primary); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.ghp-write-lock .ghp-link-btn { padding: 0; font-size: inherit; }
+.ghp-detail { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.ghp-detail-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; }
+.ghp-detail-head { display: flex; flex-direction: column; gap: 5px; }
+.ghp-detail-title { margin: 0; color: var(--dsw-alias-label-primary); font-size: 14px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.ghp-detail-number { color: var(--dsw-alias-label-secondary); font-weight: 500; }
+.ghp-detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--dsw-alias-label-secondary); font-size: 11.5px; line-height: 1.45; }
+.ghp-detail-meta strong { color: var(--dsw-alias-label-primary); font-weight: 600; }
+.ghp-detail-section { padding: 9px 10px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); }
+.ghp-detail-section-title { margin: 0 0 6px; color: var(--dsw-alias-label-primary); font-size: 12px; font-weight: 600; }
+.ghp-detail-body { margin: 0; color: var(--dsw-alias-label-primary); font-family: inherit; font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.ghp-detail-body-empty { color: var(--dsw-alias-label-secondary); font-size: 12px; }
+.ghp-detail-comment { padding: 8px 0 0; margin-top: 8px; border-top: 1px solid var(--dsw-alias-border-l1); }
+.ghp-detail-comment:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.ghp-detail-comment-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.4; }
+.ghp-detail-comment-head strong { color: var(--dsw-alias-label-primary); font-weight: 600; }
+.ghp-detail-comment-body { margin: 4px 0 0; color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.ghp-timeline { display: flex; flex-direction: column; gap: 5px; }
+.ghp-timeline-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.ghp-timeline-item strong { color: var(--dsw-alias-label-primary); font-weight: 600; }
+.ghp-timeline-time { opacity: .8; white-space: nowrap; }
+.ghp-audit-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.ghp-audit-item { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 6px; background: var(--dsw-alias-bg-layer-1); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.ghp-audit-meta { color: var(--dsw-alias-label-secondary); font-size: 10.5px; }
+.ghp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; flex: none; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--dsw-alias-border-l1); color: var(--dsw-alias-label-secondary); font-size: 10.5px; line-height: 1.4; }
+.ghp-foot strong { color: var(--dsw-alias-label-primary); font-weight: 600; }
+.ghp-skeleton { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.ghp-skeleton-card { padding: 10px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); }
+.ghp-skeleton-line { height: 9px; margin-top: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--dsw-alias-bg-layer-2) 25%, var(--dsw-alias-border-l1) 37%, var(--dsw-alias-bg-layer-2) 63%); background-size: 400% 100%; animation: ghp-shimmer 1.5s ease infinite; }
+.ghp-skeleton-line:first-child { margin-top: 0; }
+.ghp-skeleton-w70 { width: 70%; }
+.ghp-skeleton-w45 { width: 45%; }
+.ghp-skeleton-w30 { width: 30%; }
+@keyframes ghp-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.ghp-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .ghp-spinner, .ghp-pulse, .ghp-skeleton-line { animation: none; } }
 `
 
     const LAUNCH_CSS = `
@@ -658,11 +1004,83 @@ window.__ModuleLoader__.load({
         rest > 0 ? h('span', { className: 'ghp-label' }, '+' + rest) : null)
     }
 
-    function IssueCard({ t, item, onAction }) {
+    function mergeStateLabel(status, t) {
+      switch (status && status.mergeableState) {
+        case 'clean': return t('mergeStateClean')
+        case 'dirty': return t('mergeStateDirty')
+        case 'blocked': return t('mergeStateBlocked')
+        case 'behind': return t('mergeStateBehind')
+        case 'unstable': return t('mergeStateUnstable')
+        case 'draft': return t('mergeStateDraft')
+        case 'has_hooks': return t('mergeStateHasHooks')
+        default: return t('mergeStateUnknown')
+      }
+    }
+
+    function checksLabel(status, t) {
+      const state = status && status.checks ? status.checks.state : 'unknown'
+      if (state === 'success') return t('mergeChecksSuccess')
+      if (state === 'failure') return t('mergeChecksFailure')
+      if (state === 'pending') return t('mergeChecksPending')
+      if (state === 'none') return t('mergeChecksNone')
+      return t('mergeChecksUnknown')
+    }
+
+    function reviewsSummary(status, t) {
+      const reviews = status && status.reviews ? status.reviews : null
+      if (!reviews || !reviews.total) return t('mergeNoReviews')
+      return t('mergeApproved') + ' ' + reviews.approved + ' · ' + t('mergeChangesRequested') + ' ' + reviews.changesRequested
+    }
+
+    function prStatusTone(status) {
+      if (!status) return 'idle'
+      if (status.canMerge) return 'success'
+      if (status.mergeable === false || ['dirty', 'blocked', 'behind', 'draft', 'unstable'].includes(status.mergeableState)) return 'error'
+      return 'warn'
+    }
+
+    function timelineEventText(event, t) {
+      const keys = {
+        closed: 'timelineClosed', reopened: 'timelineReopened', labeled: 'timelineLabeled', unlabeled: 'timelineUnlabeled',
+        assigned: 'timelineAssigned', unassigned: 'timelineUnassigned', referenced: 'timelineReferenced', merged: 'timelineMerged',
+        renamed: 'timelineRenamed', review_requested: 'timelineReviewRequested', review_request_removed: 'timelineReviewRequestRemoved',
+        head_ref_force_pushed: 'timelineHeadRefForcePushed', committed: 'timelineCommitted', locked: 'timelineLocked', unlocked: 'timelineUnlocked',
+      }
+      let text = t(keys[event.event] || 'timelineOther')
+      if (event.event === 'labeled' || event.event === 'unlabeled') {
+        if (event.label) text += ' "' + event.label + '"'
+      } else if (event.event === 'assigned' || event.event === 'unassigned') {
+        if (event.assignee) text += ' ' + event.assignee
+      } else if (event.event === 'renamed') {
+        if (event.from || event.to) text += ' (' + (event.from || '?') + ' → ' + (event.to || '?') + ')'
+      } else if (event.event === 'referenced' || event.event === 'committed') {
+        if (event.commitId) text += ' ' + event.commitId
+      }
+      return text
+    }
+
+    function PullStatusChips({ t, status }) {
+      if (!status) return null
+      return h('div', { className: 'ghp-pr-status' },
+        h('span', { className: 'ghp-chip ghp-chip-' + prStatusTone(status) }, status.canMerge ? t('mergeReady') : mergeStateLabel(status, t)),
+        h('span', null, t('mergeChecksLabel') + ': ' + checksLabel(status, t)),
+        h('span', null, t('mergeReviewsLabel') + ': ' + reviewsSummary(status, t)))
+    }
+
+    function SkeletonList({ t }) {
+      return h('div', { className: 'ghp-skeleton', role: 'status', 'aria-label': t('loading') },
+        [0, 1, 2].map(index => h('div', { key: index, className: 'ghp-skeleton-card' },
+          h('div', { className: 'ghp-skeleton-line ghp-skeleton-w70' }),
+          h('div', { className: 'ghp-skeleton-line ghp-skeleton-w45' }),
+          h('div', { className: 'ghp-skeleton-line ghp-skeleton-w30' }))))
+    }
+
+    function IssueCard({ t, item, onAction, onOpenDetail, writeLocked }) {
       const isOpen = item.state === 'open'
       const target = { number: item.number, title: item.title, isPull: false }
+      const lockTitle = writeLocked ? t('writeRequiresOwnToken') : undefined
       return h('div', { className: 'ghp-item' },
-        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+        h('button', { type: 'button', className: 'ghp-item-main', title: t('detailTitle'), onClick: () => onOpenDetail(item.number, false) },
           h('div', { className: 'ghp-item-row' },
             h(StateDot, { tone: isOpen ? 'success' : 'error' }),
             h('div', { className: 'ghp-item-title' }, item.title),
@@ -674,19 +1092,22 @@ window.__ModuleLoader__.load({
             item.comments > 0 ? h('span', null, item.comments + ' ' + t(item.comments === 1 ? 'commentsSuffixOne' : 'commentsSuffix')) : null),
           h(Labels, { labels: item.labels })),
         h('div', { className: 'ghp-actions' },
-          h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'comment', item: target }) }, t('actionComment')),
+          h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'comment', item: target }) }, t('actionComment')),
           isOpen
-            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', onClick: () => onAction({ type: 'close', item: target }) }, t('actionClose'))
-            : h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'reopen', item: target }) }, t('actionReopen'))))
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'close', item: target }) }, t('actionClose'))
+            : h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'reopen', item: target }) }, t('actionReopen'))))
     }
 
-    function PullCard({ t, item, onAction }) {
+    function PullCard({ t, item, onAction, onOpenDetail, writeLocked, status }) {
       const isMerged = Boolean(item.mergedAt)
       const tone = item.draft ? 'idle' : isMerged ? 'brand' : item.state === 'open' ? 'success' : 'error'
       const statusText = item.draft ? t('draft') : isMerged ? t('merged') : item.state === 'open' ? t('prOpen') : t('prClosed')
       const target = { number: item.number, title: item.title, isPull: true }
+      const lockTitle = writeLocked ? t('writeRequiresOwnToken') : undefined
+      const mergeBlocked = status && !status.canMerge
+      const mergeTitle = lockTitle || (mergeBlocked ? t('mergeBlocked') : undefined)
       return h('div', { className: 'ghp-item' },
-        h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
+        h('button', { type: 'button', className: 'ghp-item-main', title: t('detailTitle'), onClick: () => onOpenDetail(item.number, true) },
           h('div', { className: 'ghp-item-row' },
             h(StateDot, { tone, pulse: false }),
             h('div', { className: 'ghp-item-title' }, item.title),
@@ -702,23 +1123,26 @@ window.__ModuleLoader__.load({
               h('span', { 'aria-hidden': true }, '→'),
               h('span', { className: 'ghp-branch-name', title: item.base }, item.base))
             : null,
-          h(Labels, { labels: item.labels })),
+          h(Labels, { labels: item.labels }),
+          h(PullStatusChips, { t, status })),
         h('div', { className: 'ghp-actions' },
-          h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'comment', item: target }) }, t('actionComment')),
+          h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'comment', item: target }) }, t('actionComment')),
           isMerged
             ? null
             : (item.state === 'open'
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', onClick: () => onAction({ type: 'close', item: target }) }, t('actionClose'))
-              : h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'reopen', item: target }) }, t('actionReopen'))),
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'close', item: target }) }, t('actionClose'))
+              : h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'reopen', item: target }) }, t('actionReopen'))),
           item.state === 'open' && !item.draft && !isMerged
-            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'merge', item: target }) }, t('actionMerge'))
+            ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked || mergeBlocked, title: mergeTitle, onClick: () => onAction({ type: 'merge', item: target }) }, t('actionMerge'))
             : null))
     }
 
-    function RunCard({ t, item, onAction }) {
+    function RunCard({ t, item, onAction, writeLocked }) {
       const info = runStatusInfo(item, t)
       const active = item.status === 'queued' || item.status === 'in_progress' || item.status === 'waiting' || item.status === 'pending' || item.status === 'requested'
       const target = { id: item.id, number: item.number, name: item.name, title: item.title }
+      const lockTitle = writeLocked ? t('writeRequiresOwnToken') : undefined
+      const canRerunFailed = item.status === 'completed' && ['failure', 'timed_out', 'startup_failure'].includes(item.conclusion)
       return h('div', { className: 'ghp-item' },
         h('a', { className: 'ghp-item-main', href: item.htmlUrl, target: '_blank', rel: 'noreferrer noopener', title: t('openOnGitHub') },
           h('div', { className: 'ghp-item-row' },
@@ -735,20 +1159,19 @@ window.__ModuleLoader__.load({
         item.status === 'completed' || active
           ? h('div', { className: 'ghp-actions' },
             item.status === 'completed'
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerun', item: target }) }, t('actionRerun'))
+              : null,
+            canRerunFailed
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-accent', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'rerunFailed', item: target }) }, t('actionRerunFailed'))
               : null,
             active
-              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
+              ? h('button', { type: 'button', className: 'ghp-action-btn ghp-action-btn-danger', disabled: writeLocked, title: lockTitle, onClick: () => onAction({ type: 'cancelRun', item: target }) }, t('actionCancelRun'))
               : null)
           : null)
     }
 
-    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction }) {
-      if (list.phase === 'loading') {
-        return h('div', { className: 'ghp-loading', role: 'status' },
-          h('span', { className: 'ghp-spinner', 'aria-hidden': true }),
-          h('span', null, t('loading')))
-      }
+    function ListBody({ t, list, tab, filter, onRetry, onLoadMore, loadingMore, onAction, onOpenDetail, writeLocked, pullStatuses, filtersActive }) {
+      if (list.phase === 'loading') return h(SkeletonList, { t })
       if (list.phase === 'error') {
         return h('div', { className: 'ghp-error-box', role: 'alert' },
           h('div', { className: 'ghp-error-title' }, t('errorTitle')),
@@ -760,6 +1183,7 @@ window.__ModuleLoader__.load({
         let emptyKey = 'runsEmpty'
         if (tab === 'issues') emptyKey = filter === 'open' ? 'issuesEmptyOpen' : filter === 'closed' ? 'issuesEmptyClosed' : 'issuesEmptyAll'
         if (tab === 'pulls') emptyKey = filter === 'open' ? 'pullsEmptyOpen' : filter === 'closed' ? 'pullsEmptyClosed' : 'pullsEmptyAll'
+        if (filtersActive && tab !== 'runs') emptyKey = 'noResults'
         // The Host skips PR-only pages for Issues; if an unusually long run of them
         // still left this page empty, keep the way to the next page reachable.
         return h(React.Fragment, null,
@@ -772,9 +1196,9 @@ window.__ModuleLoader__.load({
       }
       return h('div', { className: 'ghp-list' },
         list.items.map(item => {
-          if (tab === 'issues') return h(IssueCard, { key: 'issue-' + item.number, t, item, onAction })
-          if (tab === 'pulls') return h(PullCard, { key: 'pull-' + item.number, t, item, onAction })
-          return h(RunCard, { key: 'run-' + item.id, t, item, onAction })
+          if (tab === 'issues') return h(IssueCard, { key: 'issue-' + item.number, t, item, onAction, onOpenDetail, writeLocked })
+          if (tab === 'pulls') return h(PullCard, { key: 'pull-' + item.number, t, item, onAction, onOpenDetail, writeLocked, status: pullStatuses ? pullStatuses[item.number] : undefined })
+          return h(RunCard, { key: 'run-' + item.id, t, item, onAction, writeLocked })
         }),
         list.error ? h('div', { className: 'ghp-error', role: 'alert' }, errorText(list.error, t)) : null,
         list.hasMore
@@ -782,13 +1206,191 @@ window.__ModuleLoader__.load({
           : null)
     }
 
-    function ActionPanel({ t, action, busy, error, onSubmit, onCancel }) {
-      const [text, setText] = useState('')
-      const [title, setTitle] = useState('')
-      const [method, setMethod] = useState('merge')
+    function FilterPanel({ t, filters, onApply, onClear }) {
+      const [query, setQuery] = useState(filters.query || '')
+      const [author, setAuthor] = useState(filters.author || '')
+      const [label, setLabel] = useState(filters.label || '')
+      const [assignee, setAssignee] = useState(filters.assignee || '')
+      const [sort, setSort] = useState(filters.sort || 'updated')
+      const submit = (event) => {
+        event.preventDefault()
+        onApply({ query: query.trim(), author: author.trim(), label: label.trim(), assignee: assignee.trim(), sort })
+      }
+      const clear = () => {
+        setQuery(''); setAuthor(''); setLabel(''); setAssignee(''); setSort('updated')
+        onClear()
+      }
+      return h('form', { className: 'ghp-filter-panel', onSubmit: submit, 'aria-label': t('filterToggle') },
+        h('label', { className: 'ghp-field ghp-field-span' },
+          h('span', { className: 'ghp-field-label' }, t('searchPlaceholder')),
+          h('input', { className: 'ghp-input', value: query, onChange: event => setQuery(event.target.value), placeholder: t('searchPlaceholder'), autoFocus: true, spellCheck: false })),
+        h('div', { className: 'ghp-filter-grid' },
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('filterAuthorPlaceholder')),
+            h('input', { className: 'ghp-input', value: author, onChange: event => setAuthor(event.target.value), placeholder: t('filterAuthorPlaceholder'), spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('filterLabelPlaceholder')),
+            h('input', { className: 'ghp-input', value: label, onChange: event => setLabel(event.target.value), placeholder: t('filterLabelPlaceholder'), spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('filterAssigneePlaceholder')),
+            h('input', { className: 'ghp-input', value: assignee, onChange: event => setAssignee(event.target.value), placeholder: t('filterAssigneePlaceholder'), spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('filterSortLabel')),
+            h('select', { className: 'ghp-select', value: sort, onChange: event => setSort(event.target.value) },
+              h('option', { value: 'updated' }, t('sortUpdated')),
+              h('option', { value: 'created' }, t('sortCreated')),
+              h('option', { value: 'comments' }, t('sortComments'))))),
+        h('div', { className: 'ghp-form-actions' },
+          h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent ghp-btn-sm' }, t('filterApply')),
+          h('button', { type: 'button', className: 'ghp-btn ghp-btn-ghost ghp-btn-sm', onClick: clear }, t('filterClear'))))
+    }
+
+    function DetailView({ t, detail, pullStatus, writeLocked, onAction, onBack, onRetry }) {
+      const backBar = h('div', { className: 'ghp-detail-bar' },
+        h('button', { type: 'button', className: 'ghp-btn ghp-btn-ghost ghp-btn-sm', onClick: onBack }, '← ' + t('backToList')),
+        detail.phase === 'ready' && detail.data && detail.data.htmlUrl
+          ? h('a', { href: detail.data.htmlUrl, target: '_blank', rel: 'noreferrer noopener' }, t('openOnGitHub') + ' ↗')
+          : null)
+      if (detail.phase === 'loading') {
+        return h('div', { className: 'ghp-scroll' }, backBar, h(SkeletonList, { t }))
+      }
+      if (detail.phase === 'error') {
+        return h('div', { className: 'ghp-scroll' }, backBar,
+          h('div', { className: 'ghp-error-box', role: 'alert' },
+            h('div', { className: 'ghp-error-title' }, t('detailError')),
+            h('div', { className: 'ghp-error-msg' }, errorText(detail.error, t)),
+            h('button', { type: 'button', className: 'ghp-btn', onClick: onRetry }, t('retry'))))
+      }
+      const d = detail.data
+      const isPR = Boolean(d.isPull)
+      const merged = Boolean(d.pull && d.pull.merged)
+      const isDraft = Boolean(d.pull && d.pull.draft)
+      const isOpen = d.state === 'open'
+      const target = {
+        number: d.number, title: d.title, isPull: isPR, body: d.body || '',
+        labels: d.labels || [], assignees: d.assignees || [], milestone: d.milestone || null,
+      }
+      const lockTitle = writeLocked ? t('writeRequiresOwnToken') : undefined
+      const act = (type, label, tone, extra) => h('button', {
+        type: 'button', className: 'ghp-action-btn ' + (tone || ''), disabled: writeLocked, title: lockTitle,
+        onClick: () => onAction({ type, item: target, ...(extra || {}) }),
+      }, label)
+      const mergeBlocked = pullStatus && !pullStatus.canMerge
+      const mergeTitle = lockTitle || (mergeBlocked ? t('mergeBlocked') : undefined)
+      const stateChipTone = merged ? 'brand' : isDraft ? 'idle' : isOpen ? 'success' : 'error'
+      const stateChipText = merged ? t('merged') : isDraft ? t('draft') : isOpen ? (isPR ? t('prOpen') : t('stateOpen')) : (isPR ? t('prClosed') : t('stateClosed'))
+      const displayLabels = d.labels || []
+      return h('div', { className: 'ghp-scroll' }, backBar,
+        h('div', { className: 'ghp-detail' },
+          h('div', { className: 'ghp-detail-head' },
+            h('h3', { className: 'ghp-detail-title' }, h('span', { className: 'ghp-detail-number' }, '#' + d.number + ' '), d.title),
+            h('div', { className: 'ghp-detail-meta' },
+              h('span', { className: 'ghp-chip ghp-chip-' + stateChipTone }, stateChipText),
+              d.user && d.user.login ? h('span', null, h('strong', null, d.user.login)) : null,
+              d.createdAt ? h('span', null, t('detailCreated') + ' ' + relativeTime(d.createdAt, Date.now())) : null,
+              d.updatedAt ? h('span', null, t('detailUpdated') + ' ' + relativeTime(d.updatedAt, Date.now())) : null,
+              d.closedAt ? h('span', null, t('detailClosed') + ' ' + relativeTime(d.closedAt, Date.now())) : null),
+            isPR ? h(PullStatusChips, { t, status: pullStatus }) : null,
+            displayLabels.length > 0
+              ? h('div', { className: 'ghp-detail-meta' },
+                h('span', { className: 'ghp-field-label' }, t('detailLabels')),
+                displayLabels.map(name => h('span', { key: name, className: 'ghp-label' }, name)))
+              : null,
+            d.assignees && d.assignees.length > 0
+              ? h('div', { className: 'ghp-detail-meta' },
+                h('span', { className: 'ghp-field-label' }, t('detailAssignees')),
+                h('span', null, d.assignees.map(person => person.login).filter(Boolean).join(', ')))
+              : null,
+            d.milestone
+              ? h('div', { className: 'ghp-detail-meta' },
+                h('span', { className: 'ghp-field-label' }, t('detailMilestone')),
+                h('span', null, '#' + d.milestone.number + ' ' + d.milestone.title))
+              : null,
+            d.body
+              ? h('div', { className: 'ghp-detail-section' }, h('pre', { className: 'ghp-detail-body' }, d.body))
+              : h('div', { className: 'ghp-detail-section' }, h('div', { className: 'ghp-detail-body-empty' }, t('detailBodyEmpty')))),
+          isPR && d.pull
+            ? h('div', { className: 'ghp-detail-section' },
+              h('div', { className: 'ghp-detail-section-title' }, t('detailPullDetails')),
+              h('div', { className: 'ghp-branch' },
+                h('span', { className: 'ghp-branch-name' }, d.pull.head),
+                h('span', { 'aria-hidden': true }, '→'),
+                h('span', { className: 'ghp-branch-name' }, d.pull.base)),
+              h('div', { className: 'ghp-detail-meta' },
+                h('span', null, t('detailChanges') + ': +' + d.pull.additions + ' −' + d.pull.deletions + ' · ' + d.pull.changedFiles + ' ' + t('detailFiles'))))
+            : null,
+          h('div', { className: 'ghp-detail-actions' },
+            act('comment', t('actionComment'), 'ghp-action-btn-accent'),
+            act('edit', t('actionEdit'), ''),
+            !merged
+              ? act(isOpen ? 'close' : 'reopen', isOpen ? t('actionClose') : t('actionReopen'), isOpen ? 'ghp-action-btn-danger' : 'ghp-action-btn-accent')
+              : null,
+            isPR && isOpen ? act('review', t('actionReview'), '') : null,
+            isPR && isOpen && !merged
+              ? act(isDraft ? 'ready' : 'draft', isDraft ? t('actionReady') : t('actionDraft'), '')
+              : null,
+            isPR && isOpen && !isDraft && !merged
+              ? h('button', {
+                type: 'button', className: 'ghp-action-btn ghp-action-btn-accent',
+                disabled: writeLocked || Boolean(mergeBlocked), title: mergeTitle,
+                onClick: () => onAction({ type: 'merge', item: target }),
+              }, t('actionMerge'))
+              : null),
+          d.timeline && d.timeline.length > 0
+            ? h('div', { className: 'ghp-detail-section' },
+              h('div', { className: 'ghp-detail-section-title' }, t('detailTimelineHeading')),
+              h('div', { className: 'ghp-timeline' },
+                d.timeline.map((event, index) => h('div', { key: index, className: 'ghp-timeline-item' },
+                  h('strong', null, event.actor && event.actor.login ? event.actor.login : 'GitHub'),
+                  h('span', null, timelineEventText(event, t)),
+                  event.createdAt ? h('span', { className: 'ghp-timeline-time' }, relativeTime(event.createdAt, Date.now())) : null))))
+            : null,
+          h('div', { className: 'ghp-detail-section' },
+            h('div', { className: 'ghp-detail-section-title' }, t('detailCommentsHeading') + (d.comments && d.comments.length ? ' (' + d.comments.length + ')' : '')),
+            d.comments && d.comments.length > 0
+              ? d.comments.map(comment => h('div', { key: comment.id, className: 'ghp-detail-comment' },
+                h('div', { className: 'ghp-detail-comment-head' },
+                  h('strong', null, comment.user && comment.user.login ? comment.user.login : 'GitHub'),
+                  comment.createdAt ? h('span', null, relativeTime(comment.createdAt, Date.now())) : null),
+                h('div', { className: 'ghp-detail-comment-body' }, comment.body)))
+              : h('div', { className: 'ghp-detail-body-empty' }, t('detailNoComments')))))
+    }
+
+    function ActionPanel({ t, action, busy, error, onSubmit, onCancel, repoKey, defaultRef }) {
       const kind = action.type
       const item = action.item || {}
       const targetText = item.title || item.name || ''
+      const [text, setText] = useState(kind === 'edit' && typeof item.body === 'string' ? item.body : '')
+      const [title, setTitle] = useState(kind === 'edit' && typeof item.title === 'string' ? item.title : '')
+      const [method, setMethod] = useState('merge')
+      const [labels, setLabels] = useState(kind === 'edit' && Array.isArray(item.labels) ? item.labels.join(', ') : '')
+      const [assignees, setAssignees] = useState(kind === 'edit' && Array.isArray(item.assignees)
+        ? item.assignees.map(person => (typeof person === 'string' ? person : person && person.login)).filter(Boolean).join(', ') : '')
+      const [milestone, setMilestone] = useState(kind === 'edit' && item.milestone ? String(item.milestone.number) : '')
+      const [reviewEvent, setReviewEvent] = useState('COMMENT')
+      const [workflows, setWorkflows] = useState(null)
+      const [workflowId, setWorkflowId] = useState('')
+      const [ref, setRef] = useState(defaultRef || '')
+      const [inputs, setInputs] = useState('')
+      const [localError, setLocalError] = useState('')
+
+      useEffect(() => {
+        if (kind !== 'dispatch' || !repoKey) return undefined
+        const parts = parseRepoKey(repoKey)
+        if (!parts) return undefined
+        let cancelled = false
+        apiRequest('workflows?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1])).then(data => {
+          if (cancelled) return
+          const list = Array.isArray(data.workflows) ? data.workflows : []
+          setWorkflows(list)
+          if (list.length > 0) setWorkflowId(current => current || String(list[0].id))
+        }, loadError => {
+          if (cancelled) return
+          setWorkflows([])
+          setLocalError(t('dispatchLoadFailed') + ': ' + errorText(loadError, t))
+        })
+        return () => { cancelled = true }
+      }, [kind, repoKey, t])
 
       const heading = kind === 'createIssue' ? t('createIssueTitle')
         : kind === 'comment' ? t('commentTitlePrefix') + ' #' + item.number
@@ -796,11 +1398,18 @@ window.__ModuleLoader__.load({
             : kind === 'reopen' ? t('reopenTitlePrefix') + ' #' + item.number
               : kind === 'merge' ? t('mergeTitlePrefix') + ' #' + item.number
                 : kind === 'rerun' ? t('rerunTitlePrefix') + ' #' + item.number
-                  : t('cancelRunTitlePrefix') + ' #' + item.number
+                  : kind === 'rerunFailed' ? t('rerunFailedTitlePrefix') + ' #' + item.number
+                    : kind === 'cancelRun' ? t('cancelRunTitlePrefix') + ' #' + item.number
+                      : kind === 'edit' ? t('editTitlePrefix') + ' #' + item.number
+                        : kind === 'review' ? t('reviewTitlePrefix') + ' #' + item.number
+                          : kind === 'draft' ? t('draftTitlePrefix') + ' #' + item.number
+                            : kind === 'ready' ? t('readyTitlePrefix') + ' #' + item.number
+                              : t('dispatchTitle')
 
       const submit = (event) => {
         event.preventDefault()
         if (busy) return
+        setLocalError('')
         if (kind === 'createIssue') {
           if (title.trim() === '') return
           onSubmit({ title: title.trim(), body: text.trim() })
@@ -808,14 +1417,41 @@ window.__ModuleLoader__.load({
           if (text.trim() === '') return
           onSubmit({ body: text.trim() })
         } else if (kind === 'merge') {
+          if (!action.status || !action.status.canMerge) return
           onSubmit({ method })
+        } else if (kind === 'edit') {
+          if (title.trim() === '') return
+          const labelList = labels.split(',').map(value => value.trim()).filter(Boolean)
+          const assigneeList = assignees.split(',').map(value => value.trim()).filter(Boolean)
+          const ms = milestone.trim() === '' ? null : Number(milestone.trim())
+          if (ms !== null && !(Number.isInteger(ms) && ms > 0)) { setLocalError(t('errBadRequest')); return }
+          onSubmit({ title: title.trim(), body: text, labels: labelList, assignees: assigneeList, milestone: ms })
+        } else if (kind === 'review') {
+          if (reviewEvent === 'REQUEST_CHANGES' && text.trim() === '') { setLocalError(t('reviewBodyLabel')); return }
+          onSubmit({ event: reviewEvent, body: text.trim() })
+        } else if (kind === 'draft' || kind === 'ready') {
+          onSubmit({ draft: kind === 'draft' })
+        } else if (kind === 'dispatch') {
+          if (workflowId === '' || ref.trim() === '') return
+          let parsedInputs
+          if (inputs.trim() !== '') {
+            try {
+              parsedInputs = JSON.parse(inputs)
+            } catch {
+              setLocalError(t('dispatchInvalidInputs')); return
+            }
+            if (parsedInputs === null || typeof parsedInputs !== 'object' || Array.isArray(parsedInputs)) {
+              setLocalError(t('dispatchInputsNotObject')); return
+            }
+          }
+          onSubmit({ workflowId, ref: ref.trim(), inputs: parsedInputs })
         } else {
           onSubmit({})
         }
       }
 
       const cancelButton = h('button', { type: 'button', className: 'ghp-btn ghp-btn-ghost', onClick: onCancel, disabled: busy }, t('cancel'))
-      const errorBlock = error ? h('div', { className: 'ghp-error', role: 'alert' }, error) : null
+      const errorBlock = (localError || error) ? h('div', { className: 'ghp-error', role: 'alert' }, localError || error) : null
       const targetLine = targetText ? h('div', { className: 'ghp-action-target', title: targetText }, '#' + item.number + ' · ' + targetText) : null
 
       if (kind === 'createIssue') {
@@ -845,10 +1481,71 @@ window.__ModuleLoader__.load({
             cancelButton))
       }
 
-      if (kind === 'merge') {
+      if (kind === 'edit') {
         return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
           h('div', { className: 'ghp-action-title' }, heading),
           targetLine,
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('issueTitleLabel')),
+            h('input', { className: 'ghp-input', value: title, onChange: event => setTitle(event.target.value), placeholder: t('issueTitlePlaceholder'), autoFocus: true, disabled: busy, spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('issueBodyLabel')),
+            h('textarea', { className: 'ghp-textarea', value: text, onChange: event => setText(event.target.value), placeholder: t('issueBodyPlaceholder'), rows: 5, disabled: busy })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('editLabelsLabel')),
+            h('input', { className: 'ghp-input', value: labels, onChange: event => setLabels(event.target.value), placeholder: t('editLabelsPlaceholder'), disabled: busy, spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('editAssigneesLabel')),
+            h('input', { className: 'ghp-input', value: assignees, onChange: event => setAssignees(event.target.value), placeholder: t('editAssigneesPlaceholder'), disabled: busy, spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('editMilestoneLabel')),
+            h('input', { className: 'ghp-input', value: milestone, onChange: event => setMilestone(event.target.value), placeholder: t('editMilestonePlaceholder'), inputMode: 'numeric', disabled: busy })),
+          errorBlock,
+          h('div', { className: 'ghp-form-actions' },
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: busy || title.trim() === '' }, busy ? t('loading') : t('editSubmit')),
+            cancelButton))
+      }
+
+      if (kind === 'review') {
+        const reviewDisabled = busy || (reviewEvent === 'REQUEST_CHANGES' && text.trim() === '')
+        return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+          h('div', { className: 'ghp-action-title' }, heading),
+          targetLine,
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('reviewEventLabel')),
+            h('select', { className: 'ghp-select', value: reviewEvent, onChange: event => setReviewEvent(event.target.value), disabled: busy },
+              h('option', { value: 'COMMENT' }, t('reviewEventComment')),
+              h('option', { value: 'APPROVE' }, t('reviewEventApprove')),
+              h('option', { value: 'REQUEST_CHANGES' }, t('reviewEventRequestChanges')))),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('reviewBodyLabel')),
+            h('textarea', { className: 'ghp-textarea', value: text, onChange: event => setText(event.target.value), placeholder: t('reviewBodyPlaceholder'), rows: 4, disabled: busy })),
+          errorBlock,
+          h('div', { className: 'ghp-form-actions' },
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: reviewDisabled }, busy ? t('loading') : t('reviewSubmit')),
+            cancelButton))
+      }
+
+      if (kind === 'merge') {
+        const status = action.status || null
+        const loadingStatus = action.statusPhase === 'loading'
+        const statusError = action.statusPhase === 'error' ? action.statusError : null
+        const statusBlock = loadingStatus
+          ? h('p', { className: 'ghp-action-text' }, t('mergeCheckLoading'))
+          : statusError
+            ? h('div', { className: 'ghp-error', role: 'alert' }, t('mergeCheckFailed') + ': ' + errorText(statusError, t))
+            : status
+              ? h('div', { className: 'ghp-pr-status' },
+                h('span', { className: 'ghp-chip ghp-chip-' + prStatusTone(status) }, status.canMerge ? t('mergeReady') : t('mergeBlocked')),
+                h('span', null, t('mergeStatusLabel') + ': ' + mergeStateLabel(status, t)),
+                h('span', null, t('mergeChecksLabel') + ': ' + checksLabel(status, t)),
+                h('span', null, t('mergeReviewsLabel') + ': ' + reviewsSummary(status, t)))
+              : null
+        const mergeDisabled = busy || loadingStatus || !status || !status.canMerge
+        return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+          h('div', { className: 'ghp-action-title' }, heading),
+          targetLine,
+          statusBlock,
           h('p', { className: 'ghp-action-text' }, t('mergeBody')),
           h('label', { className: 'ghp-field' },
             h('span', { className: 'ghp-field-label' }, t('mergeMethodLabel')),
@@ -858,20 +1555,52 @@ window.__ModuleLoader__.load({
               h('option', { value: 'rebase' }, t('mergeMethodRebase')))),
           errorBlock,
           h('div', { className: 'ghp-form-actions' },
-            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: busy }, busy ? t('loading') : t('mergeSubmit')),
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: mergeDisabled, title: (!status || !status.canMerge) && !loadingStatus ? t('mergeBlocked') : undefined }, busy ? t('loading') : t('mergeSubmit')),
             cancelButton))
       }
 
-      // Confirmation-only actions: close, reopen, rerun, cancelRun.
+      if (kind === 'dispatch') {
+        const workflowOptions = workflows || []
+        const dispatchDisabled = busy || workflowId === '' || ref.trim() === '' || workflows === null || workflowOptions.length === 0
+        return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
+          h('div', { className: 'ghp-action-title' }, heading),
+          workflows === null ? h('div', { className: 'ghp-action-text' }, t('loading')) : null,
+          workflows !== null && workflowOptions.length === 0 ? h('div', { className: 'ghp-action-text' }, t('dispatchNoWorkflows')) : null,
+          workflowOptions.length > 0
+            ? h('label', { className: 'ghp-field' },
+              h('span', { className: 'ghp-field-label' }, t('dispatchWorkflowLabel')),
+              h('select', { className: 'ghp-select', value: workflowId, onChange: event => setWorkflowId(event.target.value), disabled: busy },
+                workflowOptions.map(workflow => h('option', { key: workflow.id, value: String(workflow.id) },
+                  workflow.name + (workflow.path ? ' · ' + workflow.path : '') + (workflow.state && workflow.state !== 'active' ? ' (' + workflow.state + ')' : '')))))
+            : null,
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('dispatchRefLabel')),
+            h('input', { className: 'ghp-input', value: ref, onChange: event => setRef(event.target.value), placeholder: 'main', disabled: busy, spellCheck: false })),
+          h('label', { className: 'ghp-field' },
+            h('span', { className: 'ghp-field-label' }, t('dispatchInputsLabel')),
+            h('textarea', { className: 'ghp-textarea', value: inputs, onChange: event => setInputs(event.target.value), placeholder: t('dispatchInputsPlaceholder'), rows: 3, disabled: busy, spellCheck: false })),
+          errorBlock,
+          h('div', { className: 'ghp-form-actions' },
+            h('button', { type: 'submit', className: 'ghp-btn ghp-btn-accent', disabled: dispatchDisabled }, busy ? t('loading') : t('dispatchSubmit')),
+            cancelButton))
+      }
+
+      // Confirmation-only actions: close, reopen, rerun, cancelRun, draft, ready, rerunFailed.
       const bodyKey = kind === 'close' ? 'closeBody'
         : kind === 'reopen' ? 'reopenBody'
           : kind === 'rerun' ? 'rerunBody'
-            : 'cancelRunBody'
+            : kind === 'rerunFailed' ? 'rerunFailedBody'
+              : kind === 'draft' ? 'draftBody'
+                : kind === 'ready' ? 'readyBody'
+                  : 'cancelRunBody'
       const submitKey = kind === 'close' ? 'closeSubmit'
         : kind === 'reopen' ? 'reopenSubmit'
           : kind === 'rerun' ? 'rerunSubmit'
-            : 'cancelRunSubmit'
-      const tone = kind === 'close' || kind === 'cancelRun' ? 'ghp-btn-danger' : 'ghp-btn-accent'
+            : kind === 'rerunFailed' ? 'rerunFailedSubmit'
+              : kind === 'draft' ? 'draftSubmit'
+                : kind === 'ready' ? 'readySubmit'
+                  : 'cancelRunSubmit'
+      const tone = kind === 'close' || kind === 'cancelRun' || kind === 'draft' ? 'ghp-btn-danger' : 'ghp-btn-accent'
       return h('form', { className: 'ghp-action-panel', onSubmit: submit, 'aria-label': heading },
         h('div', { className: 'ghp-action-title' }, heading),
         targetLine,
@@ -934,6 +1663,22 @@ window.__ModuleLoader__.load({
           info.defaultBranch ? h('span', null, info.defaultBranch) : null))
     }
 
+    const EMPTY_FILTERS = { query: '', author: '', label: '', assignee: '', sort: 'updated' }
+    const AUDIT_KEY = 'dsh-github-h:audit'
+    const MAX_AUDIT = 24
+
+    function readAudit() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(AUDIT_KEY) || '[]')
+        if (!Array.isArray(parsed)) return []
+        return parsed.filter(entry => entry && typeof entry === 'object' && typeof entry.message === 'string').slice(0, MAX_AUDIT)
+      } catch { return [] }
+    }
+
+    function writeAudit(entries) {
+      try { localStorage.setItem(AUDIT_KEY, JSON.stringify(entries.slice(0, MAX_AUDIT))) } catch {}
+    }
+
     function Workbench({ t }) {
       const [status, setStatus] = useState({ phase: 'loading' })
       const [repos, setRepos] = useState({ phase: 'idle', items: [] })
@@ -941,6 +1686,8 @@ window.__ModuleLoader__.load({
       const [repoInfo, setRepoInfo] = useState(null)
       const [tab, setTab] = useState('issues')
       const [filter, setFilter] = useState('open')
+      const [filters, setFilters] = useState(() => ({ ...EMPTY_FILTERS }))
+      const [filterOpen, setFilterOpen] = useState(false)
       const [list, setList] = useState({ key: '', phase: 'idle', items: [], page: 1, hasMore: false, totalCount: null, error: null })
       const [loadingMore, setLoadingMore] = useState(false)
       const [refreshTick, setRefreshTick] = useState(0)
@@ -958,8 +1705,16 @@ window.__ModuleLoader__.load({
       const [actionBusy, setActionBusy] = useState(false)
       const [actionError, setActionError] = useState('')
       const [notice, setNotice] = useState('')
+      const [detail, setDetail] = useState(null)
+      const [pullStatuses, setPullStatuses] = useState({})
+      const [rateLimit, setRateLimit] = useState(null)
+      const [audit, setAudit] = useState(() => readAudit())
       const listRef = useRef(list)
       listRef.current = list
+      const detailRef = useRef(detail)
+      detailRef.current = detail
+      const detailSeqRef = useRef(0)
+      const refreshTimerRef = useRef(null)
       const uid = React.useId()
       const tabButtonId = (id) => 'ghp-tab-' + uid + '-' + id
       const tabPanelId = 'ghp-tabpanel-' + uid
@@ -980,7 +1735,12 @@ window.__ModuleLoader__.load({
       }
 
       const connected = status.phase === 'ready' && Boolean(status.data.connected)
+      const writeLocked = connected && status.data.source === 'shared'
+      const userLogin = status.phase === 'ready' && status.data.user ? status.data.user.login || '' : ''
       const effectiveState = tab === 'runs' ? '' : filter
+      const filterKey = JSON.stringify(filters)
+      const listKey = repoKey + '|' + tab + '|' + effectiveState + '|' + (tab === 'runs' ? '' : filterKey)
+      const filtersActive = filters.query !== '' || filters.author !== '' || filters.label !== '' || filters.assignee !== '' || filters.sort !== 'updated'
 
       const loadStatus = useCallback(async () => {
         setStatus(prev => (prev.phase === 'ready' ? prev : { phase: 'loading' }))
@@ -1004,11 +1764,79 @@ window.__ModuleLoader__.load({
         }
       }, [])
 
+      const loadRateLimit = useCallback(async () => {
+        try {
+          const data = await apiRequest('rate-limit')
+          setRateLimit(data && data.rateLimit ? data.rateLimit : null)
+        } catch { setRateLimit(null) }
+      }, [])
+
+      const recordAudit = (entry) => {
+        setAudit(prev => {
+          const next = [entry, ...prev].slice(0, MAX_AUDIT)
+          writeAudit(next)
+          return next
+        })
+      }
+
+      const scheduleReconcile = (ms) => {
+        if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current)
+        refreshTimerRef.current = setTimeout(() => {
+          refreshTimerRef.current = null
+          setRefreshTick(value => value + 1)
+        }, ms)
+      }
+
+      const fetchDetail = async (number, isPull, silent) => {
+        const parts = parseRepoKey(repoKey)
+        if (parts === null) return
+        const seq = ++detailSeqRef.current
+        if (!silent) setDetail({ number, isPull, phase: 'loading', data: null, error: null })
+        try {
+          const data = await apiRequest('detail?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1]) + '&number=' + encodeURIComponent(number))
+          if (seq !== detailSeqRef.current) return
+          const info = data.detail
+          setDetail({ number: info.number, isPull: Boolean(info.isPull), phase: 'ready', data: info, error: null })
+        } catch (error) {
+          if (seq !== detailSeqRef.current || silent) return
+          setDetail(prev => ({ number, isPull, phase: 'error', data: null, error }))
+        }
+      }
+
+      const refreshPullStatus = async (number) => {
+        const parts = parseRepoKey(repoKey)
+        if (parts === null || !number) return
+        try {
+          const data = await apiRequest('pulls/status?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1]) + '&number=' + encodeURIComponent(number))
+          if (data && data.status) setPullStatuses(prev => ({ ...prev, [number]: data.status }))
+        } catch {}
+      }
+
+      const openDetail = (number, isPull) => {
+        setAction(null)
+        setActionError('')
+        setNotice('')
+        void fetchDetail(number, isPull, false)
+        if (isPull) void refreshPullStatus(number)
+      }
+
+      const backToList = () => {
+        detailSeqRef.current += 1
+        setDetail(null)
+        setAction(null)
+        setActionError('')
+      }
+
       useEffect(() => { void loadStatus() }, [loadStatus])
 
       useEffect(() => {
         if (connected && repos.phase === 'idle') void loadRepos()
       }, [connected, repos.phase, loadRepos])
+
+      useEffect(() => {
+        if (connected) void loadRateLimit()
+        else setRateLimit(null)
+      }, [connected, loadRateLimit])
 
       useEffect(() => {
         try {
@@ -1020,13 +1848,28 @@ window.__ModuleLoader__.load({
         setAction(null)
         setActionError('')
         setActionBusy(false)
-      }, [repoKey, tab, effectiveState])
+      }, [repoKey, tab, effectiveState, filterKey])
+
+      useEffect(() => {
+        setFilters({ ...EMPTY_FILTERS })
+        setFilterOpen(false)
+        setPullStatuses({})
+        setDetail(null)
+        detailSeqRef.current += 1
+      }, [repoKey, tab])
 
       useEffect(() => {
         if (!notice) return undefined
         const timer = setTimeout(() => setNotice(''), 6000)
         return () => clearTimeout(timer)
       }, [notice])
+
+      useEffect(() => () => {
+        if (refreshTimerRef.current) {
+          clearTimeout(refreshTimerRef.current)
+          refreshTimerRef.current = null
+        }
+      }, [])
 
       useEffect(() => {
         if (!connected || !repoKey) {
@@ -1049,10 +1892,12 @@ window.__ModuleLoader__.load({
         }
         const parts = parseRepoKey(repoKey)
         if (parts === null) return undefined
-        const key = repoKey + '|' + tab + '|' + effectiveState
+        const key = listKey
         let cancelled = false
-        setList({ key, phase: 'loading', items: [], page: 1, hasMore: false, totalCount: null, error: null })
-        requestList(parts[0], parts[1], tab, effectiveState, 1).then(
+        const sameReady = listRef.current.key === key && listRef.current.phase === 'ready'
+        if (!sameReady) setList({ key, phase: 'loading', items: [], page: 1, hasMore: false, totalCount: null, error: null })
+        else setList(prev => (prev.key === key ? { ...prev, error: null } : prev))
+        requestList(parts[0], parts[1], tab, effectiveState, 1, tab === 'runs' ? undefined : filters).then(
           data => {
             if (cancelled) return
             setList({ key, phase: 'ready', items: Array.isArray(data.items) ? data.items : [], page: Number.isFinite(data.page) ? data.page : 1, hasMore: Boolean(data.hasMore), totalCount: data.totalCount === undefined ? null : data.totalCount, error: null })
@@ -1061,13 +1906,69 @@ window.__ModuleLoader__.load({
             if (!cancelled) setList({ key, phase: 'error', items: [], page: 1, hasMore: false, totalCount: null, error })
           })
         return () => { cancelled = true }
-      }, [connected, repoKey, tab, effectiveState, refreshTick])
+      }, [connected, repoKey, tab, effectiveState, filterKey, refreshTick])
+
+      const statusNumbers = tab === 'pulls' && list.key === listKey && list.phase === 'ready'
+        ? list.items.slice(0, 12).map(item => item.number).filter(number => Number.isInteger(number) && number > 0)
+        : []
+      const statusNumbersKey = statusNumbers.join(',')
+
+      useEffect(() => {
+        if (tab !== 'pulls') return undefined
+        setPullStatuses({})
+      }, [repoKey, tab])
+
+      useEffect(() => {
+        if (!connected || !repoKey || tab !== 'pulls' || statusNumbersKey === '') return undefined
+        const parts = parseRepoKey(repoKey)
+        if (parts === null) return undefined
+        let cancelled = false
+        apiRequest('pulls/statuses?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1]) + '&numbers=' + encodeURIComponent(statusNumbersKey)).then(
+          data => {
+            if (cancelled) return
+            const next = {}
+            for (const status of Array.isArray(data.statuses) ? data.statuses : []) {
+              if (status && !status.error && typeof status.number === 'number') next[status.number] = status
+            }
+            setPullStatuses(next)
+          },
+          () => {})
+        return () => { cancelled = true }
+      }, [connected, repoKey, tab, statusNumbersKey, refreshTick])
+
+      const hasActiveRuns = tab === 'runs' && list.key === listKey && list.phase === 'ready'
+        && list.items.some(item => ['queued', 'in_progress', 'waiting', 'pending', 'requested'].includes(item.status))
+
+      useEffect(() => {
+        if (!connected || !repoKey || !hasActiveRuns) return undefined
+        const timer = setInterval(() => setRefreshTick(value => value + 1), 12000)
+        return () => clearInterval(timer)
+      }, [connected, repoKey, hasActiveRuns])
+
+      useEffect(() => {
+        if (!connected || typeof window === 'undefined' || typeof document === 'undefined') return undefined
+        const refreshOnFocus = () => { if (document.visibilityState !== 'hidden') setRefreshTick(value => value + 1) }
+        const refreshOnVisible = () => { if (document.visibilityState === 'visible') setRefreshTick(value => value + 1) }
+        window.addEventListener('focus', refreshOnFocus)
+        document.addEventListener('visibilitychange', refreshOnVisible)
+        return () => {
+          window.removeEventListener('focus', refreshOnFocus)
+          document.removeEventListener('visibilitychange', refreshOnVisible)
+        }
+      }, [connected])
+
+      useEffect(() => {
+        if (refreshTick === 0 || !connected) return
+        const current = detailRef.current
+        if (current && current.phase === 'ready' && current.number) void fetchDetail(current.number, current.isPull, true)
+      }, [refreshTick, connected])
 
       const refreshAll = useCallback(() => {
+        if (listRef.current.key) setList(prev => ({ ...prev, phase: 'loading', items: [], error: null }))
         setRefreshTick(value => value + 1)
         void loadStatus()
-        if (connected) void loadRepos()
-      }, [connected, loadStatus, loadRepos])
+        if (connected) { void loadRepos(); void loadRateLimit() }
+      }, [connected, loadStatus, loadRepos, loadRateLimit])
 
       const handleConnect = useCallback(async (token) => {
         setTokenBusy(true)
@@ -1089,6 +1990,9 @@ window.__ModuleLoader__.load({
           setView('main')
           setManualOpen(false)
           setConfirmDisc(false)
+          setDetail(null)
+          setPullStatuses({})
+          setFilters({ ...EMPTY_FILTERS })
           setRefreshTick(value => value + 1)
         } catch (error) {
           setTokenError(errorText(error, t))
@@ -1115,6 +2019,10 @@ window.__ModuleLoader__.load({
           setList({ key: '', phase: 'idle', items: [], page: 1, hasMore: false, totalCount: null, error: null })
           setView('main')
           setConfirmDisc(false)
+          setDetail(null)
+          setPullStatuses({})
+          setFilters({ ...EMPTY_FILTERS })
+          setRateLimit(null)
         } catch (error) {
           setDisconnectError(errorText(error, t))
         } finally {
@@ -1129,7 +2037,7 @@ window.__ModuleLoader__.load({
         if (parts === null) return
         setLoadingMore(true)
         try {
-          const data = await requestList(parts[0], parts[1], tab, effectiveState, current.page + 1)
+          const data = await requestList(parts[0], parts[1], tab, effectiveState, current.page + 1, tab === 'runs' ? undefined : filters)
           setList(prev => (prev.key === current.key
             ? { ...prev, items: prev.items.concat(Array.isArray(data.items) ? data.items : []), page: Number.isFinite(data.page) ? data.page : current.page + 1, hasMore: Boolean(data.hasMore), error: null }
             : prev))
@@ -1138,7 +2046,7 @@ window.__ModuleLoader__.load({
         } finally {
           setLoadingMore(false)
         }
-      }, [repoKey, tab, effectiveState, loadingMore])
+      }, [repoKey, tab, effectiveState, filters, loadingMore])
 
       const submitManual = (event) => {
         event.preventDefault()
@@ -1176,9 +2084,27 @@ window.__ModuleLoader__.load({
 
       const beginAction = (next) => {
         if (actionBusy) return
-        setAction(next)
         setActionError('')
         setNotice('')
+        if (next.type === 'merge') {
+          const cached = pullStatuses[next.item.number] || null
+          setAction({ ...next, status: cached, statusPhase: 'loading', statusError: null })
+          const parts = parseRepoKey(repoKey)
+          if (parts !== null) {
+            apiRequest('pulls/status?owner=' + encodeURIComponent(parts[0]) + '&repo=' + encodeURIComponent(parts[1]) + '&number=' + encodeURIComponent(next.item.number)).then(
+              data => {
+                setPullStatuses(prev => ({ ...prev, [next.item.number]: data.status }))
+                setAction(prev => (prev && prev.type === 'merge' && prev.item && prev.item.number === next.item.number
+                  ? { ...prev, status: data.status, statusPhase: 'ready', statusError: null } : prev))
+              },
+              error => {
+                setAction(prev => (prev && prev.type === 'merge' && prev.item && prev.item.number === next.item.number
+                  ? { ...prev, statusPhase: 'error', statusError: error } : prev))
+              })
+          }
+        } else {
+          setAction(next)
+        }
       }
 
       const cancelAction = () => {
@@ -1188,7 +2114,7 @@ window.__ModuleLoader__.load({
       }
 
       const applyLocalListUpdate = (updater) => {
-        const currentKey = repoKey + '|' + tab + '|' + effectiveState
+        const currentKey = listKey
         setList(prev => (prev.key === currentKey ? { ...prev, items: updater(prev.items) } : prev))
       }
 
@@ -1205,6 +2131,8 @@ window.__ModuleLoader__.load({
         setActionError('')
         try {
           let message = ''
+          let detailTouched = false
+          let statusNumber = null
           if (action.type === 'createIssue') {
             const result = await apiRequest('issues/create', { method: 'POST', body: { owner, repo: repoName, title: values.title, body: values.body } })
             message = t('noticeIssueCreated') + ' #' + result.issue.number
@@ -1228,6 +2156,7 @@ window.__ModuleLoader__.load({
             await apiRequest('issues/comment', { method: 'POST', body: { owner, repo: repoName, number, body: values.body } })
             message = t('noticeCommentAdded') + ' #' + number
             applyLocalListUpdate(items => items.map(item => (item.number === number ? { ...item, comments: (Number(item.comments) || 0) + 1 } : item)))
+            detailTouched = true
           } else if (action.type === 'close' || action.type === 'reopen') {
             const state = action.type === 'close' ? 'closed' : 'open'
             const number = action.item.number
@@ -1239,24 +2168,63 @@ window.__ModuleLoader__.load({
               if ((filter === 'open' && actualState === 'closed') || (filter === 'closed' && actualState === 'open')) return items.filter(item => item.number !== number)
               return items
             })
+            detailTouched = true
+            statusNumber = action.item.isPull ? number : null
           } else if (action.type === 'merge') {
             const number = action.item.number
-            await apiRequest('pulls/merge', { method: 'POST', body: { owner, repo: repoName, number, method: values.method } })
+            const payload = { owner, repo: repoName, number, method: values.method }
+            if (action.status && action.status.headSha) payload.sha = action.status.headSha
+            await apiRequest('pulls/merge', { method: 'POST', body: payload })
             message = t('noticeMerged') + ' #' + number
             applyLocalListUpdate(items => {
               if (filter === 'all') return items.map(item => (item.number === number ? { ...item, state: 'closed', mergedAt: new Date().toISOString() } : item))
               return items.filter(item => item.number !== number)
             })
-          } else if (action.type === 'rerun' || action.type === 'cancelRun') {
+            setPullStatuses(prev => (prev[number] ? { ...prev, [number]: { ...prev[number], state: 'closed', merged: true, mergedAt: new Date().toISOString(), canMerge: false } } : prev))
+            detailTouched = true
+          } else if (action.type === 'rerun' || action.type === 'cancelRun' || action.type === 'rerunFailed') {
             const runId = action.item.id
-            await apiRequest(action.type === 'rerun' ? 'runs/rerun' : 'runs/cancel', { method: 'POST', body: { owner, repo: repoName, runId } })
-            message = (action.type === 'rerun' ? t('noticeRerun') : t('noticeCancelRun')) + ' #' + action.item.number
-            if (action.type === 'rerun') {
+            const path = action.type === 'rerun' ? 'runs/rerun' : action.type === 'rerunFailed' ? 'runs/rerun-failed' : 'runs/cancel'
+            await apiRequest(path, { method: 'POST', body: { owner, repo: repoName, runId } })
+            message = (action.type === 'rerun' ? t('noticeRerun') : action.type === 'rerunFailed' ? t('noticeRerunFailed') : t('noticeCancelRun')) + ' #' + action.item.number
+            if (action.type === 'rerun' || action.type === 'rerunFailed') {
               applyLocalListUpdate(items => items.map(item => (item.id === runId ? { ...item, status: 'queued', conclusion: '' } : item)))
             }
+          } else if (action.type === 'edit') {
+            const number = action.item.number
+            await apiRequest('issues/update', { method: 'POST', body: { owner, repo: repoName, number, title: values.title, body: values.body, labels: values.labels, assignees: values.assignees, milestone: values.milestone, isPull: Boolean(action.item.isPull) } })
+            message = t('noticeUpdated') + ' #' + number
+            applyLocalListUpdate(items => items.map(item => (item.number === number ? { ...item, title: values.title, labels: values.labels.slice(0, 6) } : item)))
+            detailTouched = true
+          } else if (action.type === 'review') {
+            const number = action.item.number
+            await apiRequest('pulls/review', { method: 'POST', body: { owner, repo: repoName, number, event: values.event, body: values.body } })
+            message = t('noticeReviewSubmitted') + ' #' + number
+            detailTouched = true
+            statusNumber = number
+          } else if (action.type === 'draft' || action.type === 'ready') {
+            const number = action.item.number
+            const draft = action.type === 'draft'
+            await apiRequest('pulls/draft', { method: 'POST', body: { owner, repo: repoName, number, draft } })
+            message = t('noticeDraftChanged') + ' #' + number
+            applyLocalListUpdate(items => items.map(item => (item.number === number ? { ...item, draft } : item)))
+            detailTouched = true
+            statusNumber = number
+          } else if (action.type === 'dispatch') {
+            await apiRequest('workflows/dispatch', { method: 'POST', body: { owner, repo: repoName, workflowId: values.workflowId, ref: values.ref, inputs: values.inputs } })
+            message = t('noticeDispatched')
+            scheduleReconcile(3000)
           }
           setAction(null)
           setNotice(message)
+          recordAudit({ at: new Date().toISOString(), login: userLogin, repo: repoKey, message })
+          void loadRateLimit()
+          if (statusNumber) void refreshPullStatus(statusNumber)
+          if (detailTouched) {
+            const currentDetail = detailRef.current
+            if (currentDetail && currentDetail.number) void fetchDetail(currentDetail.number, currentDetail.isPull, true)
+          }
+          if (action.type !== 'dispatch') scheduleReconcile(15000)
         } catch (error) {
           setActionError(errorText(error, t))
         } finally {
@@ -1265,6 +2233,13 @@ window.__ModuleLoader__.load({
       }
 
       const rootStyle = { display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }
+      const footer = rateLimit && rateLimit.core
+        ? h('div', { className: 'ghp-foot' },
+          h('span', null, t('rateLimitLabel') + ': ', h('strong', null, rateLimit.core.remaining + ' / ' + rateLimit.core.limit)),
+          rateLimit.search ? h('span', null, t('rateLimitSearch') + ': ', h('strong', null, rateLimit.search.remaining + ' / ' + rateLimit.search.limit)) : null)
+        : null
+      const clearAudit = () => { setAudit([]); writeAudit([]) }
+      const repoDefaultRef = repoInfo && repoInfo.key === repoKey && repoInfo.data && repoInfo.data.defaultBranch ? repoInfo.data.defaultBranch : 'main'
 
       // --- loading / error status
       let body
@@ -1285,42 +2260,54 @@ window.__ModuleLoader__.load({
         })
       } else if (view === 'account') {
         const user = status.data.user || {}
-        body = h('div', { className: 'ghp-account-page' },
+        const auditSection = h('div', { className: 'ghp-detail-section' },
           h('div', { className: 'ghp-row-between' },
-            h('h2', { className: 'ghp-h2' }, t('manageTitle')),
-            h('button', { type: 'button', className: 'ghp-link-btn', onClick: closeAccount }, t('backToWorkbench'))),
-          h('div', { className: 'ghp-account-card' },
-            user.avatarUrl
-              ? h('img', { className: 'ghp-avatar', src: user.avatarUrl, alt: '', width: 26, height: 26, loading: 'lazy' })
-              : h('span', { className: 'ghp-avatar ghp-avatar-fallback' }, (user.login || '?').slice(0, 1).toUpperCase()),
-            h('div', { className: 'ghp-account-text' },
-              h('span', { className: 'ghp-login' }, user.login || ''),
-              h('span', { className: 'ghp-account-sub' }, status.data.source === 'shared' ? t('sharedCredential') : t('connectedWithPat')))),
-          status.data.source === 'shared' ? h('p', { className: 'ghp-hint' }, t('sharedNote')) : null,
-          h(TokenForm, { t, busy: tokenBusy, error: tokenError, invalid: tokenErrorInvalid, onSubmit: handleConnect, submitLabel: t('saveToken') }),
-          status.data.source === 'own'
-            ? (confirmDisc
-              ? h('div', { className: 'ghp-danger', role: 'alert' },
-                h('div', null, t('disconnectWarning')),
-                disconnectError ? h('div', { className: 'ghp-error', role: 'alert' }, disconnectError) : null,
-                h('div', { className: 'ghp-btn-row' },
-                  h('button', { type: 'button', className: 'ghp-btn ghp-btn-danger', onClick: handleDisconnect, disabled: discBusy }, t('confirmDisconnect')),
-                  h('button', { type: 'button', className: 'ghp-btn', onClick: () => { setConfirmDisc(false); setDisconnectError('') }, disabled: discBusy }, t('cancelDisconnect'))))
-              : h('button', { type: 'button', className: 'ghp-btn ghp-btn-danger ghp-account-disconnect', onClick: () => { setDisconnectError(''); setConfirmDisc(true) } }, t('disconnect')))
-            : null)
+            h('h3', { className: 'ghp-detail-section-title' }, t('auditTitle')),
+            audit.length > 0 ? h('button', { type: 'button', className: 'ghp-link-btn', onClick: clearAudit }, t('auditClear')) : null),
+          audit.length === 0
+            ? h('div', { className: 'ghp-detail-body-empty' }, t('auditEmpty'))
+            : h('div', { className: 'ghp-audit-list' },
+              audit.map((entry, index) => h('div', { key: (entry.at || '') + '-' + index, className: 'ghp-audit-item' },
+                h('span', null, entry.message || ''),
+                h('span', { className: 'ghp-audit-meta' }, [entry.login, entry.repo, entry.at ? new Date(entry.at).toLocaleString(languageTag()) : ''].filter(Boolean).join(' · '))))))
+        body = h(React.Fragment, null,
+          h('div', { className: 'ghp-account-page' },
+            h('div', { className: 'ghp-row-between' },
+              h('h2', { className: 'ghp-h2' }, t('manageTitle')),
+              h('button', { type: 'button', className: 'ghp-link-btn', onClick: closeAccount }, t('backToWorkbench'))),
+            h('div', { className: 'ghp-account-card' },
+              user.avatarUrl
+                ? h('img', { className: 'ghp-avatar', src: user.avatarUrl, alt: '', width: 26, height: 26, loading: 'lazy' })
+                : h('span', { className: 'ghp-avatar ghp-avatar-fallback' }, (user.login || '?').slice(0, 1).toUpperCase()),
+              h('div', { className: 'ghp-account-text' },
+                h('span', { className: 'ghp-login' }, user.login || ''),
+                h('span', { className: 'ghp-account-sub' }, status.data.source === 'shared' ? t('sharedCredential') : t('connectedWithPat')))),
+            status.data.source === 'shared' ? h('p', { className: 'ghp-hint' }, t('sharedNote')) : null,
+            h(TokenForm, { t, busy: tokenBusy, error: tokenError, invalid: tokenErrorInvalid, onSubmit: handleConnect, submitLabel: t('saveToken') }),
+            status.data.source === 'own'
+              ? (confirmDisc
+                ? h('div', { className: 'ghp-danger', role: 'alert' },
+                  h('div', null, t('disconnectWarning')),
+                  disconnectError ? h('div', { className: 'ghp-error', role: 'alert' }, disconnectError) : null,
+                  h('div', { className: 'ghp-btn-row' },
+                    h('button', { type: 'button', className: 'ghp-btn ghp-btn-danger', onClick: handleDisconnect, disabled: discBusy }, t('confirmDisconnect')),
+                    h('button', { type: 'button', className: 'ghp-btn', onClick: () => { setConfirmDisc(false); setDisconnectError('') }, disabled: discBusy }, t('cancelDisconnect'))))
+                : h('button', { type: 'button', className: 'ghp-btn ghp-btn-danger ghp-account-disconnect', onClick: () => { setDisconnectError(''); setConfirmDisc(true) } }, t('disconnect')))
+              : null,
+            auditSection),
+          footer)
       } else {
         const user = status.data.user || {}
         const repoItems = Array.isArray(repos.items) ? repos.items : []
         const options = repoItems.map(repo => ({ fullName: repo.fullName, isPrivate: repo.private }))
         if (repoKey && !options.some(option => option.fullName === repoKey)) options.unshift({ fullName: repoKey, isPrivate: false })
-        const currentKey = repoKey + '|' + tab + '|' + effectiveState
+        const currentKey = listKey
         // Never show the previous tab/repository's rows under a newly selected tab:
         // they have a different shape (a run is not an issue) and are replaced when the
         // fetch for `currentKey` lands.
         const visibleList = list.key === currentKey
           ? list
           : { key: currentKey, phase: 'loading', items: [], page: 1, hasMore: false, totalCount: null, error: null }
-        const now = Date.now()
         let filterRow = null
         if (tab !== 'runs') {
           filterRow = h('div', { className: 'ghp-filter-row' },
@@ -1330,13 +2317,53 @@ window.__ModuleLoader__.load({
                   key: value, type: 'button', className: 'ghp-seg-btn' + (filter === value ? ' ghp-seg-btn-active' : ''),
                   'aria-pressed': filter === value ? 'true' : 'false', onClick: () => setFilter(value),
                 }, label))),
-            tab === 'issues'
-              ? h('button', { type: 'button', className: 'ghp-btn ghp-btn-accent ghp-btn-sm', disabled: actionBusy, onClick: () => beginAction({ type: 'createIssue' }) }, t('newIssue'))
-              : null)
-        } else if (visibleList.phase === 'ready' && visibleList.totalCount !== null) {
+            h('div', { className: 'ghp-btn-row' },
+              h('button', {
+                type: 'button', className: 'ghp-btn ghp-btn-sm ghp-filter-toggle' + (filtersActive ? ' ghp-btn-accent' : ''),
+                'aria-expanded': filterOpen ? 'true' : 'false', 'aria-label': t('filterToggle'),
+                onClick: () => setFilterOpen(value => !value),
+              }, t('filterToggle'), filtersActive ? h('span', { className: 'ghp-filter-dot', title: t('filterActiveHint') }) : null),
+              tab === 'issues'
+                ? h('button', { type: 'button', className: 'ghp-btn ghp-btn-accent ghp-btn-sm', disabled: actionBusy || writeLocked, title: writeLocked ? t('writeRequiresOwnToken') : undefined, onClick: () => beginAction({ type: 'createIssue' }) }, t('newIssue'))
+                : null))
+        } else {
           filterRow = h('div', { className: 'ghp-filter-row' },
-            h('span', { className: 'ghp-meta-text' }, t('runsTotal') + ': ' + visibleList.totalCount))
+            h('span', { className: 'ghp-meta-text' }, visibleList.phase === 'ready' && visibleList.totalCount !== null ? t('runsTotal') + ': ' + visibleList.totalCount : ''),
+            h('button', { type: 'button', className: 'ghp-btn ghp-btn-sm ghp-btn-accent', disabled: actionBusy || writeLocked, title: writeLocked ? t('writeRequiresOwnToken') : undefined, onClick: () => beginAction({ type: 'dispatch' }) }, t('actionDispatch')))
         }
+        const mainContent = detail
+          ? h(DetailView, {
+            t, detail, pullStatus: detail.phase === 'ready' && detail.data && detail.data.isPull ? pullStatuses[detail.data.number] : null,
+            writeLocked, onAction: beginAction, onBack: backToList,
+            onRetry: () => { if (detail.number) void fetchDetail(detail.number, detail.isPull, false) },
+          })
+          : (repoKey
+            ? h(React.Fragment, null,
+              h('div', { className: 'ghp-tabs', role: 'tablist', 'aria-label': 'GitHub', onKeyDown: onTabsKeyDown },
+                [['issues', t('tabIssues')], ['pulls', t('tabPulls')], ['runs', t('tabActions')]].map(([id, label]) =>
+                  h('button', {
+                    key: id, type: 'button', role: 'tab', id: tabButtonId(id), 'aria-controls': tabPanelId,
+                    'aria-selected': tab === id ? 'true' : 'false', tabIndex: tab === id ? 0 : -1, 'data-tab': id,
+                    className: 'ghp-tab' + (tab === id ? ' ghp-tab-active' : ''),
+                    onClick: () => setTab(id),
+                  }, label))),
+              filterRow,
+              filterOpen && tab !== 'runs'
+                ? h(FilterPanel, {
+                  t, filters,
+                  onApply: next => { setFilters(next); setFilterOpen(false) },
+                  onClear: () => { setFilters({ ...EMPTY_FILTERS }); setFilterOpen(false) },
+                })
+                : null,
+              h('div', { className: 'ghp-scroll', id: tabPanelId, role: 'tabpanel', 'aria-labelledby': tabButtonId(tab), tabIndex: -1 },
+                h(ListBody, {
+                  t, list: visibleList, tab, filter: effectiveState,
+                  onRetry: () => setRefreshTick(value => value + 1),
+                  onLoadMore: loadMore, loadingMore, onAction: beginAction,
+                  onOpenDetail: openDetail, writeLocked, pullStatuses,
+                  filtersActive: filtersActive && tab !== 'runs',
+                })))
+            : null)
         body = h(React.Fragment, null,
           h('div', { className: 'ghp-top' },
             h('div', { className: 'ghp-account' },
@@ -1380,36 +2407,24 @@ window.__ModuleLoader__.load({
             ? h('p', { className: 'ghp-hint' }, t('noRepos'))
             : null,
           repoKey && repoInfo && repoInfo.key === repoKey ? h(RepoSummary, { t, info: repoInfo.data }) : null,
-          repoKey
-            ? h(React.Fragment, null,
-              h('div', { className: 'ghp-tabs', role: 'tablist', 'aria-label': 'GitHub', onKeyDown: onTabsKeyDown },
-                [['issues', t('tabIssues')], ['pulls', t('tabPulls')], ['runs', t('tabActions')]].map(([id, label]) =>
-                  h('button', {
-                    key: id, type: 'button', role: 'tab', id: tabButtonId(id), 'aria-controls': tabPanelId,
-                    'aria-selected': tab === id ? 'true' : 'false', tabIndex: tab === id ? 0 : -1, 'data-tab': id,
-                    className: 'ghp-tab' + (tab === id ? ' ghp-tab-active' : ''),
-                    onClick: () => setTab(id),
-                  }, label))),
-              filterRow,
-              notice ? h('div', { className: 'ghp-flash ghp-flash-success', role: 'status' }, notice) : null,
-              action ? h(ActionPanel, {
-                key: actionKeyOf(action), t, action, busy: actionBusy, error: actionError,
-                onSubmit: submitAction, onCancel: cancelAction,
-              }) : null,
-              h('div', { className: 'ghp-scroll', id: tabPanelId, role: 'tabpanel', 'aria-labelledby': tabButtonId(tab), tabIndex: -1 },
-                h(ListBody, {
-                  t, list: visibleList, tab, filter: effectiveState,
-                  onRetry: () => setRefreshTick(value => value + 1),
-                  onLoadMore: loadMore, loadingMore, onAction: beginAction,
-                })))
-            : null)
+          writeLocked
+            ? h('div', { className: 'ghp-write-lock', role: 'status' },
+              t('writeLockedBanner') + ' ',
+              h('button', { type: 'button', className: 'ghp-link-btn', onClick: openAccount }, t('accountSettings')))
+            : null,
+          notice ? h('div', { className: 'ghp-flash ghp-flash-success', role: 'status' }, notice) : null,
+          action ? h(ActionPanel, {
+            key: actionKeyOf(action), t, action, busy: actionBusy, error: actionError,
+            onSubmit: submitAction, onCancel: cancelAction, repoKey, defaultRef: repoDefaultRef,
+          }) : null,
+          mainContent,
+          footer)
       }
 
       return h('div', { className: 'ghp-root' + (connected && view !== 'account' ? ' ghp-main-view' : ''), style: rootStyle },
         h('style', null, CSS),
         body)
     }
-
     function apply(ctx) {
       const t = ctx.locale.bind(NS)
       ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-github-h: copy')

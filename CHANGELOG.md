@@ -2,6 +2,36 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.0] - 2026-12-18
+
+### 新增
+
+- **搜索、筛选与排序**： Issues / PR 支持标题/正文关键词、作者、标签、指派人筛选，以及最近更新 / 最新创建 / 评论最多排序（使用 GitHub Search API）。
+- **Issue / PR 详情**：面板内查看正文、标签、指派人、里程碑、时间线、评论列表与 PR 分支/改动统计。
+- **PR 合并就绪检查**：Host 聚合 PR 的 `mergeable` / `mergeable_state`、check-runs 与最新评审；卡片与合并确认框展示状态，有冲突 / 检查失败 / 分支保护阻止 / 请求修改 / 草稿时禁用合并；合并请求携带 head SHA。
+- **扩展写操作**：编辑 Issue/PR 标题与正文、标签 / 指派人 / 里程碑；PR 评审（评论 / 批准 / 请求修改）；PR 草稿与就绪切换（GraphQL）；重跑失败任务；手动触发 `workflow_dispatch` 工作流并支持 JSON inputs。
+- **自动同步与对账**：活动 Actions 运行每 12 秒静默刷新；窗口重新获得焦点时刷新；写操作本地即时更新，稍后静默 reconcile。
+- **可观测性**：底部显示 API core / search 剩余额度；常见 GitHub 英文错误转成中文解释；列表加载使用骨架屏。
+- **本地写操作记录**：账户页展示最近写操作（localStorage 最多 24 条，可清空）。
+- Host 新增路由：`/rate-limit`、`/pulls/status`、`/pulls/statuses`、`/detail`、`/workflows`、`/issues/update`、`/pulls/review`、`/pulls/draft`、`/workflows/dispatch`、`/runs/rerun-failed`。
+
+### 安全
+
+- **写操作凭据隔离**：写操作必须使用本插件自己保存的 `dsh-github-h/token`；DSH 共享凭据 `github/default` 仅用于读取，写请求会被 Host 以 `write-requires-own-token`（403）拒绝；UI 在共享凭据下显示提示并禁用写按钮。
+- 新增本地接口不接受未带自定义请求头的写请求（沿用原有防护）；没有新增删除 / 分支 / 仓库设置类写操作。
+
+### 变更
+
+- 客户端源码拆分为 `src/client/*.js` 分片，由零依赖 `scripts/build-client.mjs` 生成提交的 `client.js`；`npm run build` / `npm run check` 校验产物一致性。
+- README、Token 权限、安全隐私、安装、排障与开发文档同步更新；包描述与插件元数据更新为 v1.2 能力。
+- 包元数据为 npm 发布做准备：移除 `private: true`、增加 `publishConfig`、新增 `.github/workflows/publish.yml` 与 `.github/workflows/release.yml`；当前仍需要仓库 Secret `NPM_TOKEN` 才会实际发布 npm。
+
+### 测试
+
+- 新增 `tests/extended-operations.test.sh`（11 项）：凭据隔离、Search 过滤、详情、编辑、评审、草稿切换、工作流列表 / 触发、重跑失败任务、合并状态、额度查询。
+- 新增 `tests/client-ui.test.mjs`（5 项，jsdom + React）：列表与操作、PR 合并阻断、详情与编辑、搜索筛选、创建 / 评论 / 关闭与审计、评审 / 草稿 / 合并 / 触发 / 重跑失败、共享凭据锁定、英文界面与焦点刷新。
+- CI 在 Node 22.19 / 24 矩阵上运行构建校验、核心测试与 UI 测试。
+
 ## [1.1.0] - 2026-12-17
 
 ### 新增（从只读升级为可选择写入）
@@ -50,6 +80,7 @@
 - 仅在 DSH 0.3.0-rc.3 desktop profile 上实测；其它 DSH 版本、Web profile、macOS / Linux 真机未逐一验证。
 - 未发布到 npm（`private: true`），通过 GitHub 仓库 / 安装脚本 / 本地目录分发。
 
+[1.2.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.2.0
 [1.1.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.1.0
 [1.0.1]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.0.1
 [1.0.0]: https://github.com/hework1110/dsh-github-h/releases/tag/v1.0.0

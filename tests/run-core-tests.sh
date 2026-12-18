@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Runs the three offline contract test suites (bash + Node.js built-ins only).
+# Runs the offline contract test suites (bash + Node.js built-ins only).
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
 status=0
-for suite in tests/auth.test.sh tests/panel-data.test.sh tests/error-handling.test.sh tests/write-operations.test.sh; do
+for suite in tests/auth.test.sh tests/panel-data.test.sh tests/error-handling.test.sh tests/write-operations.test.sh tests/extended-operations.test.sh; do
   printf '\n===== %s =====\n' "$suite"
   if bash "$suite"; then
     printf 'OK: %s\n' "$suite"

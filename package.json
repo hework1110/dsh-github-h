@@ -1,8 +1,7 @@
 {
   "name": "dsh-github-h",
-  "version": "1.1.0",
-  "private": true,
-  "description": "DSH right-sidebar GitHub workbench: connect with a Personal Access Token to browse issues, pull requests, and Actions, and to create issues, comment, close/reopen, merge pull requests, and rerun or cancel Actions.",
+  "version": "1.2.0",
+  "description": "DSH right-sidebar GitHub workbench: browse and search issues, pull requests and Actions; read details; edit, comment, review, merge, dispatch workflows and manage runs with a Personal Access Token.",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -16,6 +15,8 @@
     "index.js",
     "github.js",
     "client.js",
+    "src",
+    "scripts",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -42,11 +43,17 @@
     "url": "https://github.com/hework1110/dsh-github-h/issues"
   },
   "scripts": {
-    "check": "node --check index.js && node --check github.js && node --check client.js",
-    "test": "node tests/run-tests.mjs"
+    "build": "node scripts/build-client.mjs",
+    "check": "node scripts/build-client.mjs --check && node --check index.js && node --check github.js && node --check client.js",
+    "test": "node tests/run-tests.mjs",
+    "test:ui": "node tests/client-ui.test.mjs",
+    "prepublishOnly": "npm run check && npm test && npm run test:ui"
   },
   "engines": {
     "node": ">=22.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dsh": {
     "bundle": {
@@ -61,5 +68,10 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }
